@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CertificateController;
 use App\Http\Controllers\CertificateTemplateController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\CustomerPortalController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\InspectionController;
@@ -16,11 +17,16 @@ use App\Http\Controllers\SettingController;
 use App\Http\Controllers\TraineeController;
 use App\Http\Controllers\TrainingCertificateController;
 use App\Http\Controllers\UserController;
+use App\Http\Middleware\EnsureCustomerPortalAccess;
 use Illuminate\Support\Facades\Route;
 
 // Redirect root to /app (Apps Launcher) or login
 Route::get('/', function () {
-    return auth()->check() ? redirect()->route('apps') : redirect()->route('login');
+    if (! auth()->check()) {
+        return redirect()->route('login');
+    }
+
+    return auth()->user()->isCustomer() ? redirect()->route('portal.dashboard') : redirect()->route('apps');
 });
 
 // Authentication
@@ -44,6 +50,15 @@ Route::get('/training-certificates/{trainingCertificate}/pdf', [TrainingCertific
 
 // Protected ERP routes
 Route::middleware('auth')->group(function () {
+    // Customer Self-Service Portal (/portal)
+    Route::middleware(EnsureCustomerPortalAccess::class)->prefix('portal')->name('portal.')->group(function () {
+        Route::get('/', [CustomerPortalController::class, 'dashboard'])->name('dashboard');
+        Route::get('/certificates', [CustomerPortalController::class, 'certificates'])->name('certificates');
+        Route::get('/certificates/{certificate}', [CustomerPortalController::class, 'showCertificate'])->name('certificates.show');
+        Route::get('/training-certificates', [CustomerPortalController::class, 'trainingCertificates'])->name('training_certificates');
+        Route::get('/invoices', [CustomerPortalController::class, 'invoices'])->name('invoices');
+    });
+
     // IsoOx-Style App Modules Launcher (/app)
     Route::get('/app', [DashboardController::class, 'apps'])->name('apps');
     Route::get('/apps', fn () => redirect()->route('apps'));
@@ -52,9 +67,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Customers CRM
+    Route::post('/customers/{customer}/portal-account', [CustomerController::class, 'syncPortalAccount'])->name('customers.portal_account');
     Route::resource('customers', CustomerController::class);
 
     // Inspection & Certificates & Studio
+    Route::get('/certificates/template', [CertificateController::class, 'downloadTemplate'])->name('certificates.template');
+    Route::post('/certificates/import', [CertificateController::class, 'import'])->name('certificates.import');
     Route::get('/certificates/expiring', [CertificateController::class, 'expiring'])->name('certificates.expiring');
     Route::get('/certificates/batch-stickers', [CertificateController::class, 'batchStickers'])->name('certificates.batch_stickers');
     Route::get('/certificates/{certificate}/sticker', [CertificateController::class, 'sticker'])->name('certificates.sticker');

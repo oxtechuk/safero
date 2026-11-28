@@ -34,6 +34,16 @@
                class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm transition flex items-center gap-1.5">
                 <span>{{ __('تعديل') }}</span>
             </a>
+            <form action="{{ route('customers.destroy', $customer) }}" method="POST" class="inline" onsubmit="return confirm('{{ __('هل أنت متأكد من حذف هذا العميل وجميع سجلاته؟') }}');">
+                @csrf
+                @method('DELETE')
+                <button type="submit" 
+                        class="px-3 py-2 rounded-xl border border-red-200 bg-red-50 hover:bg-red-600 text-red-600 hover:text-white font-bold text-xs sm:text-sm transition flex items-center gap-1.5"
+                        title="{{ __('حذف العميل') }}">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                    <span>{{ __('حذف') }}</span>
+                </button>
+            </form>
         </div>
     </div>
 
@@ -71,6 +81,66 @@
                 <p class="text-slate-700 leading-relaxed">{{ $customer->notes }}</p>
             </div>
         @endif
+    </div>
+
+    <!-- Customer Portal Account Management Card -->
+    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-7">
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100 flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-blue-50 text-[#0E4DA4] flex items-center justify-center font-bold">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                </div>
+                <div>
+                    <h2 class="text-sm font-bold text-slate-900">{{ __('حساب دخول بوابة العميل (Customer Portal Access)') }}</h2>
+                    <p class="text-xs text-slate-500">{{ __('يمكن للعميل تسجيل الدخول لرؤية شهادات معداته، ونتائج الفحص، وتحميل الـ PDF والباركود') }}</p>
+                </div>
+            </div>
+
+            @if($customer->portalUser)
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold {{ $customer->portalUser->is_active ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-red-50 text-red-700 border border-red-200' }}">
+                    <span class="w-2 h-2 rounded-full {{ $customer->portalUser->is_active ? 'bg-emerald-500' : 'bg-red-500' }}"></span>
+                    {{ $customer->portalUser->is_active ? __('حساب البوابة مفعّل') : __('الحساب موقوف') }}
+                </span>
+            @else
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-500 border border-slate-200">
+                    {{ __('لم يتم إنشاء حساب دخول بعد') }}
+                </span>
+            @endif
+        </div>
+
+        <form action="{{ route('customers.portal_account', $customer) }}" method="POST" class="space-y-4">
+            @csrf
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+                <div>
+                    <label class="block text-slate-600 font-bold mb-1">{{ __('بريد تسجيل الدخول للعميل:') }}</label>
+                    <input type="email" name="email" value="{{ old('email', $customer->portalUser?->email ?? $customer->email) }}" required
+                           class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-[#0E4DA4] focus:ring-1 focus:ring-[#0E4DA4] outline-none font-en text-xs">
+                </div>
+
+                <div>
+                    <label class="block text-slate-600 font-bold mb-1">
+                        {{ $customer->portalUser ? __('تغيير كلمة المرور (اتركه فارغاً للإبقاء):') : __('تعيين كلمة المرور:') }}
+                    </label>
+                    <input type="password" name="password" placeholder="{{ $customer->portalUser ? '••••••••' : 'أدخل كلمة مرور (6 خانات فأكثر)' }}"
+                           {{ $customer->portalUser ? '' : 'required' }} minlength="6"
+                           class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-[#0E4DA4] focus:ring-1 focus:ring-[#0E4DA4] outline-none font-en text-xs">
+                </div>
+
+                <div class="flex items-center gap-4 sm:pt-6">
+                    <label class="inline-flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" name="is_active" value="1" {{ old('is_active', $customer->portalUser ? $customer->portalUser->is_active : true) ? 'checked' : '' }}
+                               class="rounded border-slate-300 text-[#0E4DA4] focus:ring-[#0E4DA4] w-4 h-4 cursor-pointer">
+                        <span class="text-xs font-bold text-slate-700">{{ __('حساب مفعّل ونشط') }}</span>
+                    </label>
+
+                    <button type="submit" 
+                            class="px-4 py-2 rounded-xl bg-[#0E4DA4] hover:bg-[#0a3a7d] text-white font-bold text-xs transition shadow-xs flex items-center gap-1.5 ms-auto">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        <span>{{ $customer->portalUser ? __('تحديث حساب العميل') : __('إنشاء وتفعيل الحساب') }}</span>
+                    </button>
+                </div>
+            </div>
+        </form>
     </div>
 
     <!-- Customer Certificates -->

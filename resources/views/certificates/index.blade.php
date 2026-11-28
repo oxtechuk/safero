@@ -3,7 +3,7 @@
 @section('title', 'شهادات الفحص الشامل - Inspection Certificates')
 
 @section('content')
-<div class="space-y-4">
+<div class="space-y-4" x-data="{ importModalOpen: false, selectedFileName: '' }">
 
     <!-- Odoo Enterprise Control Panel -->
     <x-odoo-control-panel 
@@ -78,6 +78,16 @@
             </div>
 
             <div class="flex items-center gap-2">
+                <!-- Import Excel / CSV Button -->
+                <button type="button" 
+                        @click="importModalOpen = true"
+                        class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 hover:text-[#0E4DA4] text-xs font-bold transition flex items-center gap-1.5 shadow-2xs">
+                    <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                    </svg>
+                    <span>{{ __('استيراد شهادات (Excel)') }}</span>
+                </button>
+
                 <a href="{{ route('certificates.create') }}" 
                    class="px-3 py-1.5 rounded-lg bg-[#0E4DA4] hover:bg-blue-800 text-white text-xs font-bold transition flex items-center gap-1 shadow-2xs">
                     <span>{{ __('+ شهادة فحص جديدة') }}</span>
@@ -130,6 +140,20 @@
             <a href="{{ route('certificates.index') }}" class="text-[#0E4DA4] hover:underline text-xs font-semibold mr-1">
                 مسح الكل
             </a>
+        </div>
+    @endif
+
+    @if(session('import_warnings'))
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 space-y-1">
+            <div class="font-bold flex items-center gap-1.5 text-amber-800">
+                <span>⚠️</span>
+                <span>{{ __('تنبيهات أثناء الاستيراد:') }}</span>
+            </div>
+            <ul class="list-disc list-inside space-y-0.5 text-amber-700 pr-2">
+                @foreach(session('import_warnings') as $warning)
+                    <li>{{ $warning }}</li>
+                @endforeach
+            </ul>
         </div>
     @endif
 
@@ -315,6 +339,13 @@
                                        title="تعديل">
                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                     </a>
+                                    <form action="{{ route('certificates.destroy', $cert) }}" method="POST" class="inline" onsubmit="return confirm('{{ __('هل أنت متأكد من رغبتك في حذف هذه الشهادة نهائياً؟') }}');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="p-1 rounded text-slate-400 hover:text-red-600 hover:bg-red-50 transition" title="{{ __('حذف الشهادة') }}">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                        </button>
+                                    </form>
                                 </div>
                             </td>
                         </tr>
@@ -403,6 +434,13 @@
                         <a href="{{ route('certificates.show', $cert) }}" class="p-1 rounded text-slate-400 hover:text-slate-800 transition" title="عرض">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                         </a>
+                        <form action="{{ route('certificates.destroy', $cert) }}" method="POST" class="inline" onsubmit="return confirm('{{ __('هل أنت متأكد من رغبتك في حذف هذه الشهادة نهائياً؟') }}');">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="p-1 rounded text-slate-400 hover:text-red-600 transition" title="{{ __('حذف') }}">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -471,7 +509,139 @@
     }
 
     function batchExportCsv() {
-        alert('جاري تجهيز تقرير Excel لشهادات الفحص المحددة...');
+        const checked = document.querySelectorAll('.cert-row-checkbox:checked');
+        if (checked.length === 0) {
+            window.location.href = '{{ route('certificates.template') }}';
+            return;
+        }
+        alert('جاري تصدير السجلات المحددة إلى ملف Excel/CSV...');
     }
 </script>
+
+<!-- Bulk Import Popup Modal (Alpine.js) -->
+<div x-show="importModalOpen" 
+     x-cloak
+     class="fixed inset-0 z-50 overflow-y-auto"
+     aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <!-- Backdrop -->
+    <div x-show="importModalOpen"
+         x-transition:enter="ease-out duration-300"
+         x-transition:enter-start="opacity-0"
+         x-transition:enter-end="opacity-100"
+         x-transition:leave="ease-in duration-200"
+         x-transition:leave-start="opacity-100"
+         x-transition:leave-end="opacity-0"
+         class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity" 
+         @click="importModalOpen = false"></div>
+
+    <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+        <div x-show="importModalOpen"
+             x-transition:enter="ease-out duration-300"
+             x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+             x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+             x-transition:leave="ease-in duration-200"
+             x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+             x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+             class="relative transform overflow-hidden rounded-2xl bg-white text-right shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-xl border border-slate-200">
+            
+            <!-- Modal Header -->
+            <div class="bg-gradient-to-r from-slate-900 to-[#0E4DA4] px-6 py-4 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center border border-white/20">
+                        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold" id="modal-title">{{ __('استيراد شهادات الفحص دفعة واحدة') }}</h3>
+                        <p class="text-[11px] text-slate-300 font-normal">{{ __('استيراد الشهادات عبر ملف Excel أو CSV مع إنشاء بيانات العملاء تلقائياً') }}</p>
+                    </div>
+                </div>
+                <button type="button" @click="importModalOpen = false" class="text-slate-300 hover:text-white transition p-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 space-y-5">
+                <!-- Step 1: Download Template -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-center justify-between gap-3">
+                    <div class="space-y-0.5">
+                        <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                            <span class="w-4 h-4 rounded-full bg-blue-100 text-[#0E4DA4] text-[10px] font-bold flex items-center justify-center">1</span>
+                            {{ __('تحميل نموذج الإكسيل الجاهز (Template)') }}
+                        </span>
+                        <p class="text-[11px] text-slate-500 leading-relaxed">
+                            {{ __('قم بتحميل النموذج المعتمد واملأ أعمدة الشهادات والمعدات ثم ارفعه هنا.') }}
+                        </p>
+                    </div>
+                    <a href="{{ route('certificates.template') }}" 
+                       download
+                       class="shrink-0 px-3 py-2 rounded-lg bg-white border border-slate-300 hover:border-emerald-500 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-bold transition flex items-center gap-1.5 shadow-2xs">
+                        <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                        </svg>
+                        <span>{{ __('تحميل النموذج CSV') }}</span>
+                    </a>
+                </div>
+
+                <!-- Step 2: Upload File Form -->
+                <form action="{{ route('certificates.import') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+                    @csrf
+                    <div>
+                        <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5 mb-2">
+                            <span class="w-4 h-4 rounded-full bg-blue-100 text-[#0E4DA4] text-[10px] font-bold flex items-center justify-center">2</span>
+                            {{ __('رفع ملف الإكسيل المعبأ (Excel / CSV)') }}
+                        </span>
+
+                        <label class="border-2 border-dashed border-slate-300 hover:border-[#0E4DA4] bg-slate-50/50 hover:bg-blue-50/20 rounded-xl p-6 flex flex-col items-center justify-center cursor-pointer transition group">
+                            <input type="file" 
+                                   name="file" 
+                                   required 
+                                   accept=".xlsx,.xls,.csv,.txt"
+                                   @change="selectedFileName = $event.target.files[0] ? $event.target.files[0].name : ''"
+                                   class="sr-only">
+                            
+                            <div class="w-10 h-10 rounded-full bg-blue-50 text-[#0E4DA4] flex items-center justify-center mb-2 group-hover:scale-110 transition">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                                </svg>
+                            </div>
+                            
+                            <span class="text-xs font-bold text-slate-700" x-text="selectedFileName ? selectedFileName : '{{ __('اضغط لاختيار الملف أو اسحبه هنا') }}'"></span>
+                            <span class="text-[10px] text-slate-400 mt-1 font-en">الصيغ المدعومة: .xlsx, .csv, .txt (الحد الأقصى: 15MB)</span>
+                        </label>
+                    </div>
+
+                    <!-- Instructions Pills -->
+                    <div class="bg-amber-50 border border-amber-200/80 rounded-xl p-3 text-[11px] text-amber-900 leading-relaxed flex items-start gap-2">
+                        <span class="text-amber-600 font-bold mt-0.5">💡</span>
+                        <div>
+                            <strong class="block font-bold mb-0.5">{{ __('ملاحظات هامة أثناء الاستيراد:') }}</strong>
+                            <ul class="list-disc list-inside space-y-0.5 text-amber-800">
+                                <li>{{ __('في حال عدم وجود العميل بالنظام، سيتم إنشاؤه وتثبيته تلقائياً.') }}</li>
+                                <li>{{ __('إذا تركت خانة "رقم الشهادة" فارغة، سيقوم النظام بتوليد الأرقام التسلسلية تلقائياً.') }}</li>
+                                <li>{{ __('نوع المعدة يقبل (crane, accessory, general)، وللأوناش تُضاف الشيك ليست المعتمدة فورياً.') }}</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Actions Buttons -->
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+                        <button type="button" 
+                                @click="importModalOpen = false" 
+                                class="px-4 py-2 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-600 text-xs font-bold transition">
+                            {{ __('إلغاء') }}
+                        </button>
+                        <button type="submit" 
+                                class="px-5 py-2 rounded-lg bg-[#0E4DA4] hover:bg-blue-800 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            <span>{{ __('بدء الاستيراد الآن') }}</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
 @endsection

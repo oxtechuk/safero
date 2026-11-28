@@ -1105,7 +1105,7 @@
     </div>
 
     <!-- Main View Content -->
-    <main class="flex-1 pb-20 md:pb-10 print:pb-0 print:m-0">
+    <main class="flex-1 pb-24 md:pb-10 print:pb-0 print:m-0">
         @yield('content')
     </main>
 

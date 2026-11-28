@@ -8,6 +8,7 @@ use App\Models\Inspection;
 use App\Models\Invoice;
 use App\Models\Trainee;
 use App\Models\TrainingCertificate;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
@@ -49,22 +50,24 @@ class DashboardController extends Controller
      */
     protected function getStats(): array
     {
-        return [
-            'total_customers' => Customer::count(),
-            'total_certificates' => Certificate::count(),
-            'total_inspections' => Inspection::count(),
-            'total_invoices' => Invoice::count(),
-            'total_revenue' => (float) Invoice::sum('total_amount'),
-            'total_trainees' => Trainee::count(),
-            'total_training_certificates' => TrainingCertificate::count(),
-            'valid_certificates' => Certificate::where('status', 'issued')
-                ->where('is_safe_to_operate', true)
-                ->where('next_examination_due_date', '>=', now())
-                ->count(),
-            'due_soon' => Certificate::where('status', 'issued')
-                ->whereBetween('next_examination_due_date', [now(), now()->addDays(30)])
-                ->count(),
-        ];
+        return Cache::remember('safero_dashboard_stats', 300, function () {
+            return [
+                'total_customers' => Customer::count(),
+                'total_certificates' => Certificate::count(),
+                'total_inspections' => Inspection::count(),
+                'total_invoices' => Invoice::count(),
+                'total_revenue' => (float) Invoice::sum('total_amount'),
+                'total_trainees' => Trainee::count(),
+                'total_training_certificates' => TrainingCertificate::count(),
+                'valid_certificates' => Certificate::where('status', 'issued')
+                    ->where('is_safe_to_operate', true)
+                    ->where('next_examination_due_date', '>=', now())
+                    ->count(),
+                'due_soon' => Certificate::where('status', 'issued')
+                    ->whereBetween('next_examination_due_date', [now(), now()->addDays(30)])
+                    ->count(),
+            ];
+        });
     }
 
     /**

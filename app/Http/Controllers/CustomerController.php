@@ -3,8 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Customer;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class CustomerController extends Controller
@@ -53,7 +56,7 @@ class CustomerController extends Controller
 
     public function show(Customer $customer): View
     {
-        $customer->load(['certificates' => function ($query) {
+        $customer->load(['portalUser', 'certificates' => function ($query) {
             $query->latest('thorough_examination_date');
         }]);
 
@@ -89,5 +92,55 @@ class CustomerController extends Controller
 
         return redirect()->route('customers.index')
             ->with('success', 'تم حذف العميل بنجاح.');
+    }
+
+    /**
+     * Create or update portal access user for customer.
+     */
+    public function syncPortalAccount(Request $request, Customer $customer): RedirectResponse
+    {
+        $validated = $request->validate([
+            'email' => [
+                'required',
+                'email',
+                'max:255',
+                Rule::unique('users')->ignore($customer->portalUser?->id),
+            ],
+            'password' => 'nullable|string|min:6',
+            'is_active' => 'nullable|boolean',
+        ]);
+
+        $portalUser = $customer->portalUser;
+
+        if ($portalUser) {
+            $data = [
+                'email' => $validated['email'],
+                'is_active' => $request->has('is_active'),
+            ];
+            if (! empty($validated['password'])) {
+                $data['password'] = Hash::make($validated['password']);
+            }
+            $portalUser->update($data);
+
+            return back()->with('success', __('تم تحديث حساب بوابة العميل بنجاح.'));
+        }
+
+        if (empty($validated['password'])) {
+            return back()->withErrors(['password' => __('يرجى إدخال كلمة مرور لحساب العميل الجديد.')]);
+        }
+
+        User::create([
+            'customer_id' => $customer->id,
+            'name' => $customer->contact_person ?: $customer->name,
+            'email' => $validated['email'],
+            'password' => Hash::make($validated['password']),
+            'role' => 'customer',
+            'phone' => $customer->phone,
+            'job_title_ar' => 'حساب بوابة العميل',
+            'job_title_en' => 'Customer Portal Account',
+            'is_active' => true,
+        ]);
+
+        return back()->with('success', __('تم إنشاء حساب الدخول لبوابة العميل بنجاح. يمكن للعميل الآن تسجيل الدخول.'));
     }
 }

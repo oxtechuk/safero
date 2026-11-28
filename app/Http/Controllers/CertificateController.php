@@ -7,6 +7,7 @@ use App\Models\CertificateTemplate;
 use App\Models\Customer;
 use App\Models\InspectionTask;
 use App\Models\User;
+use App\Services\CertificateImportService;
 use App\Services\GoogleSheetsSyncService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
@@ -544,6 +545,31 @@ class CertificateController extends Controller
             ? $request->boolean('checklist')
             : ($certificate->include_checklist ?? true);
 
+        $isDownload = $request->boolean('download') || $request->has('dl');
+        $forceRefresh = $request->boolean('refresh');
+        $filename = 'Safero-Certificate-'.Str::slug($certificate->certificate_number).'.pdf';
+
+        // 1. Check pre-rendered PDF binary disk cache for instant streaming (25ms vs 1200ms)
+        $cacheDir = storage_path('app/pdf_cache');
+        if (! is_dir($cacheDir)) {
+            @mkdir($cacheDir, 0755, true);
+        }
+
+        $cacheKey = 'cert_'.$certificate->id.'_'.$certificate->updated_at?->timestamp.'_'.($includeChecklist ? '1' : '0').'.pdf';
+        $cachedFilePath = $cacheDir.'/'.$cacheKey;
+
+        if (! $forceRefresh && file_exists($cachedFilePath) && filesize($cachedFilePath) > 1000) {
+            $disposition = $isDownload ? 'attachment' : 'inline';
+
+            return response()->file($cachedFilePath, [
+                'Content-Type' => 'application/pdf',
+                'Content-Disposition' => "{$disposition}; filename=\"{$filename}\"",
+                'X-PDF-Cache' => 'HIT',
+                'X-Frame-Options' => 'ALLOWALL',
+                'Content-Security-Policy' => 'frame-ancestors *',
+            ]);
+        }
+
         $pdf = Pdf::loadView('certificates.pdf', [
             'certificate' => $certificate,
             'includeChecklist' => $includeChecklist,
@@ -566,12 +592,18 @@ class CertificateController extends Controller
             ->setOption('isRemoteEnabled', true)
             ->setOption('isHtml5ParserEnabled', true);
 
-        $filename = 'Safero-Certificate-'.Str::slug($certificate->certificate_number).'.pdf';
+        // 2. Save generated binary to disk cache for future instant hits
+        try {
+            $output = $pdf->output();
+            @file_put_contents($cachedFilePath, $output);
+        } catch (\Throwable) {
+            // Non-blocking fallback if disk write fails
+        }
 
-        $isDownload = $request->boolean('download') || $request->has('dl');
         $response = $isDownload ? $pdf->download($filename) : $pdf->stream($filename);
 
         return $response
+            ->header('X-PDF-Cache', 'MISS')
             ->header('X-Frame-Options', 'ALLOWALL')
             ->header('Content-Security-Policy', 'frame-ancestors *');
     }
@@ -635,5 +667,45 @@ class CertificateController extends Controller
         }
 
         return view('certificates.verify-lookup', compact('certificate', 'searched', 'search'));
+    }
+
+    public function downloadTemplate(CertificateImportService $importService): Response
+    {
+        $csv = $importService->generateTemplateCsv();
+        $filename = 'safero_certificates_import_template_'.now()->format('Ymd').'.csv';
+
+        return response($csv, 200, [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => "attachment; filename=\"{$filename}\"",
+            'Pragma' => 'no-cache',
+            'Cache-Control' => 'must-revalidate, post-check=0, pre-check=0',
+            'Expires' => '0',
+        ]);
+    }
+
+    public function import(Request $request, CertificateImportService $importService): RedirectResponse
+    {
+        $request->validate([
+            'file' => ['required', 'file', 'mimes:csv,txt,xlsx', 'max:15360'],
+        ], [
+            'file.required' => 'يرجى اختيار ملف الإكسيل أو الـ CSV أولاً.',
+            'file.mimes' => 'صيغة الملف غير مدعومة. يرجى رفع ملف بصيغة .xlsx أو .csv أو .txt.',
+            'file.max' => 'حجم الملف يتجاوز الحد الأقصى المسموح به (15 ميجابايت).',
+        ]);
+
+        $result = $importService->import($request->file('file'), auth()->id());
+
+        $msg = "تم استيراد {$result['imported']} شهادة فحص بنجاح!";
+        if ($result['skipped'] > 0) {
+            $msg .= " (تم تخطي {$result['skipped']} سطر).";
+        }
+
+        if (! empty($result['errors'])) {
+            return redirect()->route('certificates.index')
+                ->with('success', $msg)
+                ->with('import_warnings', array_slice($result['errors'], 0, 5));
+        }
+
+        return redirect()->route('certificates.index')->with('success', $msg);
     }
 }

@@ -10,34 +10,34 @@
         if (!this.searchQuery) return true;
         return section.toLowerCase().includes(this.searchQuery.toLowerCase());
     }
-}" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-4">
+}" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 space-y-3 sm:space-y-4 pb-28 md:pb-12">
 
-    <!-- Top Sticky IsoOx Enterprise Control Panel for Settings (Image 1 Exact Match) -->
-    <div class="bg-white rounded-xl border border-slate-200 px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs sticky top-14 z-30">
-        <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-lg bg-[#714B67]/10 flex items-center justify-center p-1.5 border border-[#714B67]/20 text-[#714B67]">
-                <img src="{{ asset('branding/IsoOx-icons/settings.svg') }}" class="w-6 h-6 object-contain" alt="Settings">
+    <!-- Top IsoOx Enterprise Control Panel for Settings (Image 1 Exact Match) -->
+    <div class="bg-white rounded-xl border border-slate-200 px-3 sm:px-6 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-3 shadow-xs lg:sticky lg:top-14 z-30">
+        <div class="flex items-center gap-2.5 sm:gap-3">
+            <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#714B67]/10 flex items-center justify-center p-1.5 border border-[#714B67]/20 text-[#714B67] shrink-0">
+                <img src="{{ asset('branding/IsoOx-icons/settings.svg') }}" class="w-5 h-5 sm:w-6 sm:h-6 object-contain" alt="Settings">
             </div>
             <div>
                 <div class="flex items-center gap-2">
-                    <h1 class="text-base sm:text-lg font-black text-slate-900 tracking-tight leading-tight">{{ __('الإعدادات (Settings)') }}</h1>
+                    <h1 class="text-sm sm:text-lg font-black text-slate-900 tracking-tight leading-tight">{{ __('الإعدادات (Settings)') }}</h1>
                     <span class="text-[10px] font-bold bg-purple-50 text-[#714B67] border border-purple-200 px-2 py-0.5 rounded-full font-mono">IsoOx v .1</span>
                 </div>
-                <p class="text-xs text-slate-500 font-en">Company Profile, Users, Branding, Localization &amp; SaaS Configuration</p>
+                <p class="text-[11px] sm:text-xs text-slate-500 font-en hidden sm:block">Company Profile, Users, Branding, Localization &amp; SaaS Configuration</p>
             </div>
         </div>
 
         <!-- Action Buttons: Save & Discard (Image 1 Layout) -->
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 ms-auto sm:ms-0">
             <button type="submit" 
                     form="settingsForm"
-                    class="px-4 py-2 rounded-lg bg-[#714B67] hover:bg-[#5b3c53] text-white font-bold text-xs sm:text-sm shadow-xs transition flex items-center gap-1.5 active:scale-95">
+                    class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg bg-[#714B67] hover:bg-[#5b3c53] text-white font-bold text-xs sm:text-sm shadow-xs transition flex items-center gap-1.5 active:scale-95 cursor-pointer">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                 <span>{{ __('حفظ (Save)') }}</span>
             </button>
 
             <a href="{{ route('apps') }}" 
-               class="px-3.5 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm transition">
+               class="px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm transition">
                 {{ __('تراجع (Discard)') }}
             </a>
 
@@ -54,11 +54,63 @@
         </div>
     </div>
 
+    <!-- Mobile Horizontal Tabs Bar (Compact scrolling pills instead of giant vertical block) -->
+    <div class="lg:hidden flex items-center gap-1.5 overflow-x-auto py-1 px-1 bg-white rounded-xl border border-slate-200 shadow-2xs scrollbar-none text-xs whitespace-nowrap">
+        <button type="button" @click="activeTab = 'general'"
+                :class="activeTab === 'general' ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 bg-slate-50 hover:bg-slate-100 font-medium'"
+                class="px-3 py-1.5 rounded-lg flex items-center gap-1.5 shrink-0 transition">
+            <img src="{{ asset('branding/IsoOx-icons/settings.svg') }}" class="w-3.5 h-3.5 object-contain">
+            <span>{{ __('العامة') }}</span>
+        </button>
+        <button type="button" @click="activeTab = 'company'"
+                :class="activeTab === 'company' ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 bg-slate-50 hover:bg-slate-100 font-medium'"
+                class="px-3 py-1.5 rounded-lg flex items-center gap-1.5 shrink-0 transition">
+            <img src="{{ asset('branding/IsoOx-icons/crm.svg') }}" class="w-3.5 h-3.5 object-contain">
+            <span>{{ __('بيانات الشركة') }}</span>
+        </button>
+        <button type="button" @click="activeTab = 'branding'"
+                :class="activeTab === 'branding' ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 bg-slate-50 hover:bg-slate-100 font-medium'"
+                class="px-3 py-1.5 rounded-lg flex items-center gap-1.5 shrink-0 transition">
+            <img src="{{ asset('branding/IsoOx-icons/sign.svg') }}" class="w-3.5 h-3.5 object-contain">
+            <span>{{ __('الهوية والأختام') }}</span>
+        </button>
+        <button type="button" @click="activeTab = 'certificates'"
+                :class="activeTab === 'certificates' ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 bg-slate-50 hover:bg-slate-100 font-medium'"
+                class="px-3 py-1.5 rounded-lg flex items-center gap-1.5 shrink-0 transition">
+            <img src="{{ asset('branding/IsoOx-icons/quality_control.svg') }}" class="w-3.5 h-3.5 object-contain">
+            <span>{{ __('معايير الفحص') }}</span>
+        </button>
+        <button type="button" @click="activeTab = 'training'"
+                :class="activeTab === 'training' ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 bg-slate-50 hover:bg-slate-100 font-medium'"
+                class="px-3 py-1.5 rounded-lg flex items-center gap-1.5 shrink-0 transition">
+            <img src="{{ asset('branding/IsoOx-icons/industry_certification.svg') }}" class="w-3.5 h-3.5 object-contain">
+            <span>{{ __('شهادات التدريب') }}</span>
+        </button>
+        <button type="button" @click="activeTab = 'saas'"
+                :class="activeTab === 'saas' ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 bg-slate-50 hover:bg-slate-100 font-medium'"
+                class="px-3 py-1.5 rounded-lg flex items-center gap-1.5 shrink-0 transition">
+            <img src="{{ asset('branding/IsoOx-icons/apps.svg') }}" class="w-3.5 h-3.5 object-contain">
+            <span>{{ __('المديولات') }}</span>
+        </button>
+        <button type="button" @click="activeTab = 'technical'"
+                :class="activeTab === 'technical' ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 bg-slate-50 hover:bg-slate-100 font-medium'"
+                class="px-3 py-1.5 rounded-lg flex items-center gap-1.5 shrink-0 transition">
+            <img src="{{ asset('branding/IsoOx-icons/board.svg') }}" class="w-3.5 h-3.5 object-contain">
+            <span>{{ __('عناصر القوائم') }}</span>
+        </button>
+        <button type="button" @click="activeTab = 'google_sheets'"
+                :class="activeTab === 'google_sheets' ? 'bg-[#006837] text-white font-bold shadow-xs' : 'text-slate-700 bg-slate-50 hover:bg-slate-100 font-medium'"
+                class="px-3 py-1.5 rounded-lg flex items-center gap-1.5 shrink-0 transition">
+            <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span>{{ __('Google Sheets') }}</span>
+        </button>
+    </div>
+
     <!-- Main Settings Two-Column Layout (IsoOx Enterprise Pattern from Image 1) -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         
-        <!-- Left Sidebar: Settings Navigation Tabs (Image 1 Match: General Settings, Sales, Invoicing, Technical) -->
-        <div class="lg:col-span-3 bg-white rounded-xl border border-slate-200 shadow-xs p-2 space-y-1 sticky top-32">
+        <!-- Desktop Sidebar: Settings Navigation Tabs (Hidden on mobile) -->
+        <div class="hidden lg:block lg:col-span-3 bg-white rounded-xl border border-slate-200 shadow-xs p-2 space-y-1 sticky top-32">
             <span class="px-3 pt-2 pb-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
                 {{ __('أقسام التهيئة والتحكم (Configuration)') }}
             </span>

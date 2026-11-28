@@ -45,6 +45,18 @@
                 <span>تعديل</span>
             </a>
 
+            <!-- Delete Button -->
+            <form action="{{ route('training-certificates.destroy', $trainingCertificate) }}" method="POST" class="inline" onsubmit="return confirm('{{ __('هل أنت متأكد من حذف هذه الشهادة التدريبية نهائياً؟') }}');">
+                @csrf
+                @method('DELETE')
+                <button type="submit" 
+                        class="px-3 py-1.5 rounded-md border border-red-200 bg-red-50 hover:bg-red-600 text-red-600 hover:text-white text-xs font-bold transition flex items-center gap-1"
+                        title="{{ __('حذف الشهادة') }}">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                    <span>{{ __('حذف') }}</span>
+                </button>
+            </form>
+
             <!-- IsoOx Status Pipeline Arrow Badges -->
             <div class="inline-flex items-center rounded border border-slate-300 overflow-hidden text-[11px] font-bold select-none bg-white">
                 <span class="px-2.5 py-1 {{ $trainingCertificate->status === 'draft' ? 'bg-sky-50 text-sky-700 font-extrabold border-r border-slate-200' : 'text-slate-400 border-r border-slate-200' }}">
