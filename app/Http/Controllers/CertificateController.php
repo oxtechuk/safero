@@ -635,23 +635,25 @@ class CertificateController extends Controller
             'dirSignBase64' => $dirSignInfo['base64'],
             'dirSignMime' => $dirSignInfo['mime'],
         ])->setPaper('a4', 'portrait')
+            ->setOption('defaultFont', 'DejaVu Sans')
             ->setOption('isRemoteEnabled', true)
             ->setOption('isHtml5ParserEnabled', true);
 
-        // 2. Save generated binary to disk cache for future instant hits
-        try {
-            $output = $pdf->output();
+        // 2. Render PDF binary once, cache to disk, and stream the exact same bytes
+        $output = $pdf->output();
+        if (is_dir($cacheDir) && is_writable($cacheDir)) {
             @file_put_contents($cachedFilePath, $output);
-        } catch (\Throwable) {
-            // Non-blocking fallback if disk write fails
         }
 
-        $response = $isDownload ? $pdf->download($filename) : $pdf->stream($filename);
+        $disposition = $isDownload ? 'attachment' : 'inline';
 
-        return $response
-            ->header('X-PDF-Cache', 'MISS')
-            ->header('X-Frame-Options', 'ALLOWALL')
-            ->header('Content-Security-Policy', 'frame-ancestors *');
+        return response($output, 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => "{$disposition}; filename=\"{$filename}\"",
+            'X-PDF-Cache' => 'MISS',
+            'X-Frame-Options' => 'ALLOWALL',
+            'Content-Security-Policy' => 'frame-ancestors *',
+        ]);
     }
 
     public function verify(string $uuid): View
