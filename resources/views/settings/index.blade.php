@@ -569,6 +569,16 @@
                                    class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-en focus:border-[#714B67] focus:ring-1 focus:ring-[#714B67] outline-none" dir="ltr">
                         </div>
 
+                        <!-- WordPress Certificate Verification URL -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('رابط التحقق من الشهادات (WordPress)') }}</label>
+                            <input type="url" 
+                                   name="wordpress_verify_url" 
+                                   value="{{ setting('wordpress_verify_url', config('app.wordpress_verify_url', 'https://safero-eg.com/verification/')) }}" 
+                                   placeholder="https://safero-eg.com/verification/"
+                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-en focus:border-[#714B67] focus:ring-1 focus:ring-[#714B67] outline-none" dir="ltr">
+                        </div>
+
                         <!-- Commercial Registration -->
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('رقم السجل التجاري (CR)') }}</label>

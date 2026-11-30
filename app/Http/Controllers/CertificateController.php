@@ -567,6 +567,22 @@ class CertificateController extends Controller
         $equipmentPhotosDataUris = [];
         if ($includePhotos) {
             foreach ($certificate->equipment_photos as $photoPath) {
+                $cleanPhotoPath = public_path(ltrim((string) $photoPath, '/\\'));
+                if (file_exists($cleanPhotoPath) && strtolower(pathinfo($cleanPhotoPath, PATHINFO_EXTENSION)) === 'webp' && function_exists('imagecreatefromwebp')) {
+                    $img = @imagecreatefromwebp($cleanPhotoPath);
+                    if ($img) {
+                        ob_start();
+                        imagejpeg($img, null, 85);
+                        $jpegBytes = ob_get_clean();
+                        imagedestroy($img);
+                        if ($jpegBytes) {
+                            $equipmentPhotosDataUris[] = 'data:image/jpeg;base64,'.base64_encode($jpegBytes);
+
+                            continue;
+                        }
+                    }
+                }
+
                 $resolvedPhoto = $resolveFilePath($photoPath);
                 if ($resolvedPhoto && ! empty($resolvedPhoto['uri'])) {
                     $equipmentPhotosDataUris[] = $resolvedPhoto['uri'];
@@ -584,7 +600,7 @@ class CertificateController extends Controller
             @mkdir($cacheDir, 0755, true);
         }
 
-        $cacheKey = 'cert_'.$certificate->id.'_'.$certificate->updated_at?->timestamp.'_'.($includeChecklist ? '1' : '0').'_'.($includePhotos ? '1' : '0').'.pdf';
+        $cacheKey = 'cert_v2_'.$certificate->id.'_'.$certificate->updated_at?->timestamp.'_'.($includeChecklist ? '1' : '0').'_'.($includePhotos ? '1' : '0').'_'.substr(md5($verifyUrl), 0, 8).'.pdf';
         $cachedFilePath = $cacheDir.'/'.$cacheKey;
 
         if (! $forceRefresh && file_exists($cachedFilePath) && filesize($cachedFilePath) > 1000) {

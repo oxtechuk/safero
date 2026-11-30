@@ -220,11 +220,11 @@ class Certificate extends Model
 
     public function getVerificationUrlAttribute(): string
     {
-        $wpVerifyUrl = env('WORDPRESS_VERIFY_URL');
-        if (! empty($wpVerifyUrl)) {
+        $wpVerifyUrl = trim((string) (setting('wordpress_verify_url') ?: config('app.wordpress_verify_url', '')));
+        if ($wpVerifyUrl !== '') {
             $separator = str_contains($wpVerifyUrl, '?') ? '&' : '?';
 
-            return rtrim($wpVerifyUrl, '/').$separator.'cert='.urlencode($this->certificate_number);
+            return $wpVerifyUrl.$separator.'cert='.urlencode($this->certificate_number);
         }
 
         return route('certificates.verify', ['uuid' => $this->uuid]);

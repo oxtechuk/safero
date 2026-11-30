@@ -123,4 +123,6 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    'wordpress_verify_url' => env('WORDPRESS_VERIFY_URL', 'https://safero-eg.com/verification/'),
+
 ];

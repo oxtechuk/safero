@@ -196,6 +196,7 @@ class SettingController extends Controller
             'saas_allow_registration' => 'nullable|boolean',
             'google_sheets_webhook_url' => 'nullable|url|max:500',
             'google_sheet_id' => 'nullable|string|max:200',
+            'wordpress_verify_url' => 'nullable|url|max:255',
             'sticker_phone' => 'nullable|string|max:50',
             'sticker_website' => 'nullable|string|max:150',
             'sticker_tagline' => 'nullable|string|max:255',
@@ -214,7 +215,7 @@ class SettingController extends Controller
             'branding' => ['sticker_phone', 'sticker_website', 'sticker_tagline'],
             'localization' => ['app_locale', 'app_direction', 'app_timezone', 'app_currency'],
             'saas' => ['saas_enabled', 'saas_allow_registration'],
-            'integrations' => ['google_sheets_webhook_url', 'google_sheet_id'],
+            'integrations' => ['google_sheets_webhook_url', 'google_sheet_id', 'wordpress_verify_url'],
         ];
 
         foreach ($fields as $group => $keys) {

@@ -2015,5 +2015,6 @@
     "تعذر تحديث حالة المهمة، يرجى المحاولة مرة أخرى.": "Could not update task status. Please try again.",
     "حذف المهام متاح لمدير النظام فقط.": "Deleting tasks is restricted to system administrators only.",
     "تم تحديث حالة المهمة بنجاح.": "Task status updated successfully.",
-    "تم حذف المهمة بنجاح.": "Task deleted successfully."
+    "تم حذف المهمة بنجاح.": "Task deleted successfully.",
+    "رابط التحقق من الشهادات (WordPress)": "Certificate Verification URL (WordPress)"
 }
