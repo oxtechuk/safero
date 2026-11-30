@@ -47,7 +47,7 @@
         <div class="flex items-center gap-3">
             <a href="{{ $isCert ? route('certificates.show', $certificate) : route('inspections.inspect', $inspection) }}" 
                class="p-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition"
-               title="الرجوع">
+               title="{{ __('الرجوع') }}">
                 <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
             </a>
             <div>
@@ -60,7 +60,7 @@
                     </h1>
                 </div>
                 <p class="text-xs text-slate-500">
-                    كود المعدة: <span class="font-bold text-[#0E4DA4] font-mono">{{ $equipmentId }}</span> &mdash; الحالة: <span class="font-bold {{ $isSafe ? 'text-emerald-700' : 'text-rose-700' }}">{{ $resultText }}</span>
+                    كود المعدة: <span class="font-bold text-[#0E4DA4] font-mono">{{ $equipmentId }}</span> {{ __('&mdash; الحالة:') }} <span class="font-bold {{ $isSafe ? 'text-emerald-700' : 'text-rose-700' }}">{{ $resultText }}</span>
                 </p>
             </div>
         </div>
@@ -75,14 +75,14 @@
                         :class="layout === 'single' ? 'bg-[#006837] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'"
                         class="px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5">
                     <span>🏷️</span>
-                    <span>استيكر فردي (افتراضي)</span>
+                    <span>{{ __('استيكر فردي (افتراضي)') }}</span>
                 </button>
                 <button type="button" 
                         @click="layout = 'a4_grid'"
                         :class="layout === 'a4_grid' ? 'bg-[#006837] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'"
                         class="px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5">
                     <span>📄</span>
-                    <span>ورقة A4 (4 استيكرات 2×2)</span>
+                    <span>{{ __('ورقة A4 (4 استيكرات 2×2)') }}</span>
                 </button>
             </div>
 
@@ -90,7 +90,7 @@
             <button type="button" onclick="window.print()" 
                     class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#006837] to-[#15803d] hover:from-[#00502a] hover:to-[#166534] text-white text-xs sm:text-sm font-extrabold transition flex items-center gap-2 shadow-md hover:shadow-lg cursor-pointer active:scale-95">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-                <span>طباعة الآن (Print)</span>
+                <span>{{ __('طباعة الآن (Print)') }}</span>
             </button>
         </div>
     </div>
@@ -100,10 +100,10 @@
         <div class="flex items-center gap-2">
             <span class="text-base">💡</span>
             <span>
-                <strong x-show="layout === 'single'">وضع الطباعة الفردية (افتراضي):</strong>
-                <strong x-show="layout === 'a4_grid'">وضع الطباعة المجمعة:</strong>
-                <span x-show="layout === 'single'">استيكر منفرد ملائم تماماً للطابعات الحرارية والباركود الرول (80×120 مم) أو الطابعات المكتبية المباشرة.</span>
-                <span x-show="layout === 'a4_grid'">ورقة A4 تحتوي على 4 كروت مطابقة وموزعة بنظام 2×2 مع خطوط قص واضحة لوضعها على أجزاء المعدة المختلفة.</span>
+                <strong x-show="layout === 'single'">{{ __('وضع الطباعة الفردية (افتراضي):') }}</strong>
+                <strong x-show="layout === 'a4_grid'">{{ __('وضع الطباعة المجمعة:') }}</strong>
+                <span x-show="layout === 'single'">{{ __('استيكر منفرد ملائم تماماً للطابعات الحرارية والباركود الرول (80×120 مم) أو الطابعات المكتبية المباشرة.') }}</span>
+                <span x-show="layout === 'a4_grid'">{{ __('ورقة A4 تحتوي على 4 كروت مطابقة وموزعة بنظام 2×2 مع خطوط قص واضحة لوضعها على أجزاء المعدة المختلفة.') }}</span>
             </span>
         </div>
         <span class="font-mono font-bold text-[#0E4DA4]">

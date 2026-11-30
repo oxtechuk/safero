@@ -5,19 +5,23 @@ use App\Http\Controllers\CertificateController;
 use App\Http\Controllers\CertificateTemplateController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\CustomerPortalController;
+use App\Http\Controllers\CustomerRequestController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\InspectionController;
 use App\Http\Controllers\InspectionTaskController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\LanguageController;
+use App\Http\Controllers\QuotationController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\TraineeController;
 use App\Http\Controllers\TrainingCertificateController;
 use App\Http\Controllers\UserController;
+use App\Http\Middleware\EnsureAdminAccess;
 use App\Http\Middleware\EnsureCustomerPortalAccess;
+use App\Http\Middleware\EnsureStaffErpAccess;
 use Illuminate\Support\Facades\Route;
 
 // Redirect root to /app (Apps Launcher) or login
@@ -59,70 +63,94 @@ Route::middleware('auth')->group(function () {
         Route::get('/invoices', [CustomerPortalController::class, 'invoices'])->name('invoices');
     });
 
-    // IsoOx-Style App Modules Launcher (/app)
-    Route::get('/app', [DashboardController::class, 'apps'])->name('apps');
-    Route::get('/apps', fn () => redirect()->route('apps'));
+    // Internal Staff ERP Routes (Customers & Inactive Users Blocked)
+    Route::middleware(EnsureStaffErpAccess::class)->group(function () {
+        // IsoOx-Style App Modules Launcher (/app)
+        Route::get('/app', [DashboardController::class, 'apps'])->name('apps');
+        Route::get('/apps', fn () => redirect()->route('apps'));
 
-    // ERP Management Dashboard & Reports (/dashboard)
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+        // ERP Management Dashboard & Reports (/dashboard)
+        Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // Customers CRM
-    Route::post('/customers/{customer}/portal-account', [CustomerController::class, 'syncPortalAccount'])->name('customers.portal_account');
-    Route::resource('customers', CustomerController::class);
+        // Customers CRM
+        Route::resource('customers', CustomerController::class);
 
-    // Inspection & Certificates & Studio
-    Route::get('/certificates/template', [CertificateController::class, 'downloadTemplate'])->name('certificates.template');
-    Route::post('/certificates/import', [CertificateController::class, 'import'])->name('certificates.import');
-    Route::get('/certificates/expiring', [CertificateController::class, 'expiring'])->name('certificates.expiring');
-    Route::get('/certificates/batch-stickers', [CertificateController::class, 'batchStickers'])->name('certificates.batch_stickers');
-    Route::get('/certificates/{certificate}/sticker', [CertificateController::class, 'sticker'])->name('certificates.sticker');
-    Route::resource('certificates', CertificateController::class);
+        // Inspection & Certificates & Studio
+        Route::get('/certificates/template', [CertificateController::class, 'downloadTemplate'])->name('certificates.template');
+        Route::post('/certificates/import', [CertificateController::class, 'import'])->name('certificates.import');
+        Route::get('/certificates/expiring', [CertificateController::class, 'expiring'])->name('certificates.expiring');
+        Route::get('/certificates/batch-stickers', [CertificateController::class, 'batchStickers'])->name('certificates.batch_stickers');
+        Route::get('/certificates/{certificate}/sticker', [CertificateController::class, 'sticker'])->name('certificates.sticker');
+        Route::resource('certificates', CertificateController::class);
 
-    // Certificate Studio (Templates & Equipment CMS Builder)
-    Route::post('/certificate-templates/{certificateTemplate}/duplicate', [CertificateTemplateController::class, 'duplicate'])->name('certificate-templates.duplicate');
-    Route::get('/certificate-templates/{certificateTemplate}/api', [CertificateTemplateController::class, 'apiData'])->name('certificate-templates.api');
-    Route::resource('certificate-templates', CertificateTemplateController::class);
+        // Read-only template API for certificate creation
+        Route::get('/certificate-templates/{certificateTemplate}/api', [CertificateTemplateController::class, 'apiData'])->name('certificate-templates.api');
 
-    // Trainees CRM
-    Route::resource('trainees', TraineeController::class);
+        // Trainees CRM
+        Route::resource('trainees', TraineeController::class);
 
-    // Training Certificates Module
-    Route::resource('training-certificates', TrainingCertificateController::class);
+        // Training Certificates Module
+        Route::resource('training-certificates', TrainingCertificateController::class);
 
-    // Field Inspection Tasks & Google Sheets Work Orders (/tasks)
-    Route::resource('tasks', InspectionTaskController::class);
-    Route::post('/tasks/{task}/sync', [InspectionTaskController::class, 'syncNow'])->name('tasks.sync_now');
-    Route::post('/tasks/sync-all', [InspectionTaskController::class, 'syncAll'])->name('tasks.sync_all');
-    Route::get('/tasks/{task}/convert', [InspectionTaskController::class, 'convertToCertificate'])->name('tasks.convert');
+        // Field Inspection Tasks & Google Sheets Work Orders (/tasks)
+        Route::resource('tasks', InspectionTaskController::class);
+        Route::patch('/tasks/{task}/status', [InspectionTaskController::class, 'updateStatus'])->name('tasks.update_status');
+        Route::post('/tasks/{task}/sync', [InspectionTaskController::class, 'syncNow'])->name('tasks.sync_now');
+        Route::post('/tasks/sync-all', [InspectionTaskController::class, 'syncAll'])->name('tasks.sync_all');
+        Route::get('/tasks/{task}/convert', [InspectionTaskController::class, 'convertToCertificate'])->name('tasks.convert');
 
-    // Field Inspections & Mobile Checklist Flow (/inspections)
-    Route::get('/inspections/start', [InspectionController::class, 'start'])->name('inspections.start');
-    Route::get('/inspections/{inspection}/inspect', [InspectionController::class, 'inspect'])->name('inspections.inspect');
-    Route::get('/inspections/{inspection}/sticker', [InspectionController::class, 'sticker'])->name('inspections.sticker');
-    Route::post('/inspections/{inspection}/update-checklist', [InspectionController::class, 'updateChecklist'])->name('inspections.update_checklist');
-    Route::post('/inspections/{inspection}/convert', [InspectionController::class, 'convertToCertificate'])->name('inspections.convert');
-    Route::resource('inspections', InspectionController::class)->except(['create']);
+        // Field Inspections & Mobile Checklist Flow (/inspections)
+        Route::get('/inspections/start', [InspectionController::class, 'start'])->name('inspections.start');
+        Route::get('/inspections/{inspection}/inspect', [InspectionController::class, 'inspect'])->name('inspections.inspect');
+        Route::get('/inspections/{inspection}/sticker', [InspectionController::class, 'sticker'])->name('inspections.sticker');
+        Route::post('/inspections/{inspection}/update-checklist', [InspectionController::class, 'updateChecklist'])->name('inspections.update_checklist');
+        Route::post('/inspections/{inspection}/convert', [InspectionController::class, 'convertToCertificate'])->name('inspections.convert');
+        Route::resource('inspections', InspectionController::class)->except(['create']);
 
-    // Invoicing & Billing Module (/invoices)
-    Route::get('/customers/{customer}/certificates-json', [InvoiceController::class, 'customerCertificates'])->name('customers.certificates_json');
-    Route::resource('invoices', InvoiceController::class);
+        // Invoicing & Billing Module (/invoices)
+        Route::get('/customers/{customer}/certificates-json', [InvoiceController::class, 'customerCertificates'])->name('customers.certificates_json');
+        Route::resource('invoices', InvoiceController::class);
 
-    // Operational Expenses & Cost Tracking (/expenses)
-    Route::resource('expenses', ExpenseController::class);
+        // Customer Requests (طلب العميل)
+        Route::post('/customer-requests/{customerRequest}/convert-to-quotation', [CustomerRequestController::class, 'convertToQuotation'])->name('customer-requests.convert-to-quotation');
+        Route::resource('customer-requests', CustomerRequestController::class);
 
-    // Business Reports & Real Profit Analytics (/reports)
-    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+        // Quotations (عرض السعر)
+        Route::post('/quotations/{quotation}/convert-to-work-order', [QuotationController::class, 'convertToWorkOrder'])->name('quotations.convert-to-work-order');
+        Route::post('/quotations/{quotation}/convert-to-invoice', [QuotationController::class, 'convertToInvoice'])->name('quotations.convert-to-invoice');
+        Route::resource('quotations', QuotationController::class);
 
-    // User & Permission Management (Odoo Enterprise RBAC)
-    Route::resource('users', UserController::class);
-    Route::patch('/users/{user}/toggle-status', [UserController::class, 'toggleStatus'])->name('users.toggle_status');
-    Route::resource('roles', RoleController::class)->only(['index', 'edit', 'update']);
+        // Strictly Admin-Only Routes (Prevent Regular Users from Reaching Admin)
+        Route::middleware(EnsureAdminAccess::class)->group(function () {
+            // Customer Portal Account Management
+            Route::post('/customers/{customer}/portal-account', [CustomerController::class, 'syncPortalAccount'])->name('customers.portal_account');
 
-    // Enterprise Platform Settings & Company Configuration (/settings)
-    Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
-    Route::post('/settings', [SettingController::class, 'update'])->name('settings.update');
-    Route::post('/settings/invite-user', [SettingController::class, 'inviteUser'])->name('settings.invite_user');
-    Route::post('/settings/test-google-sheets', [SettingController::class, 'testGoogleSheets'])->name('settings.test_google_sheets');
+            // Certificate Studio (Templates & Equipment CMS Builder)
+            Route::post('/certificate-templates/{certificateTemplate}/duplicate', [CertificateTemplateController::class, 'duplicate'])->name('certificate-templates.duplicate');
+            Route::resource('certificate-templates', CertificateTemplateController::class);
+
+            // Operational Expenses & Profit Analytics
+            Route::resource('expenses', ExpenseController::class);
+            Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+
+            // User & Permission Management (Odoo Enterprise RBAC)
+            Route::resource('users', UserController::class);
+            Route::patch('/users/{user}/toggle-status', [UserController::class, 'toggleStatus'])->name('users.toggle_status');
+            Route::resource('roles', RoleController::class)->only(['index', 'edit', 'update']);
+
+            // Enterprise Platform Settings & Company Configuration (/settings)
+            Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
+            Route::post('/settings', [SettingController::class, 'update'])->name('settings.update');
+            Route::post('/settings/invite-user', [SettingController::class, 'inviteUser'])->name('settings.invite_user');
+            Route::post('/settings/test-google-sheets', [SettingController::class, 'testGoogleSheets'])->name('settings.test_google_sheets');
+
+            // System Full Backup & Full Restore
+            Route::post('/settings/backups/create', [SettingController::class, 'createBackup'])->name('settings.backups.create');
+            Route::get('/settings/backups/{filename}/download', [SettingController::class, 'downloadBackup'])->name('settings.backups.download');
+            Route::post('/settings/backups/restore', [SettingController::class, 'restoreBackup'])->name('settings.backups.restore');
+            Route::delete('/settings/backups/{filename}', [SettingController::class, 'deleteBackup'])->name('settings.backups.destroy');
+        });
+    });
 });
 
 // Progressive Web App (PWA) Web Manifest

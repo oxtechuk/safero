@@ -8,11 +8,11 @@
     <div class="flex items-center justify-between">
         <div>
             <nav class="flex items-center gap-2 text-xs text-slate-500 mb-1">
-                <a href="{{ route('dashboard') }}" class="hover:text-[#0E4DA4]">الرئيسية</a>
+                <a href="{{ route('dashboard') }}" class="hover:text-[#0E4DA4]">{{ __('الرئيسية') }}</a>
                 <span>/</span>
                 <a href="{{ route('trainees.index') }}" class="hover:text-[#0E4DA4]">سجل المتدربين</a>
                 <span>/</span>
-                <span class="text-slate-800 font-bold">إضافة جديد</span>
+                <span class="text-slate-800 font-bold">{{ __('إضافة جديد') }}</span>
             </nav>
             <h1 class="text-2xl font-black text-slate-900">{{ __('إضافة متدرب جديد') }}</h1>
             <p class="text-xs text-slate-500 mt-0.5">{{ __('تسجيل بيانات المتدرب لسرعة استدعائه لاحقاً عند إصدار شهادات التدريب') }}</p>
@@ -44,7 +44,7 @@
                    name="name" 
                    value="{{ old('name') }}" 
                    required 
-                   placeholder="مثال: Mohamed Mahmoud Mahran"
+                   placeholder="{{ __('مثال: Mohamed Mahmoud Mahran') }}"
                    class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#0E4DA4] focus:ring-2 focus:ring-[#0E4DA4]/20 outline-none text-xs sm:text-sm font-semibold">
         </div>
 
@@ -56,7 +56,7 @@
                 <input type="text" 
                        name="company" 
                        value="{{ old('company') }}" 
-                       placeholder="مثال: Morgan Marine أو بتروجيت"
+                       placeholder="{{ __('مثال: Morgan Marine أو بتروجيت') }}"
                        class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#0E4DA4] outline-none text-xs sm:text-sm">
             </div>
 
@@ -67,7 +67,7 @@
                 <input type="text" 
                        name="job_title" 
                        value="{{ old('job_title') }}" 
-                       placeholder="مثال: Lifting Supervisor / Driver"
+                       placeholder="{{ __('مثال: Lifting Supervisor / Driver') }}"
                        class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#0E4DA4] outline-none text-xs sm:text-sm">
             </div>
 

@@ -218,12 +218,19 @@ class CertificateController extends Controller
             'issuer_name' => ['required', 'string', 'max:255'],
             'authenticator_name' => ['required', 'string', 'max:255'],
             'status' => ['required', 'in:issued,draft,revoked'],
+            'equipment_photos' => ['nullable', 'array', 'max:10'],
+            'equipment_photos.*' => ['image', 'mimes:jpeg,png,jpg,webp', 'max:4096'],
+            'print_photos_in_certificate' => ['nullable', 'boolean'],
+            'print_photos_in_invoice' => ['nullable', 'boolean'],
         ]);
 
         $validated['uuid'] = (string) Str::uuid();
         $validated['created_by'] = Auth::id();
         $validated['quantity'] = (int) ($validated['quantity'] ?? 1);
         $validated['include_checklist'] = $request->boolean('include_checklist', true);
+        $validated['print_photos_in_certificate'] = $request->boolean('print_photos_in_certificate', false);
+        $validated['print_photos_in_invoice'] = $request->boolean('print_photos_in_invoice', false);
+        $validated['equipment_photos'] = $this->handleEquipmentPhotosUpload($request);
         $validated['defect_identification'] = $validated['defect_identification'] ?? 'NONE';
         $validated['repair_particulars'] = $validated['repair_particulars'] ?? 'NONE';
         $validated['equipment_type'] = $validated['equipment_type'] ?? 'general';
@@ -409,9 +416,17 @@ class CertificateController extends Controller
             'issuer_name' => ['required', 'string', 'max:255'],
             'authenticator_name' => ['required', 'string', 'max:255'],
             'status' => ['required', 'in:issued,draft,revoked'],
+            'equipment_photos' => ['nullable', 'array', 'max:10'],
+            'equipment_photos.*' => ['image', 'mimes:jpeg,png,jpg,webp', 'max:4096'],
+            'print_photos_in_certificate' => ['nullable', 'boolean'],
+            'print_photos_in_invoice' => ['nullable', 'boolean'],
+            'remove_photos' => ['nullable', 'array'],
         ]);
 
         $validated['include_checklist'] = $request->boolean('include_checklist');
+        $validated['print_photos_in_certificate'] = $request->boolean('print_photos_in_certificate', false);
+        $validated['print_photos_in_invoice'] = $request->boolean('print_photos_in_invoice', false);
+        $validated['equipment_photos'] = $this->handleEquipmentPhotosUpload($request, $certificate->equipment_photos ?? []);
 
         if (($validated['equipment_type'] ?? $certificate->equipment_type) === 'crane' && empty($validated['checklist_items']) && empty($certificate->checklist_items)) {
             $validated['checklist_items'] = Certificate::defaultCraneChecklist();
@@ -425,6 +440,8 @@ class CertificateController extends Controller
 
     public function destroy(Certificate $certificate): RedirectResponse
     {
+        abort_unless(auth()->user()?->hasPermissionTo('certificates.delete'), 403, __('غير مصرح لك بحذف شهادات الفحص.'));
+
         $certificate->delete();
 
         return redirect()->route('certificates.index')
@@ -707,5 +724,40 @@ class CertificateController extends Controller
         }
 
         return redirect()->route('certificates.index')->with('success', $msg);
+    }
+
+    /**
+     * Store uploaded equipment photos in public/uploads/certificates and merge with retained photos.
+     *
+     * @param  array<int, string>  $existingPhotos
+     * @return array<int, string>
+     */
+    private function handleEquipmentPhotosUpload(Request $request, array $existingPhotos = []): array
+    {
+        $removeList = $request->input('remove_photos', []);
+        $photos = array_values(array_filter(
+            $existingPhotos,
+            fn (string $path) => ! in_array($path, $removeList, true)
+        ));
+
+        if ($request->hasFile('equipment_photos')) {
+            $uploadDir = public_path('uploads/certificates');
+            if (! is_dir($uploadDir)) {
+                mkdir($uploadDir, 0755, true);
+            }
+
+            foreach ($request->file('equipment_photos') as $file) {
+                if (! $file->isValid()) {
+                    continue;
+                }
+
+                $ext = strtolower($file->getClientOriginalExtension() ?: 'jpg');
+                $filename = 'equip_'.Str::uuid().'.'.$ext;
+                $file->move($uploadDir, $filename);
+                $photos[] = '/uploads/certificates/'.$filename;
+            }
+        }
+
+        return $photos;
     }
 }

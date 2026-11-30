@@ -54,4 +54,19 @@ class Customer extends Model
     {
         return $this->hasOne(User::class);
     }
+
+    public function customerRequests(): HasMany
+    {
+        return $this->hasMany(CustomerRequest::class);
+    }
+
+    public function quotations(): HasMany
+    {
+        return $this->hasMany(Quotation::class);
+    }
+
+    public function tasks(): HasMany
+    {
+        return $this->hasMany(InspectionTask::class);
+    }
 }

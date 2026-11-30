@@ -28,7 +28,7 @@
                            id="number" 
                            value="{{ $search }}" 
                            required 
-                           placeholder="مثال: SAF/2026110807"
+                           placeholder="{{ __('مثال: SAF/2026110807') }}"
                            class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-[#0E4DA4] focus:ring-4 focus:ring-[#0E4DA4]/10 outline-none text-base font-en font-bold text-slate-900 placeholder:font-normal placeholder:text-slate-400">
                     <button type="submit" 
                             class="absolute inset-y-2 left-2 px-6 rounded-xl bg-[#0E4DA4] hover:bg-[#0a3a7d] text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center gap-1.5">
@@ -58,7 +58,7 @@
                             <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                         </div>
                         <div>
-                            <span class="text-xs text-emerald-100 font-bold block">نتيجة الفحص الرسمي:</span>
+                            <span class="text-xs text-emerald-100 font-bold block">{{ __('نتيجة الفحص الرسمي:') }}</span>
                             <h3 class="text-lg font-black">{{ __('شهادة معتمدة ومطابقة للسجلات') }}</h3>
                         </div>
                     </div>
@@ -70,27 +70,27 @@
                 <div class="p-6 sm:p-8 space-y-4 text-xs">
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <span class="text-slate-400 block mb-1">رقم الشهادة:</span>
+                            <span class="text-slate-400 block mb-1">{{ __('رقم الشهادة:') }}</span>
                             <span class="font-bold text-slate-900 text-sm font-en text-[#0E4DA4]">{{ $certificate->certificate_number }}</span>
                         </div>
                         <div>
-                            <span class="text-slate-400 block mb-1">اسم العميل:</span>
+                            <span class="text-slate-400 block mb-1">{{ __('اسم العميل:') }}</span>
                             <span class="font-bold text-slate-900 text-sm">{{ $certificate->customer?->name }}</span>
                         </div>
                         <div>
-                            <span class="text-slate-400 block mb-1">المعدة المفحوصة:</span>
+                            <span class="text-slate-400 block mb-1">{{ __('المعدة المفحوصة:') }}</span>
                             <span class="font-bold text-slate-800 text-sm">{{ $certificate->equipment_description }}</span>
                         </div>
                         <div>
-                            <span class="text-slate-400 block mb-1">الحمل الآمن (SWL):</span>
+                            <span class="text-slate-400 block mb-1">{{ __('الحمل الآمن (SWL):') }}</span>
                             <span class="font-black text-slate-900 text-sm font-en">{{ $certificate->swl }}</span>
                         </div>
                         <div>
-                            <span class="text-slate-400 block mb-1">تاريخ الفحص:</span>
+                            <span class="text-slate-400 block mb-1">{{ __('تاريخ الفحص:') }}</span>
                             <span class="font-bold text-slate-800 font-en">{{ $certificate->thorough_examination_date->format('Y-m-d') }}</span>
                         </div>
                         <div>
-                            <span class="text-slate-400 block mb-1">تاريخ الاستحقاق القادم:</span>
+                            <span class="text-slate-400 block mb-1">{{ __('تاريخ الاستحقاق القادم:') }}</span>
                             <span class="font-bold text-slate-800 font-en">{{ $certificate->next_examination_due_date->format('Y-m-d') }}</span>
                         </div>
                     </div>
@@ -110,7 +110,7 @@
                 <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </div>
-                <h3 class="text-base font-bold text-slate-900">لم يتم العثور على شهادة بهذا الرقم</h3>
+                <h3 class="text-base font-bold text-slate-900">{{ __('لم يتم العثور على شهادة بهذا الرقم') }}</h3>
                 <p class="text-xs text-slate-500 max-w-sm mx-auto">
                     الرقم <strong class="font-en text-slate-800">{{ $search }}</strong> غير مسجل في قاعدة بيانات شهادات الفحص لشركة سافيرو. يرجى التأكد من كتابة الرقم بدقة أو التواصل مع الإدارة الفنية.
                 </p>

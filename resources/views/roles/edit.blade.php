@@ -21,19 +21,19 @@
 
         <!-- Role Metadata -->
         <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-4">
-            <h3 class="text-sm font-extrabold text-slate-900 border-b border-slate-100 pb-2">بيانات الدور الوظيفي (Role Metadata)</h3>
+            <h3 class="text-sm font-extrabold text-slate-900 border-b border-slate-100 pb-2">{{ __('بيانات الدور الوظيفي (Role Metadata)') }}</h3>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                    <label for="label_ar" class="block text-xs font-bold text-slate-700 mb-1">اسم الدور بالعربية <span class="text-red-500">*</span></label>
+                    <label for="label_ar" class="block text-xs font-bold text-slate-700 mb-1">{{ __('اسم الدور بالعربية') }} <span class="text-red-500">*</span></label>
                     <input type="text" name="label_ar" id="label_ar" value="{{ old('label_ar', $role->label_ar) }}" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#714B67] outline-hidden">
                 </div>
                 <div>
-                    <label for="label_en" class="block text-xs font-bold text-slate-700 mb-1">اسم الدور بالإنجليزية <span class="text-red-500">*</span></label>
+                    <label for="label_en" class="block text-xs font-bold text-slate-700 mb-1">{{ __('اسم الدور بالإنجليزية') }} <span class="text-red-500">*</span></label>
                     <input type="text" name="label_en" id="label_en" value="{{ old('label_en', $role->label_en) }}" dir="ltr" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#714B67] outline-hidden font-en text-left">
                 </div>
                 <div class="md:col-span-2">
-                    <label for="description_ar" class="block text-xs font-bold text-slate-700 mb-1">الوصف التفصيلي للدور</label>
+                    <label for="description_ar" class="block text-xs font-bold text-slate-700 mb-1">{{ __('الوصف التفصيلي للدور') }}</label>
                     <textarea name="description_ar" id="description_ar" rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#714B67] outline-hidden">{{ old('description_ar', $role->description_ar) }}</textarea>
                 </div>
             </div>
@@ -43,8 +43,8 @@
         <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-6">
             <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
                 <div>
-                    <h3 class="text-sm font-extrabold text-slate-900">مصفوفة الصلاحيات الممنوحة للدور (Assigned Permissions)</h3>
-                    <p class="text-xs text-slate-500">حدد الصلاحيات التي يرثها كل مستخدم ينضم لهذا الدور.</p>
+                    <h3 class="text-sm font-extrabold text-slate-900">{{ __('مصفوفة الصلاحيات الممنوحة للدور (Assigned Permissions)') }}</h3>
+                    <p class="text-xs text-slate-500">{{ __('حدد الصلاحيات التي يرثها كل مستخدم ينضم لهذا الدور.') }}</p>
                 </div>
                 <span class="text-xs font-bold text-[#714B67] font-en">{{ $role->permissions->count() }} Active Permissions</span>
             </div>
@@ -72,8 +72,8 @@
                             </div>
 
                             <div class="flex items-center gap-2 text-xs">
-                                <button type="button" @click="toggleModule('{{ $moduleKey }}', true)" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold">تحديد الكل</button>
-                                <button type="button" @click="toggleModule('{{ $moduleKey }}', false)" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold">إلغاء الكل</button>
+                                <button type="button" @click="toggleModule('{{ $moduleKey }}', true)" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold">{{ __('تحديد الكل') }}</button>
+                                <button type="button" @click="toggleModule('{{ $moduleKey }}', false)" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold">{{ __('إلغاء الكل') }}</button>
                             </div>
                         </div>
 

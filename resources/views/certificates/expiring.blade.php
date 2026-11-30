@@ -49,7 +49,7 @@
             </div>
 
             <div class="pt-2 border-t border-slate-100">
-                <span class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">نوع المعدة (Equipment Type)</span>
+                <span class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">{{ __('نوع المعدة (Equipment Type)') }}</span>
                 <div class="flex flex-wrap gap-1.5">
                     <a href="{{ route('certificates.expiring', array_merge(request()->except(['type', 'page']), ['type' => 'crane'])) }}" 
                        class="px-2.5 py-1 rounded text-xs font-semibold transition {{ request('type') === 'crane' ? 'bg-[#0E4DA4] text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-700' }}">
@@ -103,7 +103,7 @@
                 <a href="{{ route('certificate-templates.index') }}" 
                    class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-600 hover:bg-slate-100">
                     <img src="{{ asset('branding/IsoOx-icons/web_studio.svg') }}" class="w-4 h-4">
-                    <span>ستوديو قوالب الفحص</span>
+                    <span>{{ __('ستوديو قوالب الفحص') }}</span>
                 </a>
             </div>
 
@@ -111,7 +111,7 @@
                 <a href="{{ route('certificates.create') }}" 
                    class="px-3 py-1.5 rounded-lg bg-[#0E4DA4] hover:bg-[#0a3a7d] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-2xs">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                    <span>إصدار شهادة جديدة</span>
+                    <span>{{ __('إصدار شهادة جديدة') }}</span>
                 </a>
             </div>
         </div>
@@ -120,10 +120,10 @@
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-2xs flex items-center justify-between">
                 <div>
-                    <span class="text-[11px] font-bold text-slate-500 block">منتهية الصلاحية</span>
+                    <span class="text-[11px] font-bold text-slate-500 block">{{ __('منتهية الصلاحية') }}</span>
                     <div class="flex items-baseline gap-2 mt-0.5">
                         <span class="text-2xl font-black text-slate-900 font-en">{{ $stats['expired'] }}</span>
-                        <span class="text-[10px] text-slate-400 font-semibold">شهادة مستحقة</span>
+                        <span class="text-[10px] text-slate-400 font-semibold">{{ __('شهادة مستحقة') }}</span>
                     </div>
                 </div>
                 <div class="w-10 h-10 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center p-2">
@@ -136,7 +136,7 @@
                     <span class="text-[11px] font-bold text-slate-500 block">تنتهي {{ __('خلال 7 أيام') }}</span>
                     <div class="flex items-baseline gap-2 mt-0.5">
                         <span class="text-2xl font-black text-[#0E4DA4] font-en">{{ $stats['due_7'] }}</span>
-                        <span class="text-[10px] text-slate-400 font-semibold">متابعة عاجلة</span>
+                        <span class="text-[10px] text-slate-400 font-semibold">{{ __('متابعة عاجلة') }}</span>
                     </div>
                 </div>
                 <div class="w-10 h-10 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center p-2">
@@ -146,10 +146,10 @@
 
             <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-2xs flex items-center justify-between">
                 <div>
-                    <span class="text-[11px] font-bold text-slate-500 block">تنتهي خلال 30 يوم</span>
+                    <span class="text-[11px] font-bold text-slate-500 block">{{ __('تنتهي خلال 30 يوم') }}</span>
                     <div class="flex items-baseline gap-2 mt-0.5">
                         <span class="text-2xl font-black text-[#0E4DA4] font-en">{{ $stats['due_30'] }}</span>
-                        <span class="text-[10px] text-slate-400 font-semibold">جدولة فحص دوري</span>
+                        <span class="text-[10px] text-slate-400 font-semibold">{{ __('جدولة فحص دوري') }}</span>
                     </div>
                 </div>
                 <div class="w-10 h-10 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center p-2">
@@ -159,10 +159,10 @@
 
             <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-2xs flex items-center justify-between">
                 <div>
-                    <span class="text-[11px] font-bold text-slate-500 block">إجمالي السارية بالنظام</span>
+                    <span class="text-[11px] font-bold text-slate-500 block">{{ __('إجمالي السارية بالنظام') }}</span>
                     <div class="flex items-baseline gap-2 mt-0.5">
                         <span class="text-2xl font-black text-[#0E4DA4] font-en">{{ $stats['total_active'] }}</span>
-                        <span class="text-[10px] text-slate-400 font-semibold">صالحة ومعتمدة</span>
+                        <span class="text-[10px] text-slate-400 font-semibold">{{ __('صالحة ومعتمدة') }}</span>
                     </div>
                 </div>
                 <div class="w-10 h-10 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center p-2">
@@ -174,7 +174,7 @@
         <!-- Filter Sub-nav Pills (Unified Theme) -->
         <div class="flex items-center justify-between gap-2 flex-wrap">
             <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-xs text-slate-500 font-bold ml-1">عرض حسب المهلة:</span>
+                <span class="text-xs text-slate-500 font-bold ml-1">{{ __('عرض حسب المهلة:') }}</span>
                 <a href="{{ route('certificates.expiring', array_merge(request()->except(['timeframe', 'page']), ['timeframe' => '30'])) }}" 
                    class="px-2.5 py-1 rounded-md text-xs font-semibold transition {{ request('timeframe', '30') === '30' ? 'bg-[#0E4DA4] text-white shadow-2xs' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50' }}">
                     {{ __('خلال شهر (30 يوم)') }}
@@ -193,7 +193,7 @@
                 </a>
                 <a href="{{ route('certificates.expiring', array_merge(request()->except(['timeframe', 'page']), ['timeframe' => 'expired'])) }}" 
                    class="px-2.5 py-1 rounded-md text-xs font-semibold transition {{ request('timeframe') === 'expired' ? 'bg-[#0E4DA4] text-white shadow-2xs' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50' }}">
-                    منتهية الصلاحية
+                    {{ __('منتهية الصلاحية') }}
                 </a>
                 <a href="{{ route('certificates.expiring', array_merge(request()->except(['timeframe', 'page']), ['timeframe' => 'all_expiring'])) }}" 
                    class="px-2.5 py-1 rounded-md text-xs font-semibold transition {{ request('timeframe') === 'all_expiring' ? 'bg-[#0E4DA4] text-white shadow-2xs' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50' }}">
@@ -208,7 +208,7 @@
                     <input type="hidden" name="type" value="{{ request('type') }}">
                 @endif
                 <select name="customer_id" onchange="this.form.submit()" class="text-xs border border-slate-300 rounded-md py-1 px-2.5 bg-white text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#0E4DA4]">
-                    <option value="">جميع العملاء والشركات</option>
+                    <option value="">{{ __('جميع العملاء والشركات') }}</option>
                     @foreach($customers as $c)
                         <option value="{{ $c->id }}" {{ request('customer_id') == $c->id ? 'selected' : '' }}>
                             {{ $c->name }}
@@ -229,14 +229,14 @@
                 <table class="w-full text-right text-xs border-collapse">
                     <thead class="bg-[#F8FAFC] text-slate-600 border-b border-slate-200 select-none">
                         <tr>
-                            <th class="px-3 py-2.5 font-bold">رقم الشهادة</th>
-                            <th class="px-3 py-2.5 font-bold">العميل / المنشأة</th>
-                            <th class="px-3 py-2.5 font-bold">المعدة والمواصفات</th>
-                            <th class="px-3 py-2.5 font-bold">حمل التشغيل (SWL)</th>
-                            <th class="px-3 py-2.5 font-bold">تاريخ الفحص</th>
-                            <th class="px-3 py-2.5 font-bold">تاريخ الاستحقاق (Due Date)</th>
-                            <th class="px-3 py-2.5 font-bold text-center">المهلة المتبقية</th>
-                            <th class="px-3 py-2.5 font-bold text-center">إجراء التجديد السريع</th>
+                            <th class="px-3 py-2.5 font-bold">{{ __('رقم الشهادة') }}</th>
+                            <th class="px-3 py-2.5 font-bold">{{ __('العميل / المنشأة') }}</th>
+                            <th class="px-3 py-2.5 font-bold">{{ __('المعدة والمواصفات') }}</th>
+                            <th class="px-3 py-2.5 font-bold">{{ __('حمل التشغيل (SWL)') }}</th>
+                            <th class="px-3 py-2.5 font-bold">{{ __('تاريخ الفحص') }}</th>
+                            <th class="px-3 py-2.5 font-bold">{{ __('تاريخ الاستحقاق (Due Date)') }}</th>
+                            <th class="px-3 py-2.5 font-bold text-center">{{ __('المهلة المتبقية') }}</th>
+                            <th class="px-3 py-2.5 font-bold text-center">{{ __('إجراء التجديد السريع') }}</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
@@ -254,11 +254,11 @@
                                             {{ $cert->certificate_number }}
                                         </a>
                                         @if($cert->equipment_type === 'crane')
-                                            <span class="px-1.5 py-0.5 rounded text-[10px] bg-slate-100 text-slate-700 font-semibold border border-slate-200">ونش</span>
+                                            <span class="px-1.5 py-0.5 rounded text-[10px] bg-slate-100 text-slate-700 font-semibold border border-slate-200">{{ __('ونش') }}</span>
                                         @elseif($cert->equipment_type === 'accessory')
-                                            <span class="px-1.5 py-0.5 rounded text-[10px] bg-slate-100 text-slate-700 font-semibold border border-slate-200">مهمات</span>
+                                            <span class="px-1.5 py-0.5 rounded text-[10px] bg-slate-100 text-slate-700 font-semibold border border-slate-200">{{ __('مهمات') }}</span>
                                         @else
-                                            <span class="px-1.5 py-0.5 rounded text-[10px] bg-slate-100 text-slate-700 font-semibold border border-slate-200">عام</span>
+                                            <span class="px-1.5 py-0.5 rounded text-[10px] bg-slate-100 text-slate-700 font-semibold border border-slate-200">{{ __('عام') }}</span>
                                         @endif
                                     </div>
                                     @if($cert->order_no)
@@ -307,7 +307,7 @@
                                     @elseif($daysDiff === 0)
                                         <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200/80">
                                             <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                                            <span>تستحق اليوم</span>
+                                            <span>{{ __('تستحق اليوم') }}</span>
                                         </span>
                                     @elseif($daysDiff <= 7)
                                         <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200/80">
@@ -332,22 +332,22 @@
                                     <div class="flex items-center justify-center gap-1.5">
                                         <!-- One-click Renewal Action -->
                                         <a href="{{ route('certificates.create', ['renew_from' => $cert->id, 'type' => $cert->equipment_type]) }}" 
-                                           title="إصدار شهادة فحص دوري جديدة بناءً على بيانات هذه الشهادة"
+                                           title="{{ __('إصدار شهادة فحص دوري جديدة بناءً على بيانات هذه الشهادة') }}"
                                            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#0E4DA4] hover:bg-[#0a3a7d] text-white font-bold text-[11px] transition shadow-2xs">
                                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                                            <span>فحص دوري جديد</span>
+                                            <span>{{ __('فحص دوري جديد') }}</span>
                                         </a>
 
                                         <!-- PDF download -->
                                         <a href="{{ route('certificates.pdf', ['certificate' => $cert, 'download' => 1]) }}" 
-                                           title="تحميل الشهادة السابقة PDF"
+                                           title="{{ __('تحميل الشهادة السابقة PDF') }}"
                                            class="p-1 rounded text-slate-400 hover:text-red-600 hover:bg-slate-100 transition">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                                         </a>
 
                                         <!-- View Details -->
                                         <a href="{{ route('certificates.show', $cert) }}" 
-                                           title="عرض التفاصيل"
+                                           title="{{ __('عرض التفاصيل') }}"
                                            class="p-1 rounded text-slate-400 hover:text-[#0E4DA4] hover:bg-slate-100 transition">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                         </a>
@@ -361,8 +361,8 @@
                                         <div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
                                             <img src="{{ asset('branding/IsoOx-icons/documents.svg') }}" class="w-6 h-6 opacity-40">
                                         </div>
-                                        <span class="text-sm font-semibold text-slate-600">لا توجد شهادات مطابقة للفلاتر المحددة</span>
-                                        <span class="text-xs text-slate-400">جميع الشهادات ضمن النطاق سارية ولا يوجد فحص مستحق حالياً</span>
+                                        <span class="text-sm font-semibold text-slate-600">{{ __('لا توجد شهادات مطابقة للفلاتر المحددة') }}</span>
+                                        <span class="text-xs text-slate-400">{{ __('جميع الشهادات ضمن النطاق سارية ولا يوجد فحص مستحق حالياً') }}</span>
                                     </div>
                                 </td>
                             </tr>

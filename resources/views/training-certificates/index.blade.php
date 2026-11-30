@@ -57,11 +57,11 @@
             <span class="text-slate-400">|</span>
             <button type="button" onclick="batchPrintPdf()" class="hover:text-emerald-300 font-medium flex items-center gap-1 transition">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-                <span>طباعة مجمعة</span>
+                <span>{{ __('طباعة مجمعة') }}</span>
             </button>
             <button type="button" onclick="batchExportCsv()" class="hover:text-sky-300 font-medium flex items-center gap-1 transition">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                <span>تصدير Excel</span>
+                <span>{{ __('تصدير Excel') }}</span>
             </button>
         </div>
         <button type="button" onclick="clearAllSelections()" class="text-slate-400 hover:text-white transition">
@@ -72,7 +72,7 @@
     <!-- Active Filters Pills Bar (if filters are active) -->
     @if(request()->hasAny(['search', 'status']))
         <div class="flex items-center gap-2 text-xs flex-wrap px-1">
-            <span class="text-slate-400">الفلاتر النشطة:</span>
+            <span class="text-slate-400">{{ __('الفلاتر النشطة:') }}</span>
             @if(request('search'))
                 <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-800 text-xs">
                     بحث: "{{ request('search') }}"
@@ -196,10 +196,10 @@
                             <!-- Activities (Image 1 Match: Clean SVG Icons) -->
                             <td class="px-3 py-2.5 whitespace-nowrap">
                                 <div class="inline-flex items-center gap-1.5 text-xs">
-                                    <span class="text-emerald-600" title="دورة معتمدة">
+                                    <span class="text-emerald-600" title="{{ __('دورة معتمدة') }}">
                                         <svg class="w-3.5 h-3.5 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"/></svg>
                                     </span>
-                                    <span class="text-slate-600 text-[11px]">دورة معتمدة</span>
+                                    <span class="text-slate-600 text-[11px]">{{ __('دورة معتمدة') }}</span>
                                 </div>
                             </td>
 
@@ -230,18 +230,18 @@
                                 <div class="flex items-center justify-center gap-1 opacity-80 group-hover:opacity-100 transition">
                                     <a href="{{ route('training-certificates.show', $cert) }}" 
                                        class="p-1 rounded text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" 
-                                       title="معاينة الشهادة">
+                                       title="{{ __('معاينة الشهادة') }}">
                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                     </a>
                                     <a href="{{ route('training-certificates.pdf', $cert) }}" 
                                        target="_blank"
                                        class="p-1 rounded text-slate-400 hover:text-red-600 hover:bg-red-50 transition" 
-                                       title="تحميل / طباعة PDF">
+                                       title="{{ __('تحميل / طباعة PDF') }}">
                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                                     </a>
                                     <a href="{{ route('training-certificates.edit', $cert) }}" 
                                        class="p-1 rounded text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition" 
-                                       title="تعديل">
+                                       title="{{ __('تعديل') }}">
                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                     </a>
                                     <form action="{{ route('training-certificates.destroy', $cert) }}" method="POST" class="inline" onsubmit="return confirm('{{ __('هل أنت متأكد من حذف هذه الشهادة التدريبية نهائياً؟') }}');">
@@ -263,8 +263,8 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                                         </svg>
                                     </div>
-                                    <div class="font-bold text-slate-700 text-sm">لا توجد شهادات تدريب مطابقة</div>
-                                    <p class="text-xs text-slate-500">لم يتم العثور على أي سجلات في هذا النطاق، يمكنك إضافة شهادة جديدة الآن.</p>
+                                    <div class="font-bold text-slate-700 text-sm">{{ __('لا توجد شهادات تدريب مطابقة') }}</div>
+                                    <p class="text-xs text-slate-500">{{ __('لم يتم العثور على أي سجلات في هذا النطاق، يمكنك إضافة شهادة جديدة الآن.') }}</p>
                                     <a href="{{ route('training-certificates.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#006837] text-white font-bold text-xs hover:bg-[#00522c] transition">
                                         + إصدار شهادة تدريب جديدة
                                     </a>
@@ -332,7 +332,7 @@
                         <a href="{{ route('training-certificates.pdf', $cert) }}" target="_blank" class="p-1 rounded text-slate-400 hover:text-red-600 transition" title="PDF">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                         </a>
-                        <a href="{{ route('training-certificates.show', $cert) }}" class="p-1 rounded text-slate-400 hover:text-slate-800 transition" title="عرض">
+                        <a href="{{ route('training-certificates.show', $cert) }}" class="p-1 rounded text-slate-400 hover:text-slate-800 transition" title="{{ __('عرض') }}">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                         </a>
                         <form action="{{ route('training-certificates.destroy', $cert) }}" method="POST" class="inline" onsubmit="return confirm('{{ __('هل أنت متأكد من حذف هذه الشهادة التدريبية نهائياً؟') }}');">

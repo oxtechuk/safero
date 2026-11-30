@@ -26,6 +26,8 @@ class InspectionTask extends Model
         'priority',
         'examination_location',
         'checklist_items',
+        'quotation_id',
+        'customer_request_id',
         'certificate_id',
         'google_sheet_row_id',
         'synced_to_sheets_at',
@@ -50,6 +52,16 @@ class InspectionTask extends Model
     public function inspector(): BelongsTo
     {
         return $this->belongsTo(User::class, 'assigned_inspector_id');
+    }
+
+    public function quotation(): BelongsTo
+    {
+        return $this->belongsTo(Quotation::class);
+    }
+
+    public function customerRequest(): BelongsTo
+    {
+        return $this->belongsTo(CustomerRequest::class);
     }
 
     public function certificate(): BelongsTo

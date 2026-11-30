@@ -20,7 +20,7 @@ class DatabaseSeeder extends Seeder
             ['email' => 'admin@safero-eg.com'],
             [
                 'name' => 'Admin Safero',
-                'password' => Hash::make('password'),
+                'password' => Hash::make('Safero@1000'),
                 'role' => 'admin',
                 'title' => 'System Administrator',
             ]

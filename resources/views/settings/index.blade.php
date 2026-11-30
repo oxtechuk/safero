@@ -104,6 +104,12 @@
             <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             <span>{{ __('Google Sheets') }}</span>
         </button>
+        <button type="button" @click="activeTab = 'backup'"
+                :class="activeTab === 'backup' ? 'bg-[#0E4DA4] text-white font-bold shadow-xs' : 'text-slate-700 bg-slate-50 hover:bg-slate-100 font-medium'"
+                class="px-3 py-1.5 rounded-lg flex items-center gap-1.5 shrink-0 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
+            <span>{{ __('النسخ الاحتياطي') }}</span>
+        </button>
     </div>
 
     <!-- Main Settings Two-Column Layout (IsoOx Enterprise Pattern from Image 1) -->
@@ -195,6 +201,20 @@
                 </span>
             </button>
 
+            <!-- Tab 9: Full Backup & Restore -->
+            <button type="button" 
+                    @click="activeTab = 'backup'"
+                    :class="activeTab === 'backup' ? 'bg-[#0E4DA4] text-white font-bold shadow-xs' : 'text-slate-700 hover:bg-slate-100 font-medium'"
+                    class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs text-start transition">
+                <div class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
+                    <span>{{ __('النسخ الاحتياطي والاسترداد') }}</span>
+                </div>
+                <span class="text-[9px] px-1.5 py-0.5 rounded font-mono font-bold bg-blue-50 text-[#0E4DA4]">
+                    {{ isset($backups) ? $backups->count() : 0 }}
+                </span>
+            </button>
+
             <div class="pt-3 border-t border-slate-100 mt-2 px-3 text-[11px] text-slate-400 font-en">
                 <span class="font-bold text-slate-600 block">Safero ERP Core v2.4</span>
                 <span class="block text-[10px]">Open-Source &amp; Multi-Tenant SaaS</span>
@@ -217,13 +237,13 @@
                      class="space-y-6">
                     
                     <!-- 1. Users Section (Matches Image 1 "Users") -->
-                    <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-6 space-y-5">
-                        <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
+                    <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 sm:p-6 space-y-4 sm:space-y-5">
+                        <div class="border-b border-slate-100 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2">
                             <div>
-                                <h2 class="text-base font-extrabold text-slate-900">المستخدمون وصلاحيات النظام (Users)</h2>
-                                <p class="text-xs text-slate-500">إدارة حسابات المهندسين والمفتشين ودعوة أعضاء فريق الفحص الجدد.</p>
+                                <h2 class="text-sm sm:text-base font-extrabold text-slate-900">{{ __('المستخدمون وصلاحيات النظام (Users)') }}</h2>
+                                <p class="text-[11px] sm:text-xs text-slate-500">{{ __('إدارة حسابات المهندسين والمفتشين ودعوة أعضاء فريق الفحص الجدد.') }}</p>
                             </div>
-                            <span class="text-xs font-mono font-bold text-slate-400">IsoOx / Users</span>
+                            <span class="text-[10px] sm:text-xs font-mono font-bold text-slate-400 self-start sm:self-auto">IsoOx / Users</span>
                         </div>
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
@@ -238,7 +258,7 @@
                                             <span class="text-base font-extrabold text-slate-900">{{ $userCount ?? 3 }} مستخدمين نشطين</span>
                                             <span class="text-xs text-slate-400 font-en">({{ $userCount ?? 3 }} Active Users)</span>
                                         </div>
-                                        <span class="text-[11px] text-slate-500 block">مشرفين، مدراء جودة، ومهندسي فحص معتمدين.</span>
+                                        <span class="text-[11px] text-slate-500 block">{{ __('مشرفين، مدراء جودة، ومهندسي فحص معتمدين.') }}</span>
                                     </div>
                                 </div>
 
@@ -246,7 +266,7 @@
                                 <div class="pt-2 border-t border-slate-200/60 flex items-center justify-between gap-2">
                                     <a href="{{ route('users.index') }}" 
                                        class="text-xs font-bold text-[#714B67] hover:underline flex items-center gap-1">
-                                        <span>إدارة المستخدمين (Manage Users)</span>
+                                        <span>{{ __('إدارة المستخدمين (Manage Users)') }}</span>
                                         <span>&rarr;</span>
                                     </a>
                                     <a href="{{ route('users.create') }}" 
@@ -258,14 +278,14 @@
 
                             <!-- Right Sub-col: Invite New Users (Image 1 Match) -->
                             <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3">
-                                <span class="text-xs font-bold text-slate-900 block">دعوة مستخدم جديد (Invite New Users)</span>
+                                <span class="text-xs font-bold text-slate-900 block">{{ __('دعوة مستخدم جديد (Invite New Users)') }}</span>
                                 
                                 <div class="space-y-2">
                                     <div class="flex gap-2">
                                         <input type="email" 
                                                id="inviteEmailInput"
                                                name="invite_email"
-                                               placeholder="Enter e-mail address (أدخل البريد الإلكتروني)" 
+                                               placeholder="{{ __('Enter e-mail address (أدخل البريد الإلكتروني)') }}" 
                                                class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-xs font-en focus:border-[#714B67] outline-none bg-white">
                                         
                                         <button type="button" 
@@ -276,7 +296,7 @@
                                     </div>
 
                                     <div class="text-[11px] text-slate-400 flex items-center justify-between pt-1">
-                                        <span>الدعوات المعلقة (Pending Invitations):</span>
+                                        <span>{{ __('الدعوات المعلقة (Pending Invitations):') }}</span>
                                         <span class="font-mono text-slate-500">demo@safero-eg.com</span>
                                     </div>
                                 </div>
@@ -285,13 +305,13 @@
                     </div>
 
                     <!-- 2. Companies Section (Matches Image 1 "Companies") -->
-                    <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-6 space-y-5">
-                        <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
+                    <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 sm:p-6 space-y-4 sm:space-y-5">
+                        <div class="border-b border-slate-100 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2">
                             <div>
-                                <h2 class="text-base font-extrabold text-slate-900">الشركات والكيانات التابعة (Companies)</h2>
-                                <p class="text-xs text-slate-500">بيانات المقر الرئيسي للشركة المشغلة للمنصة والفروع المرخصة.</p>
+                                <h2 class="text-sm sm:text-base font-extrabold text-slate-900">{{ __('الشركات والكيانات التابعة (Companies)') }}</h2>
+                                <p class="text-[11px] sm:text-xs text-slate-500">{{ __('بيانات المقر الرئيسي للشركة المشغلة للمنصة والفروع المرخصة.') }}</p>
                             </div>
-                            <span class="text-xs font-mono font-bold text-slate-400">IsoOx / Companies</span>
+                            <span class="text-[10px] sm:text-xs font-mono font-bold text-slate-400 self-start sm:self-auto">IsoOx / Companies</span>
                         </div>
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
@@ -302,7 +322,7 @@
                                         <h3 class="font-bold text-sm text-slate-900">{{ setting('company_name_ar', 'شركة سافيرو للخدمات والاستشارات الهندسية') }}</h3>
                                         <p class="text-xs text-slate-500 font-en font-medium">{{ setting('company_name_en', 'SAFERO Services & Consultations') }}</p>
                                     </div>
-                                    <span class="text-[10px] bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded font-bold border border-emerald-200">الشركة الرئيسية (Primary)</span>
+                                    <span class="text-[10px] bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded font-bold border border-emerald-200">{{ __('الشركة الرئيسية (Primary)') }}</span>
                                 </div>
 
                                 <p class="text-xs text-slate-600 font-en leading-relaxed">
@@ -310,16 +330,16 @@
                                 </p>
 
                                 <div class="text-[11px] text-slate-500 space-y-1 pt-1 font-mono">
-                                    <div>السجل التجاري (CR): <strong class="text-slate-800">{{ setting('company_cr', '145892') }}</strong></div>
-                                    <div>البطاقة الضريبية (Tax ID): <strong class="text-slate-800">{{ setting('company_tax_id', '741-982-310') }}</strong></div>
-                                    <div>الهاتف: <strong class="text-slate-800" dir="ltr">{{ setting('company_phone', '+2-01508367666') }}</strong></div>
+                                    <div>{{ __('السجل التجاري (CR):') }} <strong class="text-slate-800">{{ setting('company_cr', '145892') }}</strong></div>
+                                    <div>{{ __('البطاقة الضريبية (Tax ID):') }} <strong class="text-slate-800">{{ setting('company_tax_id', '741-982-310') }}</strong></div>
+                                    <div>{{ __('الهاتف:') }} <strong class="text-slate-800" dir="ltr">{{ setting('company_phone', '+2-01508367666') }}</strong></div>
                                 </div>
 
                                 <div class="pt-2 border-t border-slate-200/60">
                                     <button type="button" 
                                             @click="activeTab = 'company'"
                                             class="text-xs font-bold text-[#714B67] hover:underline flex items-center gap-1">
-                                        <span>تحديث بيانات الشركة (Update Info)</span>
+                                        <span>{{ __('تحديث بيانات الشركة (Update Info)') }}</span>
                                         <span>&rarr;</span>
                                     </button>
                                 </div>
@@ -328,7 +348,7 @@
                             <!-- Right Sub-col: Multi-Company Info (Image 1 Match) -->
                             <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3">
                                 <div class="flex items-center justify-between">
-                                    <span class="text-xs font-bold text-slate-900">سجل الكيانات المرخصة</span>
+                                    <span class="text-xs font-bold text-slate-900">{{ __('سجل الكيانات المرخصة') }}</span>
                                     <span class="text-xs font-mono font-bold text-slate-600">1 Company</span>
                                 </div>
 
@@ -340,31 +360,31 @@
                                     <div class="flex items-center gap-2">
                                         <div class="w-7 h-7 rounded bg-[#714B67] text-white flex items-center justify-center font-bold text-xs">S</div>
                                         <div>
-                                            <span class="text-xs font-bold text-slate-800 block">المقر الرئيسي - الإسكندرية</span>
+                                            <span class="text-xs font-bold text-slate-800 block">{{ __('المقر الرئيسي - الإسكندرية') }}</span>
                                             <span class="text-[10px] text-slate-400">Headquarters - Alex Branch</span>
                                         </div>
                                     </div>
-                                    <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-bold">نشط</span>
+                                    <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-bold">{{ __('نشط') }}</span>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- 3. Languages Section (Matches Image 1 "Languages") -->
-                    <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-6 space-y-5">
-                        <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
+                    <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 sm:p-6 space-y-4 sm:space-y-5">
+                        <div class="border-b border-slate-100 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2">
                             <div>
-                                <h2 class="text-base font-extrabold text-slate-900">اللغات والموقع الجغرافي (Languages &amp; Translations)</h2>
-                                <p class="text-xs text-slate-500">ضبط اللغة الافتراضية للواجهة والتقارير الرسمية والمنطقة الزمنية والعملة.</p>
+                                <h2 class="text-sm sm:text-base font-extrabold text-slate-900">{{ __('اللغات والموقع الجغرافي (Languages &amp; Translations)') }}</h2>
+                                <p class="text-[11px] sm:text-xs text-slate-500">{{ __('ضبط اللغة الافتراضية للواجهة والتقارير الرسمية والمنطقة الزمنية والعملة.') }}</p>
                             </div>
-                            <span class="text-xs font-mono font-bold text-slate-400">IsoOx / Languages</span>
+                            <span class="text-[10px] sm:text-xs font-mono font-bold text-slate-400 self-start sm:self-auto">IsoOx / Languages</span>
                         </div>
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
                             <!-- Left Sub-col: Active Languages (Image 1 Match) -->
                             <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3">
                                 <div class="flex items-center justify-between">
-                                    <span class="text-xs font-bold text-slate-900">اللغات المفعلة بالنظام</span>
+                                    <span class="text-xs font-bold text-slate-900">{{ __('اللغات المفعلة بالنظام') }}</span>
                                     <span class="text-xs font-mono font-bold text-slate-600">2 Languages</span>
                                 </div>
 
@@ -372,17 +392,17 @@
                                     <div class="flex items-center justify-between p-2.5 rounded bg-white border border-slate-200 text-xs">
                                         <div class="flex items-center gap-2">
                                             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                                            <span class="font-bold text-slate-800">العربية (Arabic)</span>
+                                            <span class="font-bold text-slate-800">{{ __('العربية (Arabic)') }}</span>
                                         </div>
-                                        <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">الافتراضية RTL</span>
+                                        <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">{{ __('الافتراضية RTL') }}</span>
                                     </div>
 
                                     <div class="flex items-center justify-between p-2.5 rounded bg-white border border-slate-200 text-xs">
                                         <div class="flex items-center gap-2">
                                             <span class="w-2 h-2 rounded-full bg-blue-500"></span>
-                                            <span class="font-bold text-slate-800">English (الإنجليزية)</span>
+                                            <span class="font-bold text-slate-800">{{ __('English (الإنجليزية)') }}</span>
                                         </div>
-                                        <span class="text-[10px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">مفعلة LTR</span>
+                                        <span class="text-[10px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">{{ __('مفعلة LTR') }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -390,30 +410,30 @@
                             <!-- Right Sub-col: Select Default Locale & Timezone -->
                             <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3">
                                 <div>
-                                    <label class="block text-xs font-bold text-slate-700 mb-1">اللغة الافتراضية للنظام</label>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('اللغة الافتراضية للنظام') }}</label>
                                     <select name="app_locale" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:border-[#714B67] outline-none bg-white">
-                                        <option value="ar" {{ setting('app_locale', 'ar') === 'ar' ? 'selected' : '' }}>العربية (Arabic - RTL)</option>
-                                        <option value="en" {{ setting('app_locale', 'ar') === 'en' ? 'selected' : '' }}>English (الإنجليزية - LTR)</option>
+                                        <option value="ar" {{ setting('app_locale', 'ar') === 'ar' ? 'selected' : '' }}>{{ __('العربية (Arabic - RTL)') }}</option>
+                                        <option value="en" {{ setting('app_locale', 'ar') === 'en' ? 'selected' : '' }}>{{ __('English (الإنجليزية - LTR)') }}</option>
                                     </select>
                                 </div>
 
                                 <div>
-                                    <label class="block text-xs font-bold text-slate-700 mb-1">المنطقة الزمنية (Timezone)</label>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('المنطقة الزمنية (Timezone)') }}</label>
                                     <select name="app_timezone" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono focus:border-[#714B67] outline-none bg-white">
-                                        <option value="Africa/Cairo" {{ setting('app_timezone', 'Africa/Cairo') === 'Africa/Cairo' ? 'selected' : '' }}>Africa/Cairo (توقيت القاهرة GMT+2)</option>
-                                        <option value="Asia/Riyadh" {{ setting('app_timezone') === 'Asia/Riyadh' ? 'selected' : '' }}>Asia/Riyadh (توقيت الرياض GMT+3)</option>
-                                        <option value="Asia/Dubai" {{ setting('app_timezone') === 'Asia/Dubai' ? 'selected' : '' }}>Asia/Dubai (توقيت دبي GMT+4)</option>
-                                        <option value="UTC" {{ setting('app_timezone') === 'UTC' ? 'selected' : '' }}>UTC (توقيت جرينتش)</option>
+                                        <option value="Africa/Cairo" {{ setting('app_timezone', 'Africa/Cairo') === 'Africa/Cairo' ? 'selected' : '' }}>{{ __('Africa/Cairo (توقيت القاهرة GMT+2)') }}</option>
+                                        <option value="Asia/Riyadh" {{ setting('app_timezone') === 'Asia/Riyadh' ? 'selected' : '' }}>{{ __('Asia/Riyadh (توقيت الرياض GMT+3)') }}</option>
+                                        <option value="Asia/Dubai" {{ setting('app_timezone') === 'Asia/Dubai' ? 'selected' : '' }}>{{ __('Asia/Dubai (توقيت دبي GMT+4)') }}</option>
+                                        <option value="UTC" {{ setting('app_timezone') === 'UTC' ? 'selected' : '' }}>{{ __('UTC (توقيت جرينتش)') }}</option>
                                     </select>
                                 </div>
 
                                 <div>
-                                    <label class="block text-xs font-bold text-slate-700 mb-1">العملة الافتراضية</label>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('العملة الافتراضية') }}</label>
                                     <select name="app_currency" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono focus:border-[#714B67] outline-none bg-white">
-                                        <option value="EGP" {{ setting('app_currency', 'EGP') === 'EGP' ? 'selected' : '' }}>EGP - جنيه مصري</option>
+                                        <option value="EGP" {{ setting('app_currency', 'EGP') === 'EGP' ? 'selected' : '' }}>{{ __('EGP - جنيه مصري') }}</option>
                                         <option value="USD" {{ setting('app_currency') === 'USD' ? 'selected' : '' }}>USD - US Dollar</option>
-                                        <option value="SAR" {{ setting('app_currency') === 'SAR' ? 'selected' : '' }}>SAR - ريال سعودي</option>
-                                        <option value="AED" {{ setting('app_currency') === 'AED' ? 'selected' : '' }}>AED - درهم إماراتي</option>
+                                        <option value="SAR" {{ setting('app_currency') === 'SAR' ? 'selected' : '' }}>{{ __('SAR - ريال سعودي') }}</option>
+                                        <option value="AED" {{ setting('app_currency') === 'AED' ? 'selected' : '' }}>{{ __('AED - درهم إماراتي') }}</option>
                                     </select>
                                 </div>
                             </div>
@@ -429,19 +449,19 @@
                                 </div>
                                 <div>
                                     <div class="flex items-center gap-2">
-                                        <h2 class="text-base font-extrabold text-slate-900">ربط وتزامن Google Sheets (Google Sheets Integration)</h2>
+                                        <h2 class="text-base font-extrabold text-slate-900">{{ __('ربط وتزامن Google Sheets (Google Sheets Integration)') }}</h2>
                                         <span class="text-[10px] font-bold px-2 py-0.5 rounded-full {{ setting('google_sheets_webhook_url') ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800' }}">
                                             {{ setting('google_sheets_webhook_url') ? 'متصل ومفعل' : 'بحاجة إلى تهيئة' }}
                                         </span>
                                     </div>
-                                    <p class="text-xs text-slate-500">مزامنة أوامر الشغل وجداول الفحص الميداني لحظياً وبشكل مجدول يومياً في تمام الساعة 06:00 صباحاً.</p>
+                                    <p class="text-xs text-slate-500">{{ __('مزامنة أوامر الشغل وجداول الفحص الميداني لحظياً وبشكل مجدول يومياً في تمام الساعة 06:00 صباحاً.') }}</p>
                                 </div>
                             </div>
                             <div class="flex items-center gap-2">
                                 <button type="button" 
                                         @click="activeTab = 'google_sheets'"
                                         class="px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs transition flex items-center gap-1 shadow-xs">
-                                    <span>تهيئة وضبط الربط الكامل</span>
+                                    <span>{{ __('تهيئة وضبط الربط الكامل') }}</span>
                                     <span>&larr;</span>
                                 </button>
                                 <a href="{{ route('tasks.index') }}" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-white text-slate-700 font-bold text-xs transition">
@@ -452,13 +472,13 @@
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                             <div class="p-3 bg-white rounded-lg border border-emerald-100 space-y-1">
-                                <span class="text-[11px] font-bold text-slate-500 block">رابط Webhook المفعل حالياً:</span>
+                                <span class="text-[11px] font-bold text-slate-500 block">{{ __('رابط Webhook المفعل حالياً:') }}</span>
                                 <span class="font-mono text-slate-700 break-all text-[11px] block dir-ltr text-left">
                                     {{ setting('google_sheets_webhook_url') ?: 'لم يتم إدخال رابط Webhook بعد' }}
                                 </span>
                             </div>
                             <div class="p-3 bg-white rounded-lg border border-emerald-100 space-y-1">
-                                <span class="text-[11px] font-bold text-slate-500 block">معرف جدول البيانات (Spreadsheet ID):</span>
+                                <span class="text-[11px] font-bold text-slate-500 block">{{ __('معرف جدول البيانات (Spreadsheet ID):') }}</span>
                                 <span class="font-mono text-slate-700 break-all text-[11px] block dir-ltr text-left">
                                     {{ setting('google_sheet_id') ?: 'لم يتم إدخال ID الملف بعد' }}
                                 </span>
@@ -476,14 +496,14 @@
                      class="bg-white rounded-xl border border-slate-200 shadow-xs p-6 space-y-6">
                     
                     <div class="border-b border-slate-100 pb-3">
-                        <h2 class="text-base font-extrabold text-slate-900">بيانات وهوية الشركة القانونية (Company Profile)</h2>
-                        <p class="text-xs text-slate-500">المعلومات القانونية والتجارية للشركة المستخدمة في الشهادات والمستندات الرسمية والفوترة.</p>
+                        <h2 class="text-base font-extrabold text-slate-900">{{ __('بيانات وهوية الشركة القانونية (Company Profile)') }}</h2>
+                        <p class="text-xs text-slate-500">{{ __('المعلومات القانونية والتجارية للشركة المستخدمة في الشهادات والمستندات الرسمية والفوترة.') }}</p>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <!-- Arabic Name -->
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">اسم الشركة (بالعربية) *</label>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('اسم الشركة (بالعربية) *') }}</label>
                             <input type="text" 
                                    name="company_name_ar" 
                                    value="{{ setting('company_name_ar', 'شركة سافيرو للخدمات والاستشارات الهندسية') }}" 
@@ -493,7 +513,7 @@
 
                         <!-- English Name -->
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">اسم الشركة (بالإنجليزية) *</label>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('اسم الشركة (بالإنجليزية) *') }}</label>
                             <input type="text" 
                                    name="company_name_en" 
                                    value="{{ setting('company_name_en', 'SAFERO Services & Consultations') }}" 
@@ -503,7 +523,7 @@
 
                         <!-- Tagline -->
                         <div class="md:col-span-2">
-                            <label class="block text-xs font-bold text-slate-700 mb-1">الشعار والوصف القانوني المعتمد</label>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('الشعار والوصف القانوني المعتمد') }}</label>
                             <input type="text" 
                                    name="company_tagline" 
                                    value="{{ setting('company_tagline', 'Accredited Inspection Body (ISO/IEC 17020) & Lifting Equipment Certification') }}" 
@@ -512,7 +532,7 @@
 
                         <!-- Address -->
                         <div class="md:col-span-2">
-                            <label class="block text-xs font-bold text-slate-700 mb-1">العنوان والفرع الرئيسي *</label>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('العنوان والفرع الرئيسي *') }}</label>
                             <input type="text" 
                                    name="company_address" 
                                    value="{{ setting('company_address', '215- Sporting - Port Said Main Street - Sidi Gaber - Alexandria-Egypt') }}" 
@@ -522,7 +542,7 @@
 
                         <!-- Phone -->
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">رقم الهاتف / الواتساب الرسمي *</label>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('رقم الهاتف / الواتساب الرسمي *') }}</label>
                             <input type="text" 
                                    name="company_phone" 
                                    value="{{ setting('company_phone', '+2-01508367666') }}" 
@@ -532,7 +552,7 @@
 
                         <!-- Email -->
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">البريد الإلكتروني الرسمي *</label>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('البريد الإلكتروني الرسمي *') }}</label>
                             <input type="email" 
                                    name="company_email" 
                                    value="{{ setting('company_email', 'info@safero-eg.com') }}" 
@@ -542,7 +562,7 @@
 
                         <!-- Website -->
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">الموقع الإلكتروني</label>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('الموقع الإلكتروني') }}</label>
                             <input type="url" 
                                    name="company_website" 
                                    value="{{ setting('company_website', 'https://safero-eg.com') }}" 
@@ -551,7 +571,7 @@
 
                         <!-- Commercial Registration -->
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">رقم السجل التجاري (CR)</label>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('رقم السجل التجاري (CR)') }}</label>
                             <input type="text" 
                                    name="company_cr" 
                                    value="{{ setting('company_cr', '145892') }}" 
@@ -560,7 +580,7 @@
 
                         <!-- Tax ID -->
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">رقم البطاقة الضريبية (Tax ID)</label>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('رقم البطاقة الضريبية (Tax ID)') }}</label>
                             <input type="text" 
                                    name="company_tax_id" 
                                    value="{{ setting('company_tax_id', '741-982-310') }}" 
@@ -577,8 +597,8 @@
                      class="bg-white rounded-xl border border-slate-200 shadow-xs p-6 space-y-6">
                     
                     <div class="border-b border-slate-100 pb-3">
-                        <h2 class="text-base font-extrabold text-slate-900">الشعار، الأختام، والقوالب الرسمية (Branding &amp; Assets)</h2>
-                        <p class="text-xs text-slate-500">رفع وإدارة شعار الشركة، الختم الدائري المعتمد، ورقة القالب الخلفية للشهادات، والتوقيعات الرقمية.</p>
+                        <h2 class="text-base font-extrabold text-slate-900">{{ __('الشعار، الأختام، والقوالب الرسمية (Branding &amp; Assets)') }}</h2>
+                        <p class="text-xs text-slate-500">{{ __('رفع وإدارة شعار الشركة، الختم الدائري المعتمد، ورقة القالب الخلفية للشهادات، والتوقيعات الرقمية.') }}</p>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -586,7 +606,7 @@
                         <!-- 1. Company Logo -->
                         <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-bold text-slate-900">شعار الشركة (Company Logo)</span>
+                                <span class="text-xs font-bold text-slate-900">{{ __('شعار الشركة (Company Logo)') }}</span>
                                 <span class="text-[10px] text-slate-400 font-en">PNG, JPG, SVG</span>
                             </div>
 
@@ -599,7 +619,7 @@
                                            name="logo_file" 
                                            accept="image/*"
                                            class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-bold file:bg-[#714B67] file:text-white hover:file:bg-[#5b3c53] cursor-pointer">
-                                    <span class="text-[10px] text-slate-400 block">يظهر في الهيدر، الفواتير، وبوابة التحقق QR.</span>
+                                    <span class="text-[10px] text-slate-400 block">{{ __('يظهر في الهيدر، الفواتير، وبوابة التحقق QR.') }}</span>
                                 </div>
                             </div>
                         </div>
@@ -607,7 +627,7 @@
                         <!-- 2. Official Circular Stamp -->
                         <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-bold text-slate-900">الختم الرسمي الدائري (Official Stamp)</span>
+                                <span class="text-xs font-bold text-slate-900">{{ __('الختم الرسمي الدائري (Official Stamp)') }}</span>
                                 <span class="text-[10px] text-slate-400 font-en">SVG, PNG</span>
                             </div>
 
@@ -620,7 +640,7 @@
                                            name="stamp_file" 
                                            accept="image/*"
                                            class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-bold file:bg-[#714B67] file:text-white hover:file:bg-[#5b3c53] cursor-pointer">
-                                    <span class="text-[10px] text-slate-400 block">يُطبع رسمياً في شهادات الفحص وتقارير الـ PDF.</span>
+                                    <span class="text-[10px] text-slate-400 block">{{ __('يُطبع رسمياً في شهادات الفحص وتقارير الـ PDF.') }}</span>
                                 </div>
                             </div>
                         </div>
@@ -629,8 +649,8 @@
                         <div class="md:col-span-2 p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
                             <div class="flex items-center justify-between">
                                 <div>
-                                    <span class="text-xs font-bold text-slate-900 block">ورقة القالب الرسمي لشهادات الفحص (Letterhead Paper Background)</span>
-                                    <span class="text-[11px] text-slate-500">الصورة الخلفية لشهادات الفحص بنسبة أبعاد A4 (شعار الشركة + كود الاعتماد EGAC + العلامة المائية الأمنية).</span>
+                                    <span class="text-xs font-bold text-slate-900 block">{{ __('ورقة القالب الرسمي لشهادات الفحص (Letterhead Paper Background)') }}</span>
+                                    <span class="text-[11px] text-slate-500">{{ __('الصورة الخلفية لشهادات الفحص بنسبة أبعاد A4 (شعار الشركة + كود الاعتماد EGAC + العلامة المائية الأمنية).') }}</span>
                                 </div>
                                 <span class="text-[10px] bg-blue-50 text-[#0E4DA4] px-2 py-0.5 rounded font-mono font-bold">A4 1414x2000 (Image 5)</span>
                             </div>
@@ -653,7 +673,7 @@
 
                         <!-- 4. Engineer Signature -->
                         <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
-                            <span class="text-xs font-bold text-slate-900 block">توقيع مهندس الفحص الرقمي (Engineer Signature)</span>
+                            <span class="text-xs font-bold text-slate-900 block">{{ __('توقيع مهندس الفحص الرقمي (Engineer Signature)') }}</span>
                             <div class="flex items-center gap-3">
                                 <div class="w-16 h-12 rounded bg-white border border-slate-200 p-1 flex items-center justify-center shrink-0">
                                     <img src="{{ asset(setting('engineer_signature_path', '/branding/eng_signature.svg')) }}" class="max-h-8 max-w-full object-contain">
@@ -667,7 +687,7 @@
 
                         <!-- 5. Director Signature -->
                         <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
-                            <span class="text-xs font-bold text-slate-900 block">توقيع معتمد الشهادة / المدير الفني (Director Signature)</span>
+                            <span class="text-xs font-bold text-slate-900 block">{{ __('توقيع معتمد الشهادة / المدير الفني (Director Signature)') }}</span>
                             <div class="flex items-center gap-3">
                                 <div class="w-16 h-12 rounded bg-white border border-slate-200 p-1 flex items-center justify-center shrink-0">
                                     <img src="{{ asset(setting('director_signature_path', '/branding/director_signature.svg')) }}" class="max-h-8 max-w-full object-contain">
@@ -682,7 +702,7 @@
                         <!-- 6. Favicon Icon (أيقونة المتصفح) -->
                         <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-bold text-slate-900">أيقونة المتصفح (Favicon Icon)</span>
+                                <span class="text-xs font-bold text-slate-900">{{ __('أيقونة المتصفح (Favicon Icon)') }}</span>
                                 <span class="text-[10px] text-slate-400 font-en">PNG, ICO, SVG</span>
                             </div>
                             <div class="flex items-center gap-4">
@@ -694,7 +714,7 @@
                                            name="favicon_file" 
                                            accept="image/*,.ico"
                                            class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-bold file:bg-[#714B67] file:text-white hover:file:bg-[#5b3c53] cursor-pointer">
-                                    <span class="text-[10px] text-slate-400 block">تظهر في علامات تبويب المتصفح وشريط العناوين.</span>
+                                    <span class="text-[10px] text-slate-400 block">{{ __('تظهر في علامات تبويب المتصفح وشريط العناوين.') }}</span>
                                 </div>
                             </div>
                         </div>
@@ -702,7 +722,7 @@
                         <!-- 7. Mobile App Icon (أيقونة التطبيق للشاشة الرئيسية PWA) -->
                         <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-bold text-slate-900">أيقونة تطبيق الموبايل (PWA App Icon)</span>
+                                <span class="text-xs font-bold text-slate-900">{{ __('أيقونة تطبيق الموبايل (PWA App Icon)') }}</span>
                                 <span class="text-[10px] text-slate-400 font-en">PNG, 512x512</span>
                             </div>
                             <div class="flex items-center gap-4">
@@ -714,7 +734,7 @@
                                            name="app_icon_file" 
                                            accept="image/png,image/jpeg,image/webp"
                                            class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-bold file:bg-[#714B67] file:text-white hover:file:bg-[#5b3c53] cursor-pointer">
-                                    <span class="text-[10px] text-slate-400 block">الأيقونة التي تظهر على شاشة الهاتف عند التثبيت كـ App.</span>
+                                    <span class="text-[10px] text-slate-400 block">{{ __('الأيقونة التي تظهر على شاشة الهاتف عند التثبيت كـ App.') }}</span>
                                 </div>
                             </div>
                         </div>
@@ -727,8 +747,8 @@
                                         🏷️
                                     </div>
                                     <div>
-                                        <span class="text-xs font-black text-slate-900 block">قالب استيكر / كارت فحص المعدة (Equipment Inspection Sticker Template)</span>
-                                        <span class="text-[11px] text-slate-500">خلفية كارت واستيكر فحص المعدات الميداني القابل للطباعة ووضع باركود الفحص (QR Code) وبيانات المعدة تلقائياً.</span>
+                                        <span class="text-xs font-black text-slate-900 block">{{ __('قالب استيكر / كارت فحص المعدة (Equipment Inspection Sticker Template)') }}</span>
+                                        <span class="text-[11px] text-slate-500">{{ __('خلفية كارت واستيكر فحص المعدات الميداني القابل للطباعة ووضع باركود الفحص (QR Code) وبيانات المعدة تلقائياً.') }}</span>
                                     </div>
                                 </div>
                                 <span class="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-mono font-bold">Sticker Tag</span>
@@ -740,7 +760,7 @@
                                 </div>
                                 <div class="flex-1 space-y-3 w-full">
                                     <div>
-                                        <label class="block text-[11px] font-bold text-slate-700 mb-1">رفع صورة أو قالب خلفية الاستيكر (PNG / JPG / WebP)</label>
+                                        <label class="block text-[11px] font-bold text-slate-700 mb-1">{{ __('رفع صورة أو قالب خلفية الاستيكر (PNG / JPG / WebP)') }}</label>
                                         <input type="file" 
                                                name="sticker_template_file" 
                                                accept="image/jpeg,image/png,image/webp,application/pdf"
@@ -749,7 +769,7 @@
 
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                         <div>
-                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">رقم هاتف الدعم والتواصل على الاستيكر</label>
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">{{ __('رقم هاتف الدعم والتواصل على الاستيكر') }}</label>
                                             <input type="text" 
                                                    name="sticker_phone" 
                                                    value="{{ setting('sticker_phone', '01508367666') }}"
@@ -757,7 +777,7 @@
                                                    class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-mono focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600 outline-none" dir="ltr">
                                         </div>
                                         <div>
-                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">الموقع الإلكتروني على الاستيكر</label>
+                                            <label class="block text-[11px] font-bold text-slate-700 mb-1">{{ __('الموقع الإلكتروني على الاستيكر') }}</label>
                                             <input type="text" 
                                                    name="sticker_website" 
                                                    value="{{ setting('sticker_website', 'www.safero-eg.com') }}"
@@ -784,9 +804,9 @@
                                 </div>
                                 <div>
                                     <div class="flex items-center gap-2">
-                                        <h3 class="text-sm font-black text-slate-900">تطبيق الهاتف الذكي </h3>
+                                        <h3 class="text-sm font-black text-slate-900">{{ __('تطبيق الهاتف الذكي') }} </h3>
                                     </div>
-                                    <p class="text-xs text-slate-600 mt-0.5">يمكنك تثبيت نظام Safero ERP مباشرة على هاتفك للعمل بشاشة كاملة وسرعة فائقة بدون الحاجة لمتجر التطبيقات.</p>
+                                    <p class="text-xs text-slate-600 mt-0.5">{{ __('يمكنك تثبيت نظام Safero ERP مباشرة على هاتفك للعمل بشاشة كاملة وسرعة فائقة بدون الحاجة لمتجر التطبيقات.') }}</p>
                                 </div>
                             </div>
 
@@ -796,7 +816,7 @@
                                     id="installPwaActionBtn"
                                     class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#0E4DA4] to-[#2563EB] hover:from-[#0b3b7e] hover:to-[#1e40af] text-white font-extrabold text-xs sm:text-sm shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 active:scale-95 shrink-0 cursor-pointer">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                                <span> وتثبيت التطبيق </span>
+                                <span> {{ __('وتثبيت التطبيق') }} </span>
                             </button>
                         </div>
 
@@ -806,10 +826,10 @@
                             <div class="p-3 rounded-xl bg-white border border-slate-200/80 shadow-2xs space-y-1">
                                 <div class="font-bold text-slate-900 flex items-center gap-1.5">
                                     <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                                    <span>هواتف أندرويد (Google Chrome / Edge)</span>
+                                    <span>{{ __('هواتف أندرويد (Google Chrome / Edge)') }}</span>
                                 </div>
                                 <p class="text-slate-600 leading-relaxed">
-                                    اضغط على زر التثبيت الأزرق أعلاه، أو اضغط على قائمة المتصفح (⋮) في أعلى الشاشة ثم اختر <strong>"تثبيت التطبيق"</strong> أو <strong>"إضافة إلى الشاشة الرئيسية"</strong>.
+                                    اضغط على زر التثبيت الأزرق أعلاه، أو اضغط على قائمة المتصفح (⋮) في أعلى الشاشة ثم اختر <strong>{{ __('"تثبيت التطبيق"') }}</strong> {{ __('أو') }} <strong>{{ __('"إضافة إلى الشاشة الرئيسية"') }}</strong>.
                                 </p>
                             </div>
 
@@ -817,10 +837,10 @@
                             <div class="p-3 rounded-xl bg-white border border-slate-200/80 shadow-2xs space-y-1">
                                 <div class="font-bold text-slate-900 flex items-center gap-1.5">
                                     <span class="w-2 h-2 rounded-full bg-blue-500"></span>
-                                    <span>هواتف آيفون (Apple Safari)</span>
+                                    <span>{{ __('هواتف آيفون (Apple Safari)') }}</span>
                                 </div>
                                 <p class="text-slate-600 leading-relaxed">
-                                    افتح الموقع في متصفح سفاري، ثم اضغط على زر المشاركة أسفل الشاشة <span class="font-bold text-blue-600">➦</span> ثم مرر لأسفل واختر <strong>"إضافة إلى الشاشة الرئيسية (Add to Home Screen)"</strong>.
+                                    افتح الموقع في متصفح سفاري، ثم اضغط على زر المشاركة أسفل الشاشة <span class="font-bold text-blue-600">➦</span> {{ __('ثم مرر لأسفل واختر') }} <strong>{{ __('"إضافة إلى الشاشة الرئيسية (Add to Home Screen)"') }}</strong>.
                                 </p>
                             </div>
                         </div>
@@ -860,14 +880,14 @@
                      class="bg-white rounded-xl border border-slate-200 shadow-xs p-6 space-y-6">
                     
                     <div class="border-b border-slate-100 pb-3">
-                        <h2 class="text-base font-extrabold text-slate-900">شهادات الفحص والاعتماد الهندسي (Inspection &amp; LOLER Standards)</h2>
-                        <p class="text-xs text-slate-500">إعدادات جهات الاعتماد الدولية (EGAC)، صلاحية الفحص الدوري، والترقيم التسلسلي التلقائي.</p>
+                        <h2 class="text-base font-extrabold text-slate-900">{{ __('شهادات الفحص والاعتماد الهندسي (Inspection &amp; LOLER Standards)') }}</h2>
+                        <p class="text-xs text-slate-500">{{ __('إعدادات جهات الاعتماد الدولية (EGAC)، صلاحية الفحص الدوري، والترقيم التسلسلي التلقائي.') }}</p>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <!-- Accreditation Body -->
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">جهة الاعتماد الرسمية</label>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('جهة الاعتماد الرسمية') }}</label>
                             <input type="text" 
                                    name="accreditation_body" 
                                    value="{{ setting('accreditation_body', 'EGAC & ilac-MRA') }}" 
@@ -876,7 +896,7 @@
 
                         <!-- Accreditation Number -->
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">رقم شهادة اعتماد جهاز التفتيش (CAB Number)</label>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('رقم شهادة اعتماد جهاز التفتيش (CAB Number)') }}</label>
                             <input type="text" 
                                    name="accreditation_number" 
                                    value="{{ setting('accreditation_number', 'CAB # 0326001') }}" 
@@ -885,27 +905,27 @@
 
                         <!-- Certificate Prefix -->
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">بادئة الترقيم التسلسلي للشهادات</label>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('بادئة الترقيم التسلسلي للشهادات') }}</label>
                             <input type="text" 
                                    name="certificate_prefix" 
                                    value="{{ setting('certificate_prefix', 'SAF') }}" 
                                    class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono font-bold focus:border-[#714B67] outline-none">
-                            <span class="text-[10px] text-slate-400 block mt-0.5">مثال: SAF/2026/001</span>
+                            <span class="text-[10px] text-slate-400 block mt-0.5">{{ __('مثال: SAF/2026/001') }}</span>
                         </div>
 
                         <!-- Validity Months -->
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">صلاحية الفحص الدوري الافتراضية (بالشهور)</label>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('صلاحية الفحص الدوري الافتراضية (بالشهور)') }}</label>
                             <select name="certificate_validity_months" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:border-[#714B67] outline-none bg-white">
-                                <option value="6" {{ setting('certificate_validity_months', 12) == 6 ? 'selected' : '' }}>6 شهور (فحص نصف سنوي - معدات الرفع للأشخاص)</option>
-                                <option value="12" {{ setting('certificate_validity_months', 12) == 12 ? 'selected' : '' }}>12 شهر (فحص سنوي قياسي - LOLER 1998)</option>
-                                <option value="24" {{ setting('certificate_validity_months', 12) == 24 ? 'selected' : '' }}>24 شهر (سنتين)</option>
+                                <option value="6" {{ setting('certificate_validity_months', 12) == 6 ? 'selected' : '' }}>{{ __('6 شهور (فحص نصف سنوي - معدات الرفع للأشخاص)') }}</option>
+                                <option value="12" {{ setting('certificate_validity_months', 12) == 12 ? 'selected' : '' }}>{{ __('12 شهر (فحص سنوي قياسي - LOLER 1998)') }}</option>
+                                <option value="24" {{ setting('certificate_validity_months', 12) == 24 ? 'selected' : '' }}>{{ __('24 شهر (سنتين)') }}</option>
                             </select>
                         </div>
 
                         <!-- Default Inspector -->
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">مهندس الفحص الافتراضي (Default Inspector)</label>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('مهندس الفحص الافتراضي (Default Inspector)') }}</label>
                             <input type="text" 
                                    name="default_inspector_name" 
                                    value="{{ setting('default_inspector_name', 'Eng. Mohamed Fathy') }}" 
@@ -914,7 +934,7 @@
 
                         <!-- Default Authenticator -->
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">معتمد الشهادات / المدير الفني (Default Authenticator)</label>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('معتمد الشهادات / المدير الفني (Default Authenticator)') }}</label>
                             <input type="text" 
                                    name="default_authenticator_name" 
                                    value="{{ setting('default_authenticator_name', 'Dr. Hany Taher') }}" 
@@ -931,30 +951,30 @@
                      class="bg-white rounded-xl border border-slate-200 shadow-xs p-6 space-y-6">
                     
                     <div class="border-b border-slate-100 pb-3">
-                        <h2 class="text-base font-extrabold text-slate-900">شهادات التدريب وتأهيل الأفراد (Training &amp; Competency)</h2>
-                        <p class="text-xs text-slate-500">معايير دورات تدريب مشغلي الأوناش والسلامة المهنية وإصدار شهادات الكفاءة.</p>
+                        <h2 class="text-base font-extrabold text-slate-900">{{ __('شهادات التدريب وتأهيل الأفراد (Training &amp; Competency)') }}</h2>
+                        <p class="text-xs text-slate-500">{{ __('معايير دورات تدريب مشغلي الأوناش والسلامة المهنية وإصدار شهادات الكفاءة.') }}</p>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/50 space-y-2">
-                            <span class="text-xs font-bold text-emerald-900 block">شهادات التدريب المعتمدة</span>
+                            <span class="text-xs font-bold text-emerald-900 block">{{ __('شهادات التدريب المعتمدة') }}</span>
                             <span class="text-2xl font-black text-emerald-700 font-mono">100%</span>
-                            <p class="text-[11px] text-emerald-800">شهادات متوافقة مع معايير OSHA و LOLER للأفراد والمشغلين.</p>
-                            <a href="{{ route('training-certificates.index') }}" class="text-xs font-bold text-emerald-700 hover:underline block pt-1">سجل شهادات التدريب &rarr;</a>
+                            <p class="text-[11px] text-emerald-800">{{ __('شهادات متوافقة مع معايير OSHA و LOLER للأفراد والمشغلين.') }}</p>
+                            <a href="{{ route('training-certificates.index') }}" class="text-xs font-bold text-emerald-700 hover:underline block pt-1">{{ __('سجل شهادات التدريب &rarr;') }}</a>
                         </div>
 
                         <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
-                            <span class="text-xs font-bold text-slate-900 block">قاعدة بيانات المتدربين</span>
+                            <span class="text-xs font-bold text-slate-900 block">{{ __('قاعدة بيانات المتدربين') }}</span>
                             <span class="text-2xl font-black text-slate-700 font-mono">CRM</span>
-                            <p class="text-[11px] text-slate-500">إدارة السجلات المدنية وأرقام الهويات الوطنية والشركات التابعة.</p>
-                            <a href="{{ route('trainees.index') }}" class="text-xs font-bold text-[#0E4DA4] hover:underline block pt-1">دليل المتدربين &rarr;</a>
+                            <p class="text-[11px] text-slate-500">{{ __('إدارة السجلات المدنية وأرقام الهويات الوطنية والشركات التابعة.') }}</p>
+                            <a href="{{ route('trainees.index') }}" class="text-xs font-bold text-[#0E4DA4] hover:underline block pt-1">{{ __('دليل المتدربين &rarr;') }}</a>
                         </div>
 
                         <div class="p-4 rounded-xl border border-purple-200 bg-purple-50/50 space-y-2">
-                            <span class="text-xs font-bold text-purple-900 block">فحص الشهادات بالـ QR</span>
+                            <span class="text-xs font-bold text-purple-900 block">{{ __('فحص الشهادات بالـ QR') }}</span>
                             <span class="text-2xl font-black text-purple-700 font-mono">Instant</span>
-                            <p class="text-[11px] text-purple-800">التحقق اللحظي عبر مسح الباركود على بطاقة المتدرب.</p>
-                            <a href="{{ route('certificates.verify.lookup') }}" class="text-xs font-bold text-purple-700 hover:underline block pt-1">أداة الفحص &rarr;</a>
+                            <p class="text-[11px] text-purple-800">{{ __('التحقق اللحظي عبر مسح الباركود على بطاقة المتدرب.') }}</p>
+                            <a href="{{ route('certificates.verify.lookup') }}" class="text-xs font-bold text-purple-700 hover:underline block pt-1">{{ __('أداة الفحص &rarr;') }}</a>
                         </div>
                     </div>
                 </div>
@@ -968,18 +988,18 @@
                     
                     <div class="border-b border-slate-100 pb-3">
                         <div class="flex items-center gap-2">
-                            <h2 class="text-base font-extrabold text-slate-900">بنية منصة SaaS وقابلية التوسع (SaaS &amp; Open-Source ERP)</h2>
+                            <h2 class="text-base font-extrabold text-slate-900">{{ __('بنية منصة SaaS وقابلية التوسع (SaaS &amp; Open-Source ERP)') }}</h2>
                             <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">SaaS Ready</span>
                         </div>
-                        <p class="text-xs text-slate-500">جاهزية النظام ليعمل كمنصة سحابية متقدمة (Multi-tenant SaaS) أو كنظام مفتوح المصدر قابل لتركيب وتوسعة المديولات.</p>
+                        <p class="text-xs text-slate-500">{{ __('جاهزية النظام ليعمل كمنصة سحابية متقدمة (Multi-tenant SaaS) أو كنظام مفتوح المصدر قابل لتركيب وتوسعة المديولات.') }}</p>
                     </div>
 
                     <!-- SaaS Toggles -->
                     <div class="space-y-4">
                         <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between">
                             <div>
-                                <span class="font-bold text-xs text-slate-900 block">وضع الشركات المتعددة (Multi-Company SaaS Mode)</span>
-                                <span class="text-[11px] text-slate-500">السماح بتشغيل عدة شركات ومستأجرين منفصلين بقواعد بيانات ومعايير مستقلة.</span>
+                                <span class="font-bold text-xs text-slate-900 block">{{ __('وضع الشركات المتعددة (Multi-Company SaaS Mode)') }}</span>
+                                <span class="text-[11px] text-slate-500">{{ __('السماح بتشغيل عدة شركات ومستأجرين منفصلين بقواعد بيانات ومعايير مستقلة.') }}</span>
                             </div>
                             <label class="relative inline-flex items-center cursor-pointer">
                                 <input type="checkbox" name="saas_enabled" value="1" {{ setting('saas_enabled') ? 'checked' : '' }} class="sr-only peer">
@@ -989,8 +1009,8 @@
 
                         <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-between">
                             <div>
-                                <span class="font-bold text-xs text-slate-900 block">التسجيل الذاتي للشركات والمصانع (Self-service Portal)</span>
-                                <span class="text-[11px] text-slate-500">إتاحة بوابة للعملاء لطلب شهادات الفحص والاطلاع على سجلات معداتهم وفحصها ذاتياً.</span>
+                                <span class="font-bold text-xs text-slate-900 block">{{ __('التسجيل الذاتي للشركات والمصانع (Self-service Portal)') }}</span>
+                                <span class="text-[11px] text-slate-500">{{ __('إتاحة بوابة للعملاء لطلب شهادات الفحص والاطلاع على سجلات معداتهم وفحصها ذاتياً.') }}</span>
                             </div>
                             <label class="relative inline-flex items-center cursor-pointer">
                                 <input type="checkbox" name="saas_allow_registration" value="1" {{ setting('saas_allow_registration') ? 'checked' : '' }} class="sr-only peer">
@@ -1001,55 +1021,55 @@
 
                     <!-- Active Modules Registry -->
                     <div class="pt-4 border-t border-slate-100">
-                        <span class="text-xs font-bold text-slate-900 block mb-2">سجل المديولات المثبتة في النواة (Installed Modules Registry)</span>
+                        <span class="text-xs font-bold text-slate-900 block mb-2">{{ __('سجل المديولات المثبتة في النواة (Installed Modules Registry)') }}</span>
                         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                             
                             <div class="p-3 rounded-lg border border-emerald-200 bg-emerald-50/50 flex items-center justify-between">
                                 <div class="flex items-center gap-2">
                                     <img src="{{ asset('branding/IsoOx-icons/quality_control.svg') }}" class="w-5 h-5">
-                                    <span class="text-xs font-bold text-slate-800">شهادات الفحص</span>
+                                    <span class="text-xs font-bold text-slate-800">{{ __('شهادات الفحص') }}</span>
                                 </div>
-                                <span class="text-[10px] font-bold text-emerald-700 bg-white px-1.5 py-0.5 rounded border border-emerald-200">مفعل v2.4</span>
+                                <span class="text-[10px] font-bold text-emerald-700 bg-white px-1.5 py-0.5 rounded border border-emerald-200">{{ __('مفعل v2.4') }}</span>
                             </div>
 
                             <div class="p-3 rounded-lg border border-emerald-200 bg-emerald-50/50 flex items-center justify-between">
                                 <div class="flex items-center gap-2">
                                     <img src="{{ asset('branding/IsoOx-icons/industry_certification.svg') }}" class="w-5 h-5">
-                                    <span class="text-xs font-bold text-slate-800">شهادات التدريب</span>
+                                    <span class="text-xs font-bold text-slate-800">{{ __('شهادات التدريب') }}</span>
                                 </div>
-                                <span class="text-[10px] font-bold text-emerald-700 bg-white px-1.5 py-0.5 rounded border border-emerald-200">مفعل v2.1</span>
+                                <span class="text-[10px] font-bold text-emerald-700 bg-white px-1.5 py-0.5 rounded border border-emerald-200">{{ __('مفعل v2.1') }}</span>
                             </div>
 
                             <div class="p-3 rounded-lg border border-emerald-200 bg-emerald-50/50 flex items-center justify-between">
                                 <div class="flex items-center gap-2">
                                     <img src="{{ asset('branding/IsoOx-icons/contacts.svg') }}" class="w-5 h-5">
-                                    <span class="text-xs font-bold text-slate-800">سجل المتدربين</span>
+                                    <span class="text-xs font-bold text-slate-800">{{ __('سجل المتدربين') }}</span>
                                 </div>
-                                <span class="text-[10px] font-bold text-emerald-700 bg-white px-1.5 py-0.5 rounded border border-emerald-200">مفعل v1.8</span>
+                                <span class="text-[10px] font-bold text-emerald-700 bg-white px-1.5 py-0.5 rounded border border-emerald-200">{{ __('مفعل v1.8') }}</span>
                             </div>
 
                             <div class="p-3 rounded-lg border border-emerald-200 bg-emerald-50/50 flex items-center justify-between">
                                 <div class="flex items-center gap-2">
                                     <img src="{{ asset('branding/IsoOx-icons/crm.svg') }}" class="w-5 h-5">
-                                    <span class="text-xs font-bold text-slate-800">دليل العملاء CRM</span>
+                                    <span class="text-xs font-bold text-slate-800">{{ __('دليل العملاء CRM') }}</span>
                                 </div>
-                                <span class="text-[10px] font-bold text-emerald-700 bg-white px-1.5 py-0.5 rounded border border-emerald-200">مفعل v1.5</span>
+                                <span class="text-[10px] font-bold text-emerald-700 bg-white px-1.5 py-0.5 rounded border border-emerald-200">{{ __('مفعل v1.5') }}</span>
                             </div>
 
                             <div class="p-3 rounded-lg border border-emerald-200 bg-emerald-50/50 flex items-center justify-between">
                                 <div class="flex items-center gap-2">
                                     <img src="{{ asset('branding/IsoOx-icons/approvals.svg') }}" class="w-5 h-5">
-                                    <span class="text-xs font-bold text-slate-800">بوابة التحقق الذكي QR</span>
+                                    <span class="text-xs font-bold text-slate-800">{{ __('بوابة التحقق الذكي QR') }}</span>
                                 </div>
-                                <span class="text-[10px] font-bold text-emerald-700 bg-white px-1.5 py-0.5 rounded border border-emerald-200">مفعل v2.0</span>
+                                <span class="text-[10px] font-bold text-emerald-700 bg-white px-1.5 py-0.5 rounded border border-emerald-200">{{ __('مفعل v2.0') }}</span>
                             </div>
 
                             <div class="p-3 rounded-lg border border-slate-200 bg-slate-50 flex items-center justify-between opacity-80">
                                 <div class="flex items-center gap-2">
                                     <img src="{{ asset('branding/IsoOx-icons/industry_environmental_agency.svg') }}" class="w-5 h-5">
-                                    <span class="text-xs font-bold text-slate-700">الدراسات البيئية</span>
+                                    <span class="text-xs font-bold text-slate-700">{{ __('الدراسات البيئية') }}</span>
                                 </div>
-                                <span class="text-[10px] font-bold text-slate-500 bg-white px-1.5 py-0.5 rounded border border-slate-200">قيد التطوير</span>
+                                <span class="text-[10px] font-bold text-slate-500 bg-white px-1.5 py-0.5 rounded border border-slate-200">{{ __('قيد التطوير') }}</span>
                             </div>
 
                         </div>
@@ -1067,10 +1087,10 @@
                     <div class="border-b border-slate-100 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
                             <div class="flex items-center gap-2">
-                                <h2 class="text-base font-extrabold text-slate-900">عناصر القوائم (Menu Items)</h2>
+                                <h2 class="text-base font-extrabold text-slate-900">{{ __('عناصر القوائم (Menu Items)') }}</h2>
                                 <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-red-100 text-red-700 border border-red-200 font-mono">Image 1 Highlight</span>
                             </div>
-                            <p class="text-xs text-slate-500">إدارة شجرة القوائم والمديولات، الترتيب التسلسلي، ومسارات التنقل في Safero ERP.</p>
+                            <p class="text-xs text-slate-500">{{ __('إدارة شجرة القوائم والمديولات، الترتيب التسلسلي، ومسارات التنقل في Safero ERP.') }}</p>
                         </div>
 
                         <div class="flex items-center gap-2">
@@ -1084,13 +1104,13 @@
                             <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold text-[11px]">
                                 <tr>
                                     <th class="py-2.5 px-3">#</th>
-                                    <th class="py-2.5 px-3">اسم القائمة</th>
+                                    <th class="py-2.5 px-3">{{ __('اسم القائمة') }}</th>
                                     <th class="py-2.5 px-3">Menu Name (EN)</th>
-                                    <th class="py-2.5 px-3">الموديل الأب (Parent)</th>
-                                    <th class="py-2.5 px-3">المسار (Route)</th>
-                                    <th class="py-2.5 px-3 text-center">الأيقونة</th>
-                                    <th class="py-2.5 px-3 text-center">الترتيب</th>
-                                    <th class="py-2.5 px-3 text-center">الحالة</th>
+                                    <th class="py-2.5 px-3">{{ __('الموديل الأب (Parent)') }}</th>
+                                    <th class="py-2.5 px-3">{{ __('المسار (Route)') }}</th>
+                                    <th class="py-2.5 px-3 text-center">{{ __('الأيقونة') }}</th>
+                                    <th class="py-2.5 px-3 text-center">{{ __('الترتيب') }}</th>
+                                    <th class="py-2.5 px-3 text-center">{{ __('الحالة') }}</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-100">
@@ -1127,7 +1147,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="8" class="py-6 text-center text-slate-400">لا توجد عناصر قوائم معرفة</td>
+                                        <td colspan="8" class="py-6 text-center text-slate-400">{{ __('لا توجد عناصر قوائم معرفة') }}</td>
                                     </tr>
                                 @endforelse
                             </tbody>
@@ -1142,12 +1162,12 @@
                                     <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                                 </div>
                                 <div>
-                                    <h3 class="text-sm font-extrabold text-slate-900">ربط وتزامن Google Sheets (Google Sheets Sync)</h3>
-                                    <p class="text-xs text-slate-500">تحديث أوامر الشغل وجداول الفحص اليومية تلقائياً في جداول بيانات جوجل.</p>
+                                    <h3 class="text-sm font-extrabold text-slate-900">{{ __('ربط وتزامن Google Sheets (Google Sheets Sync)') }}</h3>
+                                    <p class="text-xs text-slate-500">{{ __('تحديث أوامر الشغل وجداول الفحص اليومية تلقائياً في جداول بيانات جوجل.') }}</p>
                                 </div>
                             </div>
                             <a href="{{ route('tasks.index') }}" class="text-xs font-bold text-[#0E4DA4] hover:underline flex items-center gap-1">
-                                <span>شاشة المهام</span>
+                                <span>{{ __('شاشة المهام') }}</span>
                                 <span>&rarr;</span>
                             </a>
                         </div>
@@ -1164,7 +1184,7 @@
                                        dir="ltr"
                                        placeholder="https://script.google.com/macros/s/.../exec" 
                                        class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono focus:border-[#714B67] outline-hidden text-left bg-white">
-                                <span class="text-[10px] text-slate-400 mt-1 block">رابط Webhook لتحديث الصفوف في Google Sheet فورياً وبشكل مجدول يومياً.</span>
+                                <span class="text-[10px] text-slate-400 mt-1 block">{{ __('رابط Webhook لتحديث الصفوف في Google Sheet فورياً وبشكل مجدول يومياً.') }}</span>
                             </div>
 
                             <div>
@@ -1178,7 +1198,7 @@
                                        dir="ltr"
                                        placeholder="1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms" 
                                        class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono focus:border-[#714B67] outline-hidden text-left bg-white">
-                                <span class="text-[10px] text-slate-400 mt-1 block">معرف جدول البيانات المستخرج من الرابط العام.</span>
+                                <span class="text-[10px] text-slate-400 mt-1 block">{{ __('معرف جدول البيانات المستخرج من الرابط العام.') }}</span>
                             </div>
                         </div>
                     </div>
@@ -1207,7 +1227,7 @@
                                 <span class="px-2 py-0.5 rounded bg-white/20 text-white font-mono text-[10px] font-bold uppercase tracking-wider">Cloud Integration</span>
                                 <span class="text-xs text-emerald-100">Live 2-Way Task Sync</span>
                             </div>
-                            <h2 class="text-xl font-black">ربط ومزامنة جداول بيانات Google Sheets</h2>
+                            <h2 class="text-xl font-black">{{ __('ربط ومزامنة جداول بيانات Google Sheets') }}</h2>
                             <p class="text-xs text-emerald-100 leading-relaxed max-w-2xl">
                                 ربط مباشر بين أوامر شغل الفحص الميداني وشيتات جوجل. يتم تحديث أوامر الشغل والشيك ليست تلقائياً وفورياً عند الحفظ، بالإضافة إلى تشغيل مزامنة مجمعة مجدولة يومياً كل صباح.
                             </p>
@@ -1219,14 +1239,14 @@
                                rel="noopener noreferrer" 
                                class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-white font-black text-xs shadow-md transition flex items-center gap-1.5 whitespace-nowrap border border-emerald-400 active:scale-95">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                                <span>صفحة استخراج لينك الربط (Apps Script) &rarr;</span>
+                                <span>{{ __('صفحة استخراج لينك الربط (Apps Script) &rarr;') }}</span>
                             </a>
                             <a href="https://sheets.new" 
                                target="_blank" 
                                rel="noopener noreferrer" 
                                class="px-3.5 py-2 rounded-lg bg-white/20 hover:bg-white/30 text-white border border-white/30 font-bold text-xs transition flex items-center gap-1.5 whitespace-nowrap">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                                <span>إنشاء شيت جديد</span>
+                                <span>{{ __('إنشاء شيت جديد') }}</span>
                             </a>
                             @if(setting('google_sheet_id'))
                                 <a href="https://docs.google.com/spreadsheets/d/{{ setting('google_sheet_id') }}/edit" 
@@ -1234,12 +1254,12 @@
                                    rel="noopener noreferrer" 
                                    class="px-3.5 py-2 rounded-lg bg-white text-emerald-900 font-bold text-xs shadow-xs hover:bg-emerald-50 transition flex items-center gap-1.5 whitespace-nowrap">
                                     <svg class="w-4 h-4 text-emerald-700" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14H7v-2h5v2zm5-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
-                                    <span>فتح الشيت الحالي</span>
+                                    <span>{{ __('فتح الشيت الحالي') }}</span>
                                 </a>
                             @endif
                             <a href="{{ route('tasks.index') }}" 
                                class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs transition flex items-center gap-1 whitespace-nowrap">
-                                <span>أوامر الشغل</span>
+                                <span>{{ __('أوامر الشغل') }}</span>
                             </a>
                         </div>
                     </div>
@@ -1248,8 +1268,8 @@
                     <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-6 space-y-5">
                         <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
                             <div>
-                                <h3 class="text-base font-extrabold text-slate-900">بيانات الاتصال بـ Google Apps Script</h3>
-                                <p class="text-xs text-slate-500">أدخل رابط الـ Webhook الصادر من نشر السكربت ورمز الـ Spreadsheet ID.</p>
+                                <h3 class="text-base font-extrabold text-slate-900">{{ __('بيانات الاتصال بـ Google Apps Script') }}</h3>
+                                <p class="text-xs text-slate-500">{{ __('أدخل رابط الـ Webhook الصادر من نشر السكربت ورمز الـ Spreadsheet ID.') }}</p>
                             </div>
                             <span class="text-xs font-mono font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
                                 {{ setting('google_sheets_webhook_url') ? 'حالة الربط: متصل ومفعل' : 'حالة الربط: في انتظار الإعداد' }}
@@ -1267,7 +1287,7 @@
                                        rel="noopener noreferrer" 
                                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold text-[11px] transition shadow-2xs border border-emerald-300">
                                         <svg class="w-3.5 h-3.5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                                        <span>صفحة استخراج لينك الربط (اضغط هنا)</span>
+                                        <span>{{ __('صفحة استخراج لينك الربط (اضغط هنا)') }}</span>
                                     </a>
                                 </div>
                                 <input type="url" 
@@ -1292,7 +1312,7 @@
                                        rel="noopener noreferrer" 
                                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-blue-100 hover:bg-blue-200 text-blue-900 font-bold text-[11px] transition shadow-2xs border border-blue-300">
                                         <svg class="w-3.5 h-3.5 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                                        <span>إنشاء شيت جديد (sheets.new)</span>
+                                        <span>{{ __('إنشاء شيت جديد (sheets.new)') }}</span>
                                     </a>
                                 </div>
                                 <input type="text" 
@@ -1313,12 +1333,12 @@
                                 <button type="submit" 
                                         class="px-5 py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm shadow-xs transition flex items-center gap-2 active:scale-95">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                                    <span>حفظ بيانات الربط (Save Integration)</span>
+                                    <span>{{ __('حفظ بيانات الربط (Save Integration)') }}</span>
                                 </button>
                             </div>
 
                             <div class="flex items-center gap-2">
-                                <span class="text-xs text-slate-500">مزامنة تلقائية يومية:</span>
+                                <span class="text-xs text-slate-500">{{ __('مزامنة تلقائية يومية:') }}</span>
                                 <span class="font-bold text-xs text-slate-800 font-mono bg-slate-100 px-2 py-0.5 rounded">06:00 AM Daily</span>
                             </div>
                         </div>
@@ -1328,15 +1348,15 @@
                     <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-6 space-y-4" x-data="{ copied: false }">
                         <div class="border-b border-slate-100 pb-3 flex items-center justify-between flex-wrap gap-2">
                             <div>
-                                <h3 class="text-sm font-extrabold text-slate-900">كود Google Apps Script الجاهز لملف الشيت</h3>
-                                <p class="text-xs text-slate-500">انسخ هذا الكود بالكامل وضعه في Google Sheets &rarr; Extensions &rarr; Apps Script ثم اضغط Deploy كـ Web app.</p>
+                                <h3 class="text-sm font-extrabold text-slate-900">{{ __('كود Google Apps Script الجاهز لملف الشيت') }}</h3>
+                                <p class="text-xs text-slate-500">{{ __('انسخ هذا الكود بالكامل وضعه في Google Sheets &rarr; Extensions &rarr; Apps Script ثم اضغط Deploy كـ Web app.') }}</p>
                             </div>
                             <div class="flex items-center gap-2">
                                 <a href="https://script.google.com/home" 
                                    target="_blank" 
                                    rel="noopener noreferrer" 
                                    class="px-3 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition flex items-center gap-1 shadow-xs">
-                                    <span>فتح Google Apps Script</span>
+                                    <span>{{ __('فتح Google Apps Script') }}</span>
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                                 </a>
                                 <button type="button" 
@@ -1379,11 +1399,125 @@
 
             </form>
 
+            <!-- ================= TAB 9: FULL BACKUP & RESTORE (Outside Global Form) ================= -->
+            <div x-show="activeTab === 'backup'" x-cloak class="space-y-5">
+                
+                <!-- 1. Create Backup Card -->
+                <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
+                    <div class="border-b border-slate-100 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">{{ __('النسخ الاحتياطي الكامل (Full System Backup)') }}</h2>
+                            <p class="text-[11px] sm:text-xs text-slate-500">{{ __('إنشاء حزمة ZIP تحتوي على قاعدة البيانات بالكامل + صور المعدات + الشعار والأختام والتوقيعات.') }}</p>
+                        </div>
+                        <span class="text-[10px] sm:text-xs font-mono font-bold text-slate-400">IsoOx / Backup</span>
+                    </div>
+
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <form method="POST" action="{{ route('settings.backups.create') }}">
+                            @csrf
+                            <input type="hidden" name="scope" value="full">
+                            <button type="submit" class="px-4 py-2.5 rounded-lg bg-[#0E4DA4] hover:bg-[#0a3a7d] text-white font-bold text-xs shadow-xs transition flex items-center gap-2 cursor-pointer active:scale-95">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                <span>{{ __('إنشاء نسخة احتياطية كاملة الآن (DB + Files)') }}</span>
+                            </button>
+                        </form>
+
+                        <form method="POST" action="{{ route('settings.backups.create') }}">
+                            @csrf
+                            <input type="hidden" name="scope" value="db_only">
+                            <button type="submit" class="px-4 py-2.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 font-bold text-xs transition flex items-center gap-2 cursor-pointer">
+                                <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
+                                <span>{{ __('نسخة قاعدة البيانات فقط (DB Only)') }}</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- 2. Upload & Restore Card -->
+                <div class="bg-white rounded-xl border border-amber-200 shadow-xs p-5 sm:p-6 space-y-4">
+                    <div class="border-b border-amber-100 pb-3">
+                        <h3 class="text-sm font-extrabold text-slate-900">{{ __('استرداد كامل من ملف خارجي (Restore from ZIP)') }}</h3>
+                        <p class="text-[11px] text-amber-700 mt-0.5">{{ __('تنبيه: سيقوم النظام تلقائياً بأخذ نسخة أمان احتياطية قبل الاستبدال، ثم استعادة قاعدة البيانات والملفات من الملف المرفوع.') }}</p>
+                    </div>
+
+                    <form method="POST" action="{{ route('settings.backups.restore') }}" enctype="multipart/form-data"
+                          onsubmit="return confirm('{{ __('هل أنت متأكد تماماً من استبدال النظام الحالي بالنسخة الاحتياطية المرفوعة؟ (سيتم أخذ نسخة أمان تلقائية قبل التنفيذ)') }}');"
+                          class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                        @csrf
+                        <input type="file" name="backup_file" accept=".zip,application/zip" required
+                               class="flex-1 w-full text-xs text-slate-600 file:me-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-50 file:text-amber-800 hover:file:bg-amber-100 border border-slate-200 rounded-lg p-1.5 cursor-pointer">
+                        <button type="submit" class="px-4 py-2.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-xs transition shrink-0 cursor-pointer">
+                            {{ __('رفع واسترداد كامل الآن') }}
+                        </button>
+                    </form>
+                </div>
+
+                <!-- 3. Stored Backups Table -->
+                <div class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+                    <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+                        <h3 class="font-bold text-sm text-slate-900">{{ __('النسخ الاحتياطية المحفوظة على السيرفر') }}</h3>
+                        <span class="text-xs font-mono text-slate-400">{{ isset($backups) ? $backups->count() : 0 }} {{ __('نسخة') }}</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right text-xs">
+                            <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                                <tr>
+                                    <th class="py-2.5 px-4">{{ __('اسم الملف') }}</th>
+                                    <th class="py-2.5 px-4">{{ __('النوع') }}</th>
+                                    <th class="py-2.5 px-4">{{ __('الحجم') }}</th>
+                                    <th class="py-2.5 px-4">{{ __('التاريخ') }}</th>
+                                    <th class="py-2.5 px-4 text-center">{{ __('الإجراءات') }}</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                @forelse(($backups ?? collect()) as $bk)
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="py-2.5 px-4 font-mono font-bold text-slate-800">{{ $bk['filename'] }}</td>
+                                        <td class="py-2.5 px-4">
+                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold {{ $bk['scope'] === 'full' ? 'bg-blue-50 text-[#0E4DA4]' : 'bg-slate-100 text-slate-700' }}">
+                                                {{ $bk['scope'] === 'full' ? __('كاملة (DB + Files)') : __('قاعدة البيانات فقط') }}
+                                            </span>
+                                        </td>
+                                        <td class="py-2.5 px-4 font-mono text-slate-600">{{ $bk['size_human'] }}</td>
+                                        <td class="py-2.5 px-4 font-mono text-slate-500">{{ $bk['created_at'] }}</td>
+                                        <td class="py-2.5 px-4">
+                                            <div class="flex items-center justify-center gap-1.5">
+                                                <a href="{{ route('settings.backups.download', $bk['filename']) }}" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[11px]">
+                                                    {{ __('تحميل') }}
+                                                </a>
+                                                <form method="POST" action="{{ route('settings.backups.restore') }}" onsubmit="return confirm('{{ __('تأكيد استرداد النظام من هذه النسخة؟') }}');">
+                                                    @csrf
+                                                    <input type="hidden" name="existing_filename" value="{{ $bk['filename'] }}">
+                                                    <button type="submit" class="px-2.5 py-1 rounded bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-[11px] cursor-pointer">
+                                                        {{ __('استرداد') }}
+                                                    </button>
+                                                </form>
+                                                <form method="POST" action="{{ route('settings.backups.destroy', $bk['filename']) }}" onsubmit="return confirm('{{ __('حذف ملف النسخة الاحتياطية نهائياً؟') }}');">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="px-2.5 py-1 rounded bg-red-50 hover:bg-red-100 text-red-700 font-bold text-[11px] cursor-pointer">
+                                                        {{ __('حذف') }}
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="5" class="py-8 text-center text-slate-400">{{ __('لا توجد نسخ احتياطية محفوظة حتى الآن.') }}</td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
             <!-- Test Sync and Sync All Actions Bar (Outside Global Form to prevent conflicts) -->
             <div x-show="activeTab === 'google_sheets'" class="bg-slate-50 rounded-xl border border-slate-200/90 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                    <span class="text-xs font-extrabold text-slate-800 block">إجراءات المزامنة الفورية والاختبار:</span>
-                    <span class="text-[11px] text-slate-500">يمكنك اختبار الاتصال الآن أو دفع كافة أوامر الشغل الحالية لشيت جوجل.</span>
+                    <span class="text-xs font-extrabold text-slate-800 block">{{ __('إجراءات المزامنة الفورية والاختبار:') }}</span>
+                    <span class="text-[11px] text-slate-500">{{ __('يمكنك اختبار الاتصال الآن أو دفع كافة أوامر الشغل الحالية لشيت جوجل.') }}</span>
                 </div>
 
                 <div class="flex items-center gap-2 flex-wrap">
@@ -1392,7 +1526,7 @@
                         <button type="submit" 
                                 class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition shadow-xs flex items-center gap-1.5 active:scale-95">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                            <span>اختبار الاتصال والمزامنة الآن</span>
+                            <span>{{ __('اختبار الاتصال والمزامنة الآن') }}</span>
                         </button>
                     </form>
 
@@ -1401,7 +1535,7 @@
                         <button type="submit" 
                                 class="px-4 py-2 rounded-lg bg-[#0E4DA4] hover:bg-[#0a3a7d] text-white font-bold text-xs transition shadow-xs flex items-center gap-1.5 active:scale-95">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                            <span>مزامنة كافة أوامر الشغل الحالية</span>
+                            <span>{{ __('مزامنة كافة أوامر الشغل الحالية') }}</span>
                         </button>
                     </form>
                 </div>

@@ -8,23 +8,23 @@
     <div class="flex items-center justify-between">
         <div>
             <nav class="flex items-center gap-2 text-xs text-slate-500 mb-1">
-                <a href="{{ route('dashboard') }}" class="hover:text-[#0E4DA4]">الرئيسية</a>
+                <a href="{{ route('dashboard') }}" class="hover:text-[#0E4DA4]">{{ __('الرئيسية') }}</a>
                 <span>/</span>
                 <a href="{{ route('trainees.index') }}" class="hover:text-[#0E4DA4]">سجل المتدربين</a>
                 <span>/</span>
                 <span class="text-slate-800 font-bold">{{ $trainee->name }}</span>
             </nav>
             <h1 class="text-2xl font-black text-slate-900">{{ $trainee->name }}</h1>
-            <p class="text-xs text-slate-500 mt-0.5">تفاصيل المتدرب وسجل الدورات والشهادات الحاصل عليها</p>
+            <p class="text-xs text-slate-500 mt-0.5">{{ __('تفاصيل المتدرب وسجل الدورات والشهادات الحاصل عليها') }}</p>
         </div>
         <div class="flex items-center gap-2">
             <a href="{{ route('training-certificates.create', ['trainee_id' => $trainee->id]) }}" 
                class="px-4 py-2 rounded-xl bg-[#22A447] hover:bg-[#1b8539] text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                <span>إصدار شهادة جديدة للمتدرب</span>
+                <span>{{ __('إصدار شهادة جديدة للمتدرب') }}</span>
             </a>
             <a href="{{ route('trainees.edit', $trainee) }}" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm transition">
-                تعديل
+                {{ __('تعديل') }}
             </a>
             <form action="{{ route('trainees.destroy', $trainee) }}" method="POST" class="inline" onsubmit="return confirm('{{ __('هل أنت متأكد من حذف هذا المتدرب؟') }}');">
                 @csrf
@@ -33,7 +33,7 @@
                         class="px-3.5 py-2 rounded-xl border border-red-200 bg-red-50 hover:bg-red-600 text-red-600 hover:text-white font-bold text-xs sm:text-sm transition flex items-center gap-1.5"
                         title="{{ __('حذف المتدرب') }}">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                    <span>حذف</span>
+                    <span>{{ __('حذف') }}</span>
                 </button>
             </form>
         </div>
@@ -42,19 +42,19 @@
     <!-- Trainee Info Card -->
     <div class="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-sm grid grid-cols-1 sm:grid-cols-4 gap-4 text-xs">
         <div class="p-3 bg-slate-50 rounded-xl">
-            <span class="text-slate-400 block mb-1">الشركة / جهة العمل:</span>
+            <span class="text-slate-400 block mb-1">{{ __('الشركة / جهة العمل:') }}</span>
             <span class="font-bold text-slate-900 text-sm block">{{ $trainee->company ?? 'غير محدد' }}</span>
         </div>
         <div class="p-3 bg-slate-50 rounded-xl">
-            <span class="text-slate-400 block mb-1">المسمى الوظيفي:</span>
+            <span class="text-slate-400 block mb-1">{{ __('المسمى الوظيفي:') }}</span>
             <span class="font-bold text-slate-900 text-sm block">{{ $trainee->job_title ?? 'متدرب' }}</span>
         </div>
         <div class="p-3 bg-slate-50 rounded-xl">
-            <span class="text-slate-400 block mb-1">الرقم القومي / الجواز:</span>
+            <span class="text-slate-400 block mb-1">{{ __('الرقم القومي / الجواز:') }}</span>
             <span class="font-bold text-slate-900 font-mono text-sm block">{{ $trainee->national_id ?? '-' }}</span>
         </div>
         <div class="p-3 bg-slate-50 rounded-xl">
-            <span class="text-slate-400 block mb-1">الهاتف / البريد:</span>
+            <span class="text-slate-400 block mb-1">{{ __('الهاتف / البريد:') }}</span>
             <span class="font-bold text-slate-900 font-mono block" dir="ltr">{{ $trainee->phone ?? '-' }}</span>
             <span class="text-[11px] text-slate-500 block">{{ $trainee->email ?? '' }}</span>
         </div>
@@ -73,14 +73,14 @@
             <table class="w-full text-right text-xs">
                 <thead class="bg-slate-50 text-slate-600 border-b border-slate-200 font-bold">
                     <tr>
-                        <th class="p-3.5">رقم المسلسل</th>
-                        <th class="p-3.5">عنوان البرنامج التدريبي</th>
-                        <th class="p-3.5">مجال التدريب</th>
-                        <th class="p-3.5 text-center">الساعات</th>
-                        <th class="p-3.5">تاريخ الإصدار</th>
-                        <th class="p-3.5">تاريخ الانتهاء</th>
-                        <th class="p-3.5 text-center">الحالة</th>
-                        <th class="p-3.5 text-center">الإجراءات</th>
+                        <th class="p-3.5">{{ __('رقم المسلسل') }}</th>
+                        <th class="p-3.5">{{ __('عنوان البرنامج التدريبي') }}</th>
+                        <th class="p-3.5">{{ __('مجال التدريب') }}</th>
+                        <th class="p-3.5 text-center">{{ __('الساعات') }}</th>
+                        <th class="p-3.5">{{ __('تاريخ الإصدار') }}</th>
+                        <th class="p-3.5">{{ __('تاريخ الانتهاء') }}</th>
+                        <th class="p-3.5 text-center">{{ __('الحالة') }}</th>
+                        <th class="p-3.5 text-center">{{ __('الإجراءات') }}</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
@@ -113,7 +113,7 @@
                             </td>
                             <td class="p-3.5 text-center">
                                 <div class="flex items-center justify-center gap-1.5">
-                                    <a href="{{ route('training-certificates.show', $cert) }}" class="p-1 text-slate-600 hover:text-[#0E4DA4]" title="عرض">
+                                    <a href="{{ route('training-certificates.show', $cert) }}" class="p-1 text-slate-600 hover:text-[#0E4DA4]" title="{{ __('عرض') }}">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                     </a>
                                     <a href="{{ route('training-certificates.pdf', $cert) }}" target="_blank" class="p-1 text-red-600" title="PDF">

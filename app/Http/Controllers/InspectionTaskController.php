@@ -7,6 +7,7 @@ use App\Models\InspectionTask;
 use App\Models\User;
 use App\Services\GoogleSheetsSyncService;
 use Carbon\Carbon;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -21,7 +22,62 @@ class InspectionTaskController extends Controller
         $typeFilter = $request->input('equipment_type');
         $currentView = $request->input('view', 'kanban');
 
+        // Default to current month ('month') unless explicitly changed
+        $period = $request->input('period', 'month');
+        $selectedMonth = $request->input('month', now()->format('Y-m'));
+        $dateFrom = $request->input('date_from');
+        $dateTo = $request->input('date_to');
+
+        $rangeStart = null;
+        $rangeEnd = null;
+
+        if ($period === 'week') {
+            $rangeStart = now()->startOfWeek();
+            $rangeEnd = now()->endOfWeek();
+        } elseif ($period === 'month') {
+            try {
+                $monthCarbon = Carbon::createFromFormat('Y-m', $selectedMonth);
+            } catch (\Throwable) {
+                $monthCarbon = now();
+                $selectedMonth = $monthCarbon->format('Y-m');
+            }
+            $rangeStart = $monthCarbon->copy()->startOfMonth();
+            $rangeEnd = $monthCarbon->copy()->endOfMonth();
+        } elseif ($period === 'year') {
+            $rangeStart = now()->startOfYear();
+            $rangeEnd = now()->endOfYear();
+        } elseif ($period === 'custom' && ($dateFrom || $dateTo)) {
+            $rangeStart = $dateFrom ? Carbon::parse($dateFrom)->startOfDay() : null;
+            $rangeEnd = $dateTo ? Carbon::parse($dateTo)->endOfDay() : null;
+        }
+
+        $applyDateFilter = function ($q) use ($rangeStart, $rangeEnd) {
+            if (! $rangeStart && ! $rangeEnd) {
+                return;
+            }
+            $q->where(function ($sub) use ($rangeStart, $rangeEnd) {
+                $sub->where(function ($s) use ($rangeStart, $rangeEnd) {
+                    $s->whereNotNull('scheduled_date');
+                    if ($rangeStart) {
+                        $s->whereDate('scheduled_date', '>=', $rangeStart->toDateString());
+                    }
+                    if ($rangeEnd) {
+                        $s->whereDate('scheduled_date', '<=', $rangeEnd->toDateString());
+                    }
+                })->orWhere(function ($s) use ($rangeStart, $rangeEnd) {
+                    $s->whereNull('scheduled_date');
+                    if ($rangeStart) {
+                        $s->whereDate('created_at', '>=', $rangeStart->toDateString());
+                    }
+                    if ($rangeEnd) {
+                        $s->whereDate('created_at', '<=', $rangeEnd->toDateString());
+                    }
+                });
+            });
+        };
+
         $query = InspectionTask::with(['customer', 'inspector', 'certificate'])->latest('scheduled_date');
+        $applyDateFilter($query);
 
         if ($search) {
             $query->where(function ($q) use ($search) {
@@ -47,20 +103,38 @@ class InspectionTaskController extends Controller
             $query->where('equipment_type', $typeFilter);
         }
 
-        $tasks = $query->paginate(20)->withQueryString();
+        $tasks = $query->paginate(50)->withQueryString();
+
+        $statsBase = InspectionTask::query();
+        $applyDateFilter($statsBase);
 
         $stats = [
-            'total' => InspectionTask::count(),
-            'scheduled' => InspectionTask::where('status', 'scheduled')->count(),
-            'in_progress' => InspectionTask::where('status', 'in_progress')->count(),
-            'completed' => InspectionTask::where('status', 'completed')->count(),
-            'certified' => InspectionTask::whereNotNull('certificate_id')->count(),
-            'synced' => InspectionTask::whereNotNull('synced_to_sheets_at')->count(),
+            'total' => (clone $statsBase)->count(),
+            'scheduled' => (clone $statsBase)->where('status', 'scheduled')->count(),
+            'in_progress' => (clone $statsBase)->where('status', 'in_progress')->count(),
+            'completed' => (clone $statsBase)->where('status', 'completed')->count(),
+            'certified' => (clone $statsBase)->where(function ($q) {
+                $q->where('status', 'certified')->orWhereNotNull('certificate_id');
+            })->count(),
+            'synced' => (clone $statsBase)->whereNotNull('synced_to_sheets_at')->count(),
         ];
 
         $inspectors = User::where('is_active', true)->orderBy('name')->get();
 
-        return view('tasks.index', compact('tasks', 'stats', 'inspectors', 'search', 'statusFilter', 'inspectorFilter', 'typeFilter', 'currentView'));
+        return view('tasks.index', compact(
+            'tasks',
+            'stats',
+            'inspectors',
+            'search',
+            'statusFilter',
+            'inspectorFilter',
+            'typeFilter',
+            'currentView',
+            'period',
+            'selectedMonth',
+            'dateFrom',
+            'dateTo'
+        ));
     }
 
     public function create(Request $request): View
@@ -205,8 +279,32 @@ class InspectionTaskController extends Controller
             ->with('success', 'تم حفظ وتحديث شيك ليست وبيانات مهمة الفحص بنجاح: '.$task->task_number);
     }
 
+    public function updateStatus(Request $request, InspectionTask $task): JsonResponse|RedirectResponse
+    {
+        $validated = $request->validate([
+            'status' => ['required', 'string', 'in:scheduled,in_progress,completed,certified'],
+        ]);
+
+        $task->status = $validated['status'];
+        $task->save();
+
+        GoogleSheetsSyncService::syncTask($task);
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'task_id' => $task->id,
+                'status' => $task->status,
+            ]);
+        }
+
+        return redirect()->back()->with('success', 'تم تحديث حالة المهمة بنجاح: '.$task->task_number);
+    }
+
     public function destroy(InspectionTask $task): RedirectResponse
     {
+        abort_unless(auth()->user()?->isAdmin(), 403, __('حذف المهام متاح لمدير النظام فقط.'));
+
         $taskNumber = $task->task_number;
         $task->delete();
 

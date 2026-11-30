@@ -567,6 +567,28 @@
         </div>
     @endif
 
+    @if(!empty($certificate->equipment_photos) && count($certificate->equipment_photos) > 0)
+        <div class="{{ $certificate->print_photos_in_certificate ? 'print:break-before-page' : 'print:hidden no-print' }} bg-white border border-slate-200 rounded-xl p-5 shadow-2xs space-y-3 mt-4 print:border-0 print:shadow-none">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                <div>
+                    <h3 class="font-bold text-slate-900 text-sm">{{ __('صور المعدة الميدانية (Equipment Photos)') }}</h3>
+                    <span class="text-[11px] text-slate-500 font-mono">{{ $certificate->certificate_number }}</span>
+                </div>
+                <span class="print:hidden px-2.5 py-0.5 rounded-full text-[11px] font-bold {{ $certificate->print_photos_in_certificate ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600' }}">
+                    {{ $certificate->print_photos_in_certificate ? __('تُطبع في الشهادة') : __('للأرشفة فقط (لا تُطبع في الشهادة)') }}
+                </span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                @foreach($certificate->equipment_photos as $photo)
+                    <div class="border border-slate-200 rounded-lg overflow-hidden bg-slate-50 p-1">
+                        <img src="{{ asset(ltrim($photo, '/')) }}" alt="Equipment Photo" class="w-full h-44 object-cover rounded">
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    @endif
+
 </div>
 
 <!-- Print Official PDF Script -->

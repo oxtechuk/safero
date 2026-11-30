@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Certificate;
 use App\Models\Customer;
+use App\Models\CustomerRequest;
 use App\Models\Inspection;
 use App\Models\Invoice;
+use App\Models\Quotation;
 use App\Models\Trainee;
 use App\Models\TrainingCertificate;
 use Illuminate\Support\Facades\Cache;
@@ -56,6 +58,8 @@ class DashboardController extends Controller
                 'total_certificates' => Certificate::count(),
                 'total_inspections' => Inspection::count(),
                 'total_invoices' => Invoice::count(),
+                'total_quotations' => Quotation::count(),
+                'total_customer_requests' => CustomerRequest::count(),
                 'total_revenue' => (float) Invoice::sum('total_amount'),
                 'total_trainees' => Trainee::count(),
                 'total_training_certificates' => TrainingCertificate::count(),

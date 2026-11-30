@@ -8,11 +8,11 @@
     <div class="flex items-center justify-between">
         <div>
             <nav class="flex items-center gap-2 text-xs text-slate-500 mb-1">
-                <a href="{{ route('dashboard') }}" class="hover:text-[#0E4DA4]">الرئيسية</a>
+                <a href="{{ route('dashboard') }}" class="hover:text-[#0E4DA4]">{{ __('الرئيسية') }}</a>
                 <span>/</span>
                 <a href="{{ route('trainees.index') }}" class="hover:text-[#0E4DA4]">سجل المتدربين</a>
                 <span>/</span>
-                <span class="text-slate-800 font-bold">تعديل</span>
+                <span class="text-slate-800 font-bold">{{ __('تعديل') }}</span>
             </nav>
             <h1 class="text-2xl font-black text-slate-900">{{ __('تعديل بيانات المتدرب') }}</h1>
         </div>
@@ -23,7 +23,7 @@
 
     @if($errors->any())
         <div class="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm">
-            <span class="font-bold block mb-1">يرجى تصحيح الأخطاء التالية:</span>
+            <span class="font-bold block mb-1">{{ __('يرجى تصحيح الأخطاء التالية:') }}</span>
             <ul class="list-disc list-inside space-y-0.5">
                 @foreach($errors->all() as $error)
                     <li>{{ $error }}</li>
@@ -111,7 +111,7 @@
                 إلغاء
             </a>
             <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#0E4DA4] hover:bg-[#0a3a7d] text-white font-bold text-xs sm:text-sm shadow-sm transition">
-                حفظ التعديلات
+                {{ __('حفظ التعديلات') }}
             </button>
         </div>
 

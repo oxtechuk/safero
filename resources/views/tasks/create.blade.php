@@ -30,7 +30,7 @@
                     <button type="submit" 
                             class="px-4 py-1.5 rounded-lg bg-[#0E4DA4] hover:bg-[#0a3a7d] text-white font-bold text-xs shadow-xs transition flex items-center gap-1.5">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                        <span>حفظ وتوليد الشيك ليست (Save Task)</span>
+                        <span>{{ __('حفظ وتوليد الشيك ليست (Save Task)') }}</span>
                     </button>
                     <a href="{{ route('tasks.index') }}" 
                        class="px-3.5 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 font-bold text-xs transition">
@@ -49,8 +49,8 @@
         <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-5">
             <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
                 <div>
-                    <h3 class="text-sm font-extrabold text-slate-900">بيانات أمر الشغل والعميل (Task &amp; Customer)</h3>
-                    <p class="text-xs text-slate-500">تحديد العميل وموقع العمل المستهدف للفحص الهندسي.</p>
+                    <h3 class="text-sm font-extrabold text-slate-900">{{ __('بيانات أمر الشغل والعميل (Task &amp; Customer)') }}</h3>
+                    <p class="text-xs text-slate-500">{{ __('تحديد العميل وموقع العمل المستهدف للفحص الهندسي.') }}</p>
                 </div>
                 <span class="text-xs font-mono font-bold text-slate-400">Order Dispatching</span>
             </div>
@@ -67,7 +67,7 @@
                            id="title_ar" 
                            value="{{ old('title_ar') }}" 
                            required 
-                           placeholder="مثال: فحص دوري لنش هيدروليكي 50 طن - موقع العامرية" 
+                           placeholder="{{ __('مثال: فحص دوري لنش هيدروليكي 50 طن - موقع العامرية') }}" 
                            class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#0E4DA4] outline-hidden transition">
                     @error('title_ar')
                         <p class="text-red-600 text-[11px] mt-1">{{ $message }}</p>
@@ -83,7 +83,7 @@
                             id="customer_id" 
                             required 
                             class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#0E4DA4] outline-hidden transition bg-white">
-                        <option value="">-- اختر الشركة أو العميل --</option>
+                        <option value="">{{ __('-- اختر الشركة أو العميل --') }}</option>
                         @foreach($customers as $c)
                             <option value="{{ $c->id }}" {{ old('customer_id') == $c->id ? 'selected' : '' }}>
                                 {{ $c->name }}
@@ -104,7 +104,7 @@
                            name="examination_location" 
                            id="examination_location" 
                            value="{{ old('examination_location') }}" 
-                           placeholder="مثال: ساحة الكيلو 21 طريق الإسكندرية الصحراوي" 
+                           placeholder="{{ __('مثال: ساحة الكيلو 21 طريق الإسكندرية الصحراوي') }}" 
                            class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#0E4DA4] outline-hidden transition">
                 </div>
 
@@ -129,8 +129,8 @@
         <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-5">
             <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
                 <div>
-                    <h3 class="text-sm font-extrabold text-slate-900">نوع ومواصفات المعدة الخاضعة للفحص (Equipment Details)</h3>
-                    <p class="text-xs text-slate-500">اختيار نوع المعدة يحدد تلقائياً بنود شيك ليست الفحص الهندسي المعتمدة.</p>
+                    <h3 class="text-sm font-extrabold text-slate-900">{{ __('نوع ومواصفات المعدة الخاضعة للفحص (Equipment Details)') }}</h3>
+                    <p class="text-xs text-slate-500">{{ __('اختيار نوع المعدة يحدد تلقائياً بنود شيك ليست الفحص الهندسي المعتمدة.') }}</p>
                 </div>
             </div>
 
@@ -145,7 +145,7 @@
                         <img src="{{ asset('branding/odoo-icons/fleet.svg') }}" class="w-5 h-5 object-contain">
                     </div>
                     <div>
-                        <span class="font-bold text-xs text-slate-900 block">أوناش وروافع هيدروليكية</span>
+                        <span class="font-bold text-xs text-slate-900 block">{{ __('أوناش وروافع هيدروليكية') }}</span>
                         <span class="text-[10px] text-slate-400 font-en">Cranes (28-Point LOLER)</span>
                     </div>
                 </label>
@@ -158,7 +158,7 @@
                         <img src="{{ asset('branding/odoo-icons/maintenance.svg') }}" class="w-5 h-5 object-contain">
                     </div>
                     <div>
-                        <span class="font-bold text-xs text-slate-900 block">مهمات الرفع والحبال</span>
+                        <span class="font-bold text-xs text-slate-900 block">{{ __('مهمات الرفع والحبال') }}</span>
                         <span class="text-[10px] text-slate-400 font-en">Slings, Shackles &amp; Chains</span>
                     </div>
                 </label>
@@ -171,7 +171,7 @@
                         <img src="{{ asset('branding/odoo-icons/repair.svg') }}" class="w-5 h-5 object-contain">
                     </div>
                     <div>
-                        <span class="font-bold text-xs text-slate-900 block">معدات عامة وباليتات</span>
+                        <span class="font-bold text-xs text-slate-900 block">{{ __('معدات عامة وباليتات') }}</span>
                         <span class="text-[10px] text-slate-400 font-en">General Cargo Units</span>
                     </div>
                 </label>
@@ -184,7 +184,7 @@
                         <img src="{{ asset('branding/odoo-icons/industry_environmental_agency.svg') }}" class="w-5 h-5 object-contain">
                     </div>
                     <div>
-                        <span class="font-bold text-xs text-slate-900 block">فحص بيئي وانبعاثات</span>
+                        <span class="font-bold text-xs text-slate-900 block">{{ __('فحص بيئي وانبعاثات') }}</span>
                         <span class="text-[10px] text-slate-400 font-en">Environmental Assessment</span>
                     </div>
                 </label>
@@ -203,7 +203,7 @@
                            id="equipment_identifier" 
                            value="{{ old('equipment_identifier') }}" 
                            dir="ltr"
-                           placeholder="مثال: CRN-2024-8890 / VIN: 98124" 
+                           placeholder="{{ __('مثال: CRN-2024-8890 / VIN: 98124') }}" 
                            class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#0E4DA4] outline-hidden font-en transition text-left">
                 </div>
 
@@ -216,7 +216,7 @@
                            name="equipment_description" 
                            id="equipment_description" 
                            value="{{ old('equipment_description') }}" 
-                           placeholder="مثال: ونش تادانو هيدروليكي حمولة 50 طن موديل Tadano GR-500" 
+                           placeholder="{{ __('مثال: ونش تادانو هيدروليكي حمولة 50 طن موديل Tadano GR-500') }}" 
                            class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#0E4DA4] outline-hidden transition">
                 </div>
 
@@ -227,8 +227,8 @@
         <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-5">
             <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
                 <div>
-                    <h3 class="text-sm font-extrabold text-slate-900">الجدولة والتكليف والأولوية (Scheduling &amp; Assignment)</h3>
-                    <p class="text-xs text-slate-500">تحديد موعد الفحص وتعيين المهندس الفاحص المسئول.</p>
+                    <h3 class="text-sm font-extrabold text-slate-900">{{ __('الجدولة والتكليف والأولوية (Scheduling &amp; Assignment)') }}</h3>
+                    <p class="text-xs text-slate-500">{{ __('تحديد موعد الفحص وتعيين المهندس الفاحص المسئول.') }}</p>
                 </div>
             </div>
 
@@ -267,7 +267,7 @@
                     <select name="assigned_inspector_id" 
                             id="assigned_inspector_id" 
                             class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#0E4DA4] outline-hidden transition bg-white">
-                        <option value="">-- اختر الفاحص المسؤول --</option>
+                        <option value="">{{ __('-- اختر الفاحص المسؤول --') }}</option>
                         @foreach($inspectors as $insp)
                             <option value="{{ $insp->id }}" {{ old('assigned_inspector_id') == $insp->id ? 'selected' : '' }}>
                                 {{ $insp->name }} ({{ $insp->jobTitle('ar') }})
@@ -285,10 +285,10 @@
                             id="priority" 
                             required 
                             class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#0E4DA4] outline-hidden transition bg-white">
-                        <option value="normal" {{ old('priority', 'normal') === 'normal' ? 'selected' : '' }}>عادية (Normal)</option>
-                        <option value="high" {{ old('priority') === 'high' ? 'selected' : '' }}>عالية ومستعجلة (High)</option>
-                        <option value="urgent" {{ old('priority') === 'urgent' ? 'selected' : '' }}>طارئة وفورية (Urgent)</option>
-                        <option value="low" {{ old('priority') === 'low' ? 'selected' : '' }}>منخفضة (Low)</option>
+                        <option value="normal" {{ old('priority', 'normal') === 'normal' ? 'selected' : '' }}>{{ __('عادية (Normal)') }}</option>
+                        <option value="high" {{ old('priority') === 'high' ? 'selected' : '' }}>{{ __('عالية ومستعجلة (High)') }}</option>
+                        <option value="urgent" {{ old('priority') === 'urgent' ? 'selected' : '' }}>{{ __('طارئة وفورية (Urgent)') }}</option>
+                        <option value="low" {{ old('priority') === 'low' ? 'selected' : '' }}>{{ __('منخفضة (Low)') }}</option>
                     </select>
                 </div>
 
@@ -302,7 +302,7 @@
                 <textarea name="notes" 
                           id="notes" 
                           rows="3" 
-                          placeholder="تعليمات دخول الموقع، مهمات الوقاية المطلوبة، متطلبات وزن الاختبار..." 
+                          placeholder="{{ __('تعليمات دخول الموقع، مهمات الوقاية المطلوبة، متطلبات وزن الاختبار...') }}" 
                           class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#0E4DA4] outline-hidden transition">{{ old('notes') }}</textarea>
             </div>
         </div>

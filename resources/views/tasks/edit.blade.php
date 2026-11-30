@@ -39,7 +39,7 @@
                     <button type="submit" 
                             class="px-4 py-1.5 rounded-lg bg-[#0E4DA4] hover:bg-[#0a3a7d] text-white font-bold text-xs shadow-xs transition flex items-center gap-1.5">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                        <span>حفظ التعديلات (Save)</span>
+                        <span>{{ __('حفظ التعديلات (Save)') }}</span>
                     </button>
 
                     <!-- 2. One-Click Certificate Conversion -->
@@ -48,9 +48,9 @@
                                 name="convert_to_certificate" 
                                 value="1" 
                                 class="px-3.5 py-1.5 rounded-lg bg-[#714B67] hover:bg-[#5b3c53] text-white font-bold text-xs shadow-xs transition flex items-center gap-1.5"
-                                title="حفظ الشيك ليست والتحويل المباشر لإصدار شهادة الفحص الرسمية">
+                                title="{{ __('حفظ الشيك ليست والتحويل المباشر لإصدار شهادة الفحص الرسمية') }}">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                            <span>إصدار الشهادة الرسمية</span>
+                            <span>{{ __('إصدار الشهادة الرسمية') }}</span>
                         </button>
                     @else
                         <a href="{{ route('certificates.show', $task->certificate_id) }}" 
@@ -64,7 +64,7 @@
                             onclick="document.getElementById('syncSingleForm').submit();"
                             class="px-3 py-1.5 rounded-lg border border-emerald-300 text-emerald-800 bg-emerald-50 hover:bg-emerald-100 font-bold text-xs transition flex items-center gap-1">
                         <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                        <span>مزامنة الشيت</span>
+                        <span>{{ __('مزامنة الشيت') }}</span>
                     </button>
 
                     <a href="{{ route('tasks.index') }}" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 font-bold text-xs transition">
@@ -115,7 +115,7 @@
         <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-4">
             <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
                 <div>
-                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">بيانات المهمة والمعدة الخاضعة للفحص</h3>
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">{{ __('بيانات المهمة والمعدة الخاضعة للفحص') }}</h3>
                     <h2 class="text-base font-extrabold text-slate-900">{{ $task->title_ar }}</h2>
                 </div>
                 <div class="text-left">
@@ -126,29 +126,29 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
                 <div>
-                    <label class="block text-slate-400 text-[10px] uppercase font-bold mb-0.5">نوع المعدة</label>
+                    <label class="block text-slate-400 text-[10px] uppercase font-bold mb-0.5">{{ __('نوع المعدة') }}</label>
                     <select name="equipment_type" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white font-medium">
-                        <option value="crane" {{ $task->equipment_type === 'crane' ? 'selected' : '' }}>أوناش وروافع (Cranes)</option>
-                        <option value="accessory" {{ $task->equipment_type === 'accessory' ? 'selected' : '' }}>مهمات رفع وحبال (Slings)</option>
-                        <option value="general" {{ $task->equipment_type === 'general' ? 'selected' : '' }}>معدات عامة وباليتات</option>
-                        <option value="environmental" {{ $task->equipment_type === 'environmental' ? 'selected' : '' }}>فحص بيئي وانبعاثات</option>
+                        <option value="crane" {{ $task->equipment_type === 'crane' ? 'selected' : '' }}>{{ __('أوناش وروافع (Cranes)') }}</option>
+                        <option value="accessory" {{ $task->equipment_type === 'accessory' ? 'selected' : '' }}>{{ __('مهمات رفع وحبال (Slings)') }}</option>
+                        <option value="general" {{ $task->equipment_type === 'general' ? 'selected' : '' }}>{{ __('معدات عامة وباليتات') }}</option>
+                        <option value="environmental" {{ $task->equipment_type === 'environmental' ? 'selected' : '' }}>{{ __('فحص بيئي وانبعاثات') }}</option>
                     </select>
                 </div>
 
                 <div>
-                    <label class="block text-slate-400 text-[10px] uppercase font-bold mb-0.5">رقم الشاسيه / التعريف</label>
+                    <label class="block text-slate-400 text-[10px] uppercase font-bold mb-0.5">{{ __('رقم الشاسيه / التعريف') }}</label>
                     <input type="text" name="equipment_identifier" value="{{ old('equipment_identifier', $task->equipment_identifier) }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-en font-bold text-left">
                 </div>
 
                 <div>
-                    <label class="block text-slate-400 text-[10px] uppercase font-bold mb-0.5">تاريخ الفحص</label>
+                    <label class="block text-slate-400 text-[10px] uppercase font-bold mb-0.5">{{ __('تاريخ الفحص') }}</label>
                     <input type="date" name="scheduled_date" value="{{ old('scheduled_date', $task->scheduled_date->format('Y-m-d')) }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-mono">
                 </div>
 
                 <div>
-                    <label class="block text-slate-400 text-[10px] uppercase font-bold mb-0.5">الفاحص المكلف</label>
+                    <label class="block text-slate-400 text-[10px] uppercase font-bold mb-0.5">{{ __('الفاحص المكلف') }}</label>
                     <select name="assigned_inspector_id" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white font-medium">
-                        <option value="">-- غير مكلف --</option>
+                        <option value="">{{ __('-- غير مكلف --') }}</option>
                         @foreach($inspectors as $insp)
                             <option value="{{ $insp->id }}" {{ $task->assigned_inspector_id == $insp->id ? 'selected' : '' }}>
                                 {{ $insp->name }}
@@ -173,8 +173,8 @@
             <!-- Checklist Control Header -->
             <div class="border-b border-slate-200 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                    <h3 class="text-sm font-extrabold text-slate-900">بنود شيك ليست الفحص الميداني (Inspection Checklist Matrix)</h3>
-                    <p class="text-xs text-slate-500">قم بفحص كل نقطة ميدانياً وتحديد حالتها (مطابق، به عيوب، أو لا ينطبق) وتسجيل الملاحظات الفنية.</p>
+                    <h3 class="text-sm font-extrabold text-slate-900">{{ __('بنود شيك ليست الفحص الميداني (Inspection Checklist Matrix)') }}</h3>
+                    <p class="text-xs text-slate-500">{{ __('قم بفحص كل نقطة ميدانياً وتحديد حالتها (مطابق، به عيوب، أو لا ينطبق) وتسجيل الملاحظات الفنية.') }}</p>
                 </div>
 
                 <!-- Fast Batch Actions -->
@@ -223,7 +223,7 @@
                                        value="pass" 
                                        {{ in_array($itemStatus, ['pass', 'yes', 's']) ? 'checked' : '' }}
                                        class="checklist-status-radio text-[#22A447] focus:ring-[#22A447] w-3.5 h-3.5">
-                                <span class="text-[#22A447]">مطابق (Pass)</span>
+                                <span class="text-[#22A447]">{{ __('مطابق (Pass)') }}</span>
                             </label>
 
                             <!-- Fail (به عيوب) -->
@@ -234,7 +234,7 @@
                                        value="fail" 
                                        {{ in_array($itemStatus, ['fail', 'no', 'u']) ? 'checked' : '' }}
                                        class="checklist-status-radio text-red-600 focus:ring-red-600 w-3.5 h-3.5">
-                                <span class="text-red-600">به عيوب (Fail)</span>
+                                <span class="text-red-600">{{ __('به عيوب (Fail)') }}</span>
                             </label>
 
                             <!-- N/A (لا ينطبق) -->
@@ -245,7 +245,7 @@
                                        value="na" 
                                        {{ in_array($itemStatus, ['na', 'none']) ? 'checked' : '' }}
                                        class="checklist-status-radio text-slate-500 focus:ring-slate-500 w-3.5 h-3.5">
-                                <span class="text-slate-500">لا ينطبق (N/A)</span>
+                                <span class="text-slate-500">{{ __('لا ينطبق (N/A)') }}</span>
                             </label>
 
                         </div>
@@ -255,7 +255,7 @@
                             <input type="text" 
                                    name="checklist[{{ $itemId }}][notes]" 
                                    value="{{ $item['notes'] ?? '' }}" 
-                                   placeholder="ملاحظات العيب إن وجد..." 
+                                   placeholder="{{ __('ملاحظات العيب إن وجد...') }}" 
                                    class="w-full px-2.5 py-1 rounded border border-slate-200 text-xs focus:ring-1 focus:ring-[#0E4DA4] outline-hidden placeholder:text-slate-300">
                         </div>
 

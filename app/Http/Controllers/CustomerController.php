@@ -56,11 +56,101 @@ class CustomerController extends Controller
 
     public function show(Customer $customer): View
     {
-        $customer->load(['portalUser', 'certificates' => function ($query) {
-            $query->latest('thorough_examination_date');
-        }]);
+        $customer->load([
+            'portalUser',
+            'customerRequests' => fn ($q) => $q->latest('request_date')->latest('id'),
+            'quotations' => fn ($q) => $q->with('items')->latest('quotation_date')->latest('id'),
+            'tasks' => fn ($q) => $q->latest('scheduled_date')->latest('id'),
+            'inspections' => fn ($q) => $q->with('inspector')->latest('inspection_date')->latest('id'),
+            'certificates' => fn ($q) => $q->latest('thorough_examination_date')->latest('id'),
+            'invoices' => fn ($q) => $q->latest('invoice_date')->latest('id'),
+        ]);
 
-        return view('customers.show', compact('customer'));
+        $summary = [
+            'total_invoiced' => (float) $customer->invoices->sum('total_amount'),
+            'total_paid' => (float) $customer->invoices->sum('paid_amount'),
+            'total_due' => (float) $customer->invoices->sum(fn ($inv) => $inv->remaining_balance),
+            'active_projects' => $customer->tasks->whereIn('status', ['pending', 'in_progress'])->count(),
+            'total_projects' => $customer->tasks->count(),
+            'inspections_count' => $customer->inspections->count(),
+            'certificates_count' => $customer->certificates->count(),
+            'valid_certificates' => $customer->certificates->where('status', 'issued')->where('is_safe_to_operate', true)->count(),
+            'quotations_count' => $customer->quotations->count(),
+            'requests_count' => $customer->customerRequests->count(),
+            'invoices_count' => $customer->invoices->count(),
+        ];
+
+        $timeline = collect()
+            ->merge($customer->customerRequests->map(fn ($r) => [
+                'date' => $r->request_date ?? $r->created_at,
+                'type' => 'request',
+                'badge' => 'طلب عميل',
+                'color' => 'amber',
+                'ref' => $r->request_number,
+                'title' => $r->subject,
+                'meta' => $r->location ?: $r->service_type,
+                'status' => $r->status,
+                'url' => route('customer-requests.show', $r),
+            ]))
+            ->merge($customer->quotations->map(fn ($q) => [
+                'date' => $q->quotation_date ?? $q->created_at,
+                'type' => 'quotation',
+                'badge' => 'عرض سعر',
+                'color' => 'purple',
+                'ref' => $q->quotation_number,
+                'title' => 'عرض سعر بقيمة '.number_format((float) $q->total_amount, 2).' '.$q->currency,
+                'meta' => $q->items->count().' بنود',
+                'status' => $q->status,
+                'url' => route('quotations.show', $q),
+            ]))
+            ->merge($customer->tasks->map(fn ($t) => [
+                'date' => $t->scheduled_date ?? $t->created_at,
+                'type' => 'task',
+                'badge' => 'أمر شغل / مشروع',
+                'color' => 'indigo',
+                'ref' => $t->task_number ?? ('TASK-'.$t->id),
+                'title' => $t->equipment_name ?? $t->title ?? 'مهمة فحص',
+                'meta' => $t->location ?? '',
+                'status' => $t->status,
+                'url' => route('tasks.index'),
+            ]))
+            ->merge($customer->inspections->map(fn ($i) => [
+                'date' => $i->inspection_date ?? $i->created_at,
+                'type' => 'inspection',
+                'badge' => 'فحص ميداني',
+                'color' => 'teal',
+                'ref' => $i->inspection_number ?? ('INSP-'.$i->id),
+                'title' => $i->equipment_description ?? $i->equipment_type ?? 'فحص معدة',
+                'meta' => $i->inspector?->name ?? '',
+                'status' => $i->status,
+                'url' => route('inspections.show', $i),
+            ]))
+            ->merge($customer->certificates->map(fn ($c) => [
+                'date' => $c->thorough_examination_date ?? $c->created_at,
+                'type' => 'certificate',
+                'badge' => 'شهادة فحص',
+                'color' => 'blue',
+                'ref' => $c->certificate_number,
+                'title' => $c->equipment_description ?: $c->equipment_type,
+                'meta' => $c->next_examination_due_date ? 'صالحة حتى '.$c->next_examination_due_date->format('Y-m-d') : '',
+                'status' => $c->status,
+                'url' => route('certificates.show', $c),
+            ]))
+            ->merge($customer->invoices->map(fn ($inv) => [
+                'date' => $inv->invoice_date ?? $inv->created_at,
+                'type' => 'invoice',
+                'badge' => 'فاتورة',
+                'color' => 'emerald',
+                'ref' => $inv->invoice_number,
+                'title' => 'فاتورة بقيمة '.number_format((float) $inv->total_amount, 2).' ج.م',
+                'meta' => 'المدفوع: '.number_format((float) $inv->paid_amount, 2).' ج.م',
+                'status' => $inv->payment_status,
+                'url' => route('invoices.show', $inv),
+            ]))
+            ->sortByDesc(fn ($item) => $item['date']?->timestamp ?? 0)
+            ->values();
+
+        return view('customers.show', compact('customer', 'summary', 'timeline'));
     }
 
     public function edit(Customer $customer): View
@@ -88,6 +178,8 @@ class CustomerController extends Controller
 
     public function destroy(Customer $customer): RedirectResponse
     {
+        abort_unless(auth()->user()?->hasPermissionTo('customers.delete'), 403, __('غير مصرح لك بحذف بيانات العملاء.'));
+
         $customer->delete();
 
         return redirect()->route('customers.index')

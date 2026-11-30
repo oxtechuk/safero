@@ -87,7 +87,7 @@
                                 </option>
                             @endforeach
                         </select>
-                        <p class="text-[11px] text-slate-400 mt-1">يحتوي كل قالب على بنود الفحص المعتمدة وفقاً لمعايير ISO 17020 و LOLER</p>
+                        <p class="text-[11px] text-slate-400 mt-1">{{ __('يحتوي كل قالب على بنود الفحص المعتمدة وفقاً لمعايير ISO 17020 و LOLER') }}</p>
                     </div>
 
                     <!-- Equipment Name (Auto-populated or editable) -->
@@ -97,7 +97,7 @@
                         </label>
                         <input type="text" name="equipment_name" id="equipment_name" required
                                value="{{ old('equipment_name', $selectedTemplate?->name) }}"
-                               placeholder="مثال: Mobile Telescopic Crane 90T / ونش تلسكوبي متنقل 90 طن"
+                               placeholder="{{ __('مثال: Mobile Telescopic Crane 90T / ونش تلسكوبي متنقل 90 طن') }}"
                                class="w-full text-xs font-semibold rounded-lg border-slate-300 focus:border-[#0E4DA4] focus:ring-[#0E4DA4] py-2.5">
                     </div>
 
@@ -122,10 +122,10 @@
                             نوع الفحص (Inspection Type) <span class="text-red-500">*</span>
                         </label>
                         <select name="inspection_type" id="inspection_type" required class="w-full text-xs font-semibold rounded-lg border-slate-300 focus:border-[#0E4DA4] focus:ring-[#0E4DA4] py-2 bg-white">
-                            <option value="periodic" {{ old('inspection_type') === 'periodic' ? 'selected' : '' }}>فحص دوري (Periodic Examination)</option>
-                            <option value="initial" {{ old('inspection_type') === 'initial' ? 'selected' : '' }}>فحص أول مرة بعد التركيب (Initial Inspection)</option>
-                            <option value="post_repair" {{ old('inspection_type') === 'post_repair' ? 'selected' : '' }}>فحص بعد الإصلاح / التعديل (Post-Repair)</option>
-                            <option value="post_incident" {{ old('inspection_type') === 'post_incident' ? 'selected' : '' }}>فحص بعد حادث / ظروف استثنائية (Post-Incident)</option>
+                            <option value="periodic" {{ old('inspection_type') === 'periodic' ? 'selected' : '' }}>{{ __('فحص دوري (Periodic Examination)') }}</option>
+                            <option value="initial" {{ old('inspection_type') === 'initial' ? 'selected' : '' }}>{{ __('فحص أول مرة بعد التركيب (Initial Inspection)') }}</option>
+                            <option value="post_repair" {{ old('inspection_type') === 'post_repair' ? 'selected' : '' }}>{{ __('فحص بعد الإصلاح / التعديل (Post-Repair)') }}</option>
+                            <option value="post_incident" {{ old('inspection_type') === 'post_incident' ? 'selected' : '' }}>{{ __('فحص بعد حادث / ظروف استثنائية (Post-Incident)') }}</option>
                         </select>
                     </div>
                 </div>
@@ -137,8 +137,8 @@
                     <div class="flex items-center gap-2.5">
                         <div class="w-7 h-7 rounded-lg bg-[#006837] text-white flex items-center justify-center font-bold text-xs shadow-xs">2</div>
                         <div>
-                            <h2 class="text-sm font-extrabold text-slate-900">بيانات المعدة والأصل (Asset Identification)</h2>
-                            <p class="text-[11px] text-slate-500">الحقول المميزة بالأصفر في استمارة الفحص الميدانية لتمييز الأصل</p>
+                            <h2 class="text-sm font-extrabold text-slate-900">{{ __('بيانات المعدة والأصل (Asset Identification)') }}</h2>
+                            <p class="text-[11px] text-slate-500">{{ __('الحقول المميزة بالأصفر في استمارة الفحص الميدانية لتمييز الأصل') }}</p>
                         </div>
                     </div>
                 </div>
@@ -150,7 +150,7 @@
                             رقم الأصل / التاج (Asset / Tag No.)
                         </label>
                         <input type="text" name="asset_tag" id="asset_tag" value="{{ old('asset_tag') }}"
-                               placeholder="مثال: CR-001 / TAG-2026-X"
+                               placeholder="{{ __('مثال: CR-001 / TAG-2026-X') }}"
                                class="w-full text-xs font-semibold rounded-lg border-amber-300 bg-amber-50/40 focus:border-[#0E4DA4] focus:ring-[#0E4DA4] py-2 font-mono">
                     </div>
 
@@ -160,7 +160,7 @@
                             الرقم المسلسل / الشاسيه (Serial / Chassis No.)
                         </label>
                         <input type="text" name="serial_no" id="serial_no" value="{{ old('serial_no') }}"
-                               placeholder="مثال: SN-98234-A1"
+                               placeholder="{{ __('مثال: SN-98234-A1') }}"
                                class="w-full text-xs font-semibold rounded-lg border-amber-300 bg-amber-50/40 focus:border-[#0E4DA4] focus:ring-[#0E4DA4] py-2 font-mono">
                     </div>
 
@@ -170,7 +170,7 @@
                             حمولة التشغيل الآمنة (SWL / Rated Capacity)
                         </label>
                         <input type="text" name="swl" id="swl" value="{{ old('swl', $selectedTemplate?->swl) }}"
-                               placeholder="مثال: 50 Ton / 5000 kg"
+                               placeholder="{{ __('مثال: 50 Ton / 5000 kg') }}"
                                class="w-full text-xs font-semibold rounded-lg border-amber-300 bg-amber-50/40 focus:border-[#0E4DA4] focus:ring-[#0E4DA4] py-2">
                     </div>
 
@@ -180,7 +180,7 @@
                             الشركة المصنعة (Manufacturer)
                         </label>
                         <input type="text" name="manufacturer" id="manufacturer" value="{{ old('manufacturer') }}"
-                               placeholder="مثال: Liebherr / Demag / Crosby"
+                               placeholder="{{ __('مثال: Liebherr / Demag / Crosby') }}"
                                class="w-full text-xs font-semibold rounded-lg border-slate-300 focus:border-[#0E4DA4] focus:ring-[#0E4DA4] py-2">
                     </div>
 
@@ -190,7 +190,7 @@
                             الموديل / الطراز (Model No.)
                         </label>
                         <input type="text" name="model_no" id="model_no" value="{{ old('model_no') }}"
-                               placeholder="مثال: LTM 1090 / G-2130"
+                               placeholder="{{ __('مثال: LTM 1090 / G-2130') }}"
                                class="w-full text-xs font-semibold rounded-lg border-slate-300 focus:border-[#0E4DA4] focus:ring-[#0E4DA4] py-2">
                     </div>
 
@@ -210,7 +210,7 @@
                             موقع الفحص / الساحة (Location / Site)
                         </label>
                         <input type="text" name="location" id="location" value="{{ old('location') }}"
-                               placeholder="مثال: ميناء دمياط - رصيف الحاويات / ساحة ورش الشركة"
+                               placeholder="{{ __('مثال: ميناء دمياط - رصيف الحاويات / ساحة ورش الشركة') }}"
                                class="w-full text-xs font-semibold rounded-lg border-slate-300 focus:border-[#0E4DA4] focus:ring-[#0E4DA4] py-2">
                     </div>
                 </div>
@@ -222,8 +222,8 @@
                     <div class="flex items-center gap-2.5">
                         <div class="w-7 h-7 rounded-lg bg-purple-600 text-white flex items-center justify-center font-bold text-xs shadow-xs">3</div>
                         <div>
-                            <h2 class="text-sm font-extrabold text-slate-900">المفتش وتاريخ الفحص (Inspector & Examination Date)</h2>
-                            <p class="text-[11px] text-slate-500">بيانات الفاحص المعتمد وتاريخ المعاينة الميدانية</p>
+                            <h2 class="text-sm font-extrabold text-slate-900">{{ __('المفتش وتاريخ الفحص (Inspector & Examination Date)') }}</h2>
+                            <p class="text-[11px] text-slate-500">{{ __('بيانات الفاحص المعتمد وتاريخ المعاينة الميدانية') }}</p>
                         </div>
                     </div>
                 </div>
@@ -261,8 +261,8 @@
                                 المهندس الفاحص (Inspector) <span class="text-red-500">*</span>
                             </label>
                             <button type="button" @click="customInspector = !customInspector; if (customInspector) { document.getElementById('inspector_id_input').value = ''; } else { document.getElementById('inspector_id_input').value = '{{ $user->id }}'; document.getElementById('inspector_name').value = '{{ $user->name }}'; }" class="text-[11px] text-[#0E4DA4] hover:underline font-semibold">
-                                <span x-show="!customInspector">+ مهندس فحص آخر</span>
-                                <span x-show="customInspector" style="display:none;">اختيار من القائمة المسجلة</span>
+                                <span x-show="!customInspector">{{ __('+ مهندس فحص آخر') }}</span>
+                                <span x-show="customInspector" style="display:none;">{{ __('اختيار من القائمة المسجلة') }}</span>
                             </button>
                         </div>
 
@@ -275,13 +275,13 @@
                                         {{ $insp->name }} ({{ $insp->job_title_ar ?: ($insp->primaryRoleName() ?? 'فاحص') }}) {{ $insp->signature_path ? '✍️' : '' }}
                                     </option>
                                 @endforeach
-                                <option value="custom">-- مهندس غير مسجل (إدخال يدوي) --</option>
+                                <option value="custom">{{ __('-- مهندس غير مسجل (إدخال يدوي) --') }}</option>
                             </select>
                         </div>
 
                         <div :class="customInspector ? 'block mt-1' : 'hidden'">
                             <input type="text" name="inspector_name" id="inspector_name" required value="{{ old('inspector_name', $user->name) }}"
-                                   placeholder="اكتب اسم مهندس الفحص..."
+                                   placeholder="{{ __('اكتب اسم مهندس الفحص...') }}"
                                    class="w-full text-xs font-semibold rounded-lg border-slate-300 focus:border-[#0E4DA4] focus:ring-[#0E4DA4] py-2">
                         </div>
                     </div>
@@ -301,7 +301,7 @@
             <div class="flex items-center justify-end gap-3 pt-2">
                 <button type="submit" 
                         class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#006837] hover:bg-[#00522c] text-white text-sm font-extrabold shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
-                    <span>البدء في شيك ليست الفحص من الموبايل</span>
+                    <span>{{ __('البدء في شيك ليست الفحص من الموبايل') }}</span>
                     <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                 </button>
             </div>

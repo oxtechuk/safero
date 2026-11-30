@@ -133,50 +133,50 @@
             <!-- Financials, Discount & Payment Card -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div class="bg-white border border-slate-200 rounded-2xl shadow-xs p-5 space-y-4">
-                    <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">تفاصيل السداد</h3>
+                    <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">{{ __('تفاصيل السداد') }}</h3>
                     <div>
-                        <label for="payment_method" class="block text-xs font-bold text-slate-700 mb-1">طريقة السداد</label>
+                        <label for="payment_method" class="block text-xs font-bold text-slate-700 mb-1">{{ __('طريقة السداد') }}</label>
                         <select name="payment_method" id="payment_method" class="w-full text-xs font-semibold rounded-lg border-slate-300 py-2">
-                            <option value="cash" {{ $invoice->payment_method === 'cash' ? 'selected' : '' }}>نقداً (كاش)</option>
-                            <option value="bank_transfer" {{ $invoice->payment_method === 'bank_transfer' ? 'selected' : '' }}>تحويل بنكي</option>
-                            <option value="cheque" {{ $invoice->payment_method === 'cheque' ? 'selected' : '' }}>شيك بنكي</option>
-                            <option value="other" {{ $invoice->payment_method === 'other' ? 'selected' : '' }}>أخرى</option>
+                            <option value="cash" {{ $invoice->payment_method === 'cash' ? 'selected' : '' }}>{{ __('نقداً (كاش)') }}</option>
+                            <option value="bank_transfer" {{ $invoice->payment_method === 'bank_transfer' ? 'selected' : '' }}>{{ __('تحويل بنكي') }}</option>
+                            <option value="cheque" {{ $invoice->payment_method === 'cheque' ? 'selected' : '' }}>{{ __('شيك بنكي') }}</option>
+                            <option value="other" {{ $invoice->payment_method === 'other' ? 'selected' : '' }}>{{ __('أخرى') }}</option>
                         </select>
                     </div>
 
                     <div>
-                        <label for="notes" class="block text-xs font-bold text-slate-700 mb-1">ملاحظات الفاتورة</label>
+                        <label for="notes" class="block text-xs font-bold text-slate-700 mb-1">{{ __('ملاحظات الفاتورة') }}</label>
                         <textarea name="notes" id="notes" rows="2" class="w-full text-xs rounded-lg border-slate-300 py-2">{{ old('notes', $invoice->notes) }}</textarea>
                     </div>
 
                     <div>
-                        <label for="terms" class="block text-xs font-bold text-slate-700 mb-1">شروط الدفع</label>
+                        <label for="terms" class="block text-xs font-bold text-slate-700 mb-1">{{ __('شروط الدفع') }}</label>
                         <input type="text" name="terms" id="terms" value="{{ old('terms', $invoice->terms) }}"
                                class="w-full text-xs rounded-lg border-slate-300 py-2 text-slate-600">
                     </div>
                 </div>
 
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl shadow-xs p-5 space-y-3.5">
-                    <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider border-b border-slate-200 pb-2">ملخص الحساب والخصومات</h3>
+                    <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider border-b border-slate-200 pb-2">{{ __('ملخص الحساب والخصومات') }}</h3>
 
                     <div class="flex items-center justify-between text-xs font-bold text-slate-700">
-                        <span>المجموع الفرعي:</span>
-                        <span class="font-mono text-sm" x-text="subtotal.toFixed(2) + ' ج.م'">0.00 ج.م</span>
+                        <span>{{ __('المجموع الفرعي:') }}</span>
+                        <span class="font-mono text-sm" x-text="subtotal.toFixed(2) + ' ج.م'">{{ __('0.00 ج.م') }}</span>
                     </div>
 
                     <div class="pt-2 border-t border-slate-200 space-y-2">
                         <div class="flex items-center justify-between gap-2 flex-wrap">
-                            <span class="text-xs font-bold text-slate-700">نوع الخصم:</span>
+                            <span class="text-xs font-bold text-slate-700">{{ __('نوع الخصم:') }}</span>
                             <div class="flex items-center gap-1 text-[11px] font-bold">
                                 <label class="cursor-pointer px-2 py-1 rounded transition" 
                                        :class="discountType === 'percentage' ? 'bg-[#0E4DA4] text-white' : 'bg-white border text-slate-600'">
                                     <input type="radio" name="discount_type" value="percentage" x-model="discountType" @change="calculateTotals()" class="hidden">
-                                    <span>نسبة مئوية (%)</span>
+                                    <span>{{ __('نسبة مئوية (%)') }}</span>
                                 </label>
                                 <label class="cursor-pointer px-2 py-1 rounded transition" 
                                        :class="discountType === 'fixed' ? 'bg-[#0E4DA4] text-white' : 'bg-white border text-slate-600'">
                                     <input type="radio" name="discount_type" value="fixed" x-model="discountType" @change="calculateTotals()" class="hidden">
-                                    <span>مبلغ ثابت (ج.م)</span>
+                                    <span>{{ __('مبلغ ثابت (ج.م)') }}</span>
                                 </label>
                             </div>
                         </div>
@@ -191,8 +191,8 @@
                     </div>
 
                     <div class="pt-2 border-t border-slate-200 flex items-center justify-between text-sm font-black text-slate-900">
-                        <span>الإجمالي المطلوب:</span>
-                        <span class="font-mono text-base text-[#0E4DA4]" x-text="totalAmount.toFixed(2) + ' ج.م'">0.00 ج.م</span>
+                        <span>{{ __('الإجمالي المطلوب:') }}</span>
+                        <span class="font-mono text-base text-[#0E4DA4]" x-text="totalAmount.toFixed(2) + ' ج.م'">{{ __('0.00 ج.م') }}</span>
                     </div>
 
                     <div class="pt-2 border-t border-slate-200 space-y-1">
@@ -204,20 +204,20 @@
                                    x-model.number="paidAmount" 
                                    @input="calculateTotals()"
                                    class="w-full text-xs font-mono font-black text-emerald-900 rounded-lg border-emerald-300 bg-emerald-50/40 py-2.5">
-                            <span class="absolute left-3 top-2.5 text-xs font-bold text-emerald-700">ج.م</span>
+                            <span class="absolute left-3 top-2.5 text-xs font-bold text-emerald-700">{{ __('ج.م') }}</span>
                         </div>
                     </div>
 
                     <div class="pt-2 border-t border-slate-200 flex items-center justify-between">
                         <div>
-                            <span class="text-xs font-bold text-slate-700 block">المبلغ المتبقي:</span>
+                            <span class="text-xs font-bold text-slate-700 block">{{ __('المبلغ المتبقي:') }}</span>
                             <span class="text-base font-black font-mono" 
                                   :class="remainingBalance > 0 ? 'text-red-600' : 'text-emerald-600'"
-                                  x-text="remainingBalance.toFixed(2) + ' ج.م'">0.00 ج.م</span>
+                                  x-text="remainingBalance.toFixed(2) + ' ج.م'">{{ __('0.00 ج.م') }}</span>
                         </div>
 
                         <div>
-                            <span class="text-[10px] font-bold text-slate-400 block mb-0.5">حالة السداد:</span>
+                            <span class="text-[10px] font-bold text-slate-400 block mb-0.5">{{ __('حالة السداد:') }}</span>
                             <span class="px-2.5 py-1 rounded-full text-xs font-black inline-block shadow-2xs"
                                   :class="{
                                       'bg-emerald-100 text-emerald-800 border border-emerald-300': paymentStatus === 'paid',
@@ -234,7 +234,7 @@
             <div class="flex items-center justify-between gap-3 pt-2">
                 <button type="submit" 
                         class="px-8 py-3 rounded-xl bg-[#0E4DA4] hover:bg-[#0a3a7d] text-white text-sm font-extrabold shadow-md hover:shadow-lg transition flex items-center gap-2">
-                    <span>حفظ التعديلات</span>
+                    <span>{{ __('حفظ التعديلات') }}</span>
                 </button>
             </div>
         </form>

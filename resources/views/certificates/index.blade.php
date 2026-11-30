@@ -7,19 +7,19 @@
 
     <!-- Odoo Enterprise Control Panel -->
     <x-odoo-control-panel 
-        title="شهادات الفحص والمعايرة"
+        title="{{ __('شهادات الفحص والمعايرة') }}"
         new-url="{{ route('certificates.create') }}"
         new-text="New"
         new-color="bg-[#0E4DA4]"
         search-action="{{ route('certificates.index') }}"
         search-value="{{ request('search') }}"
-        search-placeholder="البحث برقم الشهادة، أمر الشغل، العميل، المعدة..."
+        search-placeholder="{{ __('البحث برقم الشهادة، أمر الشغل، العميل، المعدة...') }}"
         :paginator="$certificates"
     >
         <!-- Filter Popover Content -->
         <div class="space-y-3">
             <div>
-                <span class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">الحالة (Status)</span>
+                <span class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">{{ __('الحالة (Status)') }}</span>
                 <div class="flex flex-wrap gap-1.5">
                     <a href="{{ route('certificates.index', array_merge(request()->except(['status', 'page']), ['status' => 'issued'])) }}" 
                        class="px-2.5 py-1 rounded text-xs font-semibold transition {{ request('status') === 'issued' ? 'bg-[#0E4DA4] text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-700' }}">
@@ -27,11 +27,11 @@
                     </a>
                     <a href="{{ route('certificates.index', array_merge(request()->except(['status', 'page']), ['status' => 'draft'])) }}" 
                        class="px-2.5 py-1 rounded text-xs font-semibold transition {{ request('status') === 'draft' ? 'bg-sky-600 text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-700' }}">
-                        مسودة (Draft)
+                        {{ __('مسودة (Draft)') }}
                     </a>
                     <a href="{{ route('certificates.index', array_merge(request()->except(['status', 'page']), ['status' => 'revoked'])) }}" 
                        class="px-2.5 py-1 rounded text-xs font-semibold transition {{ request('status') === 'revoked' ? 'bg-red-600 text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-700' }}">
-                        ملغاة (Revoked)
+                        {{ __('ملغاة (Revoked)') }}
                     </a>
                 </div>
             </div>
@@ -53,27 +53,27 @@
                 <a href="{{ route('certificates.index') }}" 
                    class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 {{ !request('status') && !request()->routeIs('certificates.expiring') ? 'bg-[#0E4DA4] text-white shadow-xs' : 'text-slate-600 hover:bg-slate-100' }}">
                     <img src="{{ asset('branding/IsoOx-icons/documents.svg') }}" class="w-4 h-4 {{ !request('status') && !request()->routeIs('certificates.expiring') ? 'brightness-0 invert' : '' }}">
-                    <span>جميع الشهادات</span>
+                    <span>{{ __('جميع الشهادات') }}</span>
                 </a>
                 <a href="{{ route('certificates.index', ['status' => 'issued']) }}" 
                    class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 {{ request('status') === 'issued' ? 'bg-[#0E4DA4] text-white shadow-xs' : 'text-slate-600 hover:bg-slate-100' }}">
                     <span class="w-2 h-2 rounded-full {{ request('status') === 'issued' ? 'bg-white' : 'bg-emerald-500' }}"></span>
-                    <span>السارية المعتمدة</span>
+                    <span>{{ __('السارية المعتمدة') }}</span>
                 </a>
                 <a href="{{ route('certificates.index', ['status' => 'draft']) }}" 
                    class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 {{ request('status') === 'draft' ? 'bg-[#0E4DA4] text-white shadow-xs' : 'text-slate-600 hover:bg-slate-100' }}">
                     <span class="w-2 h-2 rounded-full {{ request('status') === 'draft' ? 'bg-white' : 'bg-slate-400' }}"></span>
-                    <span>المسودات</span>
+                    <span>{{ __('المسودات') }}</span>
                 </a>
                 <a href="{{ route('certificates.expiring') }}" 
                    class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-600 hover:bg-slate-100">
                     <span class="w-2 h-2 rounded-full bg-slate-400"></span>
-                    <span>الشهادات القريبة من الانتهاء</span>
+                    <span>{{ __('الشهادات القريبة من الانتهاء') }}</span>
                 </a>
                 <a href="{{ route('certificate-templates.index') }}" 
                    class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-600 hover:bg-slate-100">
                     <img src="{{ asset('branding/IsoOx-icons/web_studio.svg') }}" class="w-4 h-4">
-                    <span>ستوديو قوالب الفحص</span>
+                    <span>{{ __('ستوديو قوالب الفحص') }}</span>
                 </a>
             </div>
 
@@ -124,7 +124,7 @@
     <!-- Active Filters Pills -->
     @if(request()->hasAny(['search', 'status']))
         <div class="flex items-center gap-2 text-xs flex-wrap px-1">
-            <span class="text-slate-400">الفلاتر النشطة:</span>
+            <span class="text-slate-400">{{ __('الفلاتر النشطة:') }}</span>
             @if(request('search'))
                 <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-800 text-xs">
                     بحث: "{{ request('search') }}"
@@ -237,7 +237,7 @@
                             <!-- Next Due Date (Red if overdue, Image 1 match) -->
                             <td class="px-3 py-2.5 whitespace-nowrap font-en">
                                 @if($cert->next_examination_due_date && $cert->next_examination_due_date->isPast())
-                                    <span class="text-rose-600 font-bold" title="مستحق الفحص / متأخر">
+                                    <span class="text-rose-600 font-bold" title="{{ __('مستحق الفحص / متأخر') }}">
                                         {{ $cert->next_examination_due_date->format('m/d/Y') }}
                                     </span>
                                 @else
@@ -264,32 +264,32 @@
                                     <a href="https://wa.me/?text={{ urlencode('Safero Inspection Certificate: ' . $cert->certificate_number . ' - ' . route('certificates.show', $cert)) }}" 
                                        target="_blank"
                                        class="text-emerald-600 hover:text-emerald-700 p-0.5" 
-                                       title="مشاركة عبر واتساب / اتصال">
+                                       title="{{ __('مشاركة عبر واتساب / اتصال') }}">
                                         <svg class="w-3.5 h-3.5 inline" fill="currentColor" viewBox="0 0 20 20">
                                             <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
                                         </svg>
                                     </a>
                                     <!-- Schedule / Clock -->
-                                    <span class="text-slate-400 p-0.5" title="موعد الفحص الدوري">
+                                    <span class="text-slate-400 p-0.5" title="{{ __('موعد الفحص الدوري') }}">
                                         <svg class="w-3.5 h-3.5 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                                     </span>
                                     <!-- PDF Document Upload / Download -->
                                     <a href="{{ route('certificates.sticker', $cert) }}" 
                                        target="_blank"
                                        class="p-1 rounded text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 transition" 
-                                       title="طباعة كارت واستيكر الباركود (فردي)">
+                                       title="{{ __('طباعة كارت واستيكر الباركود (فردي)') }}">
                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
                                     </a>
                                     <a href="{{ route('certificates.pdf', $cert) }}" 
                                        target="_blank"
                                        class="text-emerald-600 hover:text-emerald-700 p-0.5" 
-                                       title="مستند PDF المعتمد">
+                                       title="{{ __('مستند PDF المعتمد') }}">
                                         <svg class="w-3.5 h-3.5 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
                                     </a>
                                     <!-- Verification / QR Tool -->
                                     <a href="{{ route('certificates.verify.lookup', ['cert' => $cert->certificate_number]) }}" 
                                        class="text-amber-500 hover:text-amber-600 p-0.5" 
-                                       title="التحقق الرقمي من الشهادة">
+                                       title="{{ __('التحقق الرقمي من الشهادة') }}">
                                         <svg class="w-3.5 h-3.5 inline" fill="currentColor" viewBox="0 0 20 20">
                                             <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
                                         </svg>
@@ -319,24 +319,24 @@
                                 <div class="flex items-center justify-center gap-1 opacity-80 group-hover:opacity-100 transition">
                                     <a href="{{ route('certificates.show', $cert) }}" 
                                        class="p-1 rounded text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" 
-                                       title="معاينة الشهادة">
+                                       title="{{ __('معاينة الشهادة') }}">
                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                     </a>
                                     <a href="{{ route('certificates.sticker', $cert) }}" 
                                        target="_blank"
                                        class="p-1 rounded text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 transition" 
-                                       title="طباعة كارت واستيكر الباركود (فردي)">
+                                       title="{{ __('طباعة كارت واستيكر الباركود (فردي)') }}">
                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
                                     </a>
                                     <a href="{{ route('certificates.pdf', $cert) }}" 
                                        target="_blank"
                                        class="p-1 rounded text-slate-400 hover:text-red-600 hover:bg-red-50 transition" 
-                                       title="تحميل / طباعة PDF">
+                                       title="{{ __('تحميل / طباعة PDF') }}">
                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                                     </a>
                                     <a href="{{ route('certificates.edit', $cert) }}" 
                                        class="p-1 rounded text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition" 
-                                       title="تعديل">
+                                       title="{{ __('تعديل') }}">
                                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                     </a>
                                     <form action="{{ route('certificates.destroy', $cert) }}" method="POST" class="inline" onsubmit="return confirm('{{ __('هل أنت متأكد من رغبتك في حذف هذه الشهادة نهائياً؟') }}');">
@@ -358,8 +358,8 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                                         </svg>
                                     </div>
-                                    <div class="font-bold text-slate-700 text-sm">لا توجد شهادات فحص مطابقة</div>
-                                    <p class="text-xs text-slate-500">لم يتم العثور على أي شهادات فحص في هذا النطاق، يمكنك إصدار شهادة فحص جديدة الآن.</p>
+                                    <div class="font-bold text-slate-700 text-sm">{{ __('لا توجد شهادات فحص مطابقة') }}</div>
+                                    <p class="text-xs text-slate-500">{{ __('لم يتم العثور على أي شهادات فحص في هذا النطاق، يمكنك إصدار شهادة فحص جديدة الآن.') }}</p>
                                     <a href="{{ route('certificates.create') }}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#0E4DA4] text-white font-bold text-xs hover:bg-[#0a3a7d] transition">
                                         + إصدار شهادة فحص جديدة
                                     </a>
@@ -425,13 +425,13 @@
                     </div>
 
                     <div class="flex items-center gap-1">
-                        <a href="{{ route('certificates.sticker', $cert) }}" target="_blank" class="p-1 rounded text-slate-400 hover:text-emerald-600 transition" title="استيكر باركود المعدة">
+                        <a href="{{ route('certificates.sticker', $cert) }}" target="_blank" class="p-1 rounded text-slate-400 hover:text-emerald-600 transition" title="{{ __('استيكر باركود المعدة') }}">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
                         </a>
                         <a href="{{ route('certificates.pdf', $cert) }}" target="_blank" class="p-1 rounded text-slate-400 hover:text-red-600 transition" title="PDF">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                         </a>
-                        <a href="{{ route('certificates.show', $cert) }}" class="p-1 rounded text-slate-400 hover:text-slate-800 transition" title="عرض">
+                        <a href="{{ route('certificates.show', $cert) }}" class="p-1 rounded text-slate-400 hover:text-slate-800 transition" title="{{ __('عرض') }}">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                         </a>
                         <form action="{{ route('certificates.destroy', $cert) }}" method="POST" class="inline" onsubmit="return confirm('{{ __('هل أنت متأكد من رغبتك في حذف هذه الشهادة نهائياً؟') }}');">
@@ -609,7 +609,7 @@
                             </div>
                             
                             <span class="text-xs font-bold text-slate-700" x-text="selectedFileName ? selectedFileName : '{{ __('اضغط لاختيار الملف أو اسحبه هنا') }}'"></span>
-                            <span class="text-[10px] text-slate-400 mt-1 font-en">الصيغ المدعومة: .xlsx, .csv, .txt (الحد الأقصى: 15MB)</span>
+                            <span class="text-[10px] text-slate-400 mt-1 font-en">{{ __('الصيغ المدعومة: .xlsx, .csv, .txt (الحد الأقصى: 15MB)') }}</span>
                         </label>
                     </div>
 

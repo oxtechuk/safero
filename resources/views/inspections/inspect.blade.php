@@ -99,11 +99,11 @@ function inspectionInspectorApp() {
             <!-- Real-time Counters on Top -->
             <div class="flex items-center gap-1.5 sm:gap-2">
                 <div class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-center flex items-center gap-1">
-                    <span class="text-[10px] font-bold">مقبول</span>
+                    <span class="text-[10px] font-bold">{{ __('مقبول') }}</span>
                     <span class="text-xs font-black font-mono" x-text="passCount">0</span>
                 </div>
                 <div class="px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-800 text-center flex items-center gap-1">
-                    <span class="text-[10px] font-bold">مرفوض</span>
+                    <span class="text-[10px] font-bold">{{ __('مرفوض') }}</span>
                     <span class="text-xs font-black font-mono" x-text="failCount">0</span>
                 </div>
                 <div class="px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-center flex items-center gap-1">
@@ -111,15 +111,15 @@ function inspectionInspectorApp() {
                     <span class="text-xs font-black font-mono" x-text="naCount">0</span>
                 </div>
                 <div class="hidden sm:flex px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#0E4DA4] text-center items-center gap-1">
-                    <span class="text-[10px] font-bold">الإنجاز</span>
+                    <span class="text-[10px] font-bold">{{ __('الإنجاز') }}</span>
                     <span class="text-xs font-black font-mono" x-text="progressPercent + '%'">0%</span>
                 </div>
                 <a href="{{ route('inspections.sticker', $inspection) }}" 
                    target="_blank"
                    class="px-2.5 py-1 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1 shadow-2xs"
-                   title="طباعة كارت واستيكر فحص المعدة (Sticker Tag)">
+                   title="{{ __('طباعة كارت واستيكر فحص المعدة (Sticker Tag)') }}">
                     <span>🏷️</span>
-                    <span class="hidden md:inline">استيكر المعدة</span>
+                    <span class="hidden md:inline">{{ __('استيكر المعدة') }}</span>
                 </a>
             </div>
         </div>
@@ -195,13 +195,13 @@ function inspectionInspectorApp() {
                                     <div class="mt-2.5 p-2.5 rounded-xl bg-slate-50/90 border border-slate-200/60 text-xs space-y-1.5">
                                         <template x-if="item.acceptance_criteria">
                                             <div class="flex items-start gap-2">
-                                                <span class="inline-flex items-center gap-1 text-[10px] font-black px-2 py-0.5 rounded-md bg-emerald-100/90 text-emerald-900 border border-emerald-300/60 shrink-0">معيار القبول ✓</span>
+                                                <span class="inline-flex items-center gap-1 text-[10px] font-black px-2 py-0.5 rounded-md bg-emerald-100/90 text-emerald-900 border border-emerald-300/60 shrink-0">{{ __('معيار القبول ✓') }}</span>
                                                 <span class="text-slate-700 leading-relaxed font-medium" x-text="item.acceptance_criteria"></span>
                                             </div>
                                         </template>
                                         <template x-if="item.rejection_criteria">
                                             <div class="flex items-start gap-2">
-                                                <span class="inline-flex items-center gap-1 text-[10px] font-black px-2 py-0.5 rounded-md bg-rose-100/90 text-rose-900 border border-rose-300/60 shrink-0">معيار الرفض ✕</span>
+                                                <span class="inline-flex items-center gap-1 text-[10px] font-black px-2 py-0.5 rounded-md bg-rose-100/90 text-rose-900 border border-rose-300/60 shrink-0">{{ __('معيار الرفض ✕') }}</span>
                                                 <span class="text-slate-700 leading-relaxed font-medium" x-text="item.rejection_criteria"></span>
                                             </div>
                                         </template>
@@ -219,7 +219,7 @@ function inspectionInspectorApp() {
                                     :class="item.status === 'pass' ? 'bg-emerald-600 text-white font-black shadow-md ring-2 ring-emerald-300' : 'bg-white hover:bg-emerald-50/60 text-slate-700 font-bold border border-slate-200 hover:border-emerald-300'"
                                     class="py-3 px-2 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer">
                                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-                                <span>مقبول</span>
+                                <span>{{ __('مقبول') }}</span>
                             </button>
 
                             <!-- Fail Button (مرفوض / غلط) -->
@@ -228,7 +228,7 @@ function inspectionInspectorApp() {
                                     :class="item.status === 'fail' ? 'bg-rose-600 text-white font-black shadow-md ring-2 ring-rose-300' : 'bg-white hover:bg-rose-50/60 text-slate-700 font-bold border border-slate-200 hover:border-rose-300'"
                                     class="py-3 px-2 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer">
                                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
-                                <span>مرفوض</span>
+                                <span>{{ __('مرفوض') }}</span>
                             </button>
 
                             <!-- NA Button (غير منطبق) -->
@@ -236,7 +236,7 @@ function inspectionInspectorApp() {
                                     @click="setItemStatus(item, 'na')"
                                     :class="item.status === 'na' ? 'bg-slate-800 text-white font-black shadow-md ring-2 ring-slate-300' : 'bg-white hover:bg-slate-100 text-slate-500 font-bold border border-slate-200'"
                                     class="py-3 px-2 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1 transition active:scale-95 cursor-pointer">
-                                <span>غير منطبق</span>
+                                <span>{{ __('غير منطبق') }}</span>
                             </button>
 
                             <!-- Hidden input for form submission -->
@@ -247,8 +247,8 @@ function inspectionInspectorApp() {
                         <div class="mt-3 p-3 rounded-xl bg-rose-50/60 border border-rose-200/80 space-y-1.5" x-show="item.status === 'fail' || item.remarks" x-transition>
                             <label class="block text-xs font-bold text-rose-900 flex items-center gap-1.5">
                                 <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-                                <span x-show="item.status === 'fail'">تفاصيل العيب / سبب الرفض بالتفصيل:</span>
-                                <span x-show="item.status !== 'fail'">ملاحظات الفاحص:</span>
+                                <span x-show="item.status === 'fail'">{{ __('تفاصيل العيب / سبب الرفض بالتفصيل:') }}</span>
+                                <span x-show="item.status !== 'fail'">{{ __('ملاحظات الفاحص:') }}</span>
                             </label>
                             <input type="text" 
                                    :name="'checklist[' + item.id + '][remarks]'"
@@ -271,8 +271,8 @@ function inspectionInspectorApp() {
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
                         </div>
                         <div>
-                            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">إقرار النتيجة الشاملة للفحص (Declaration)</h2>
-                            <p class="text-[11px] text-slate-500">تحديد الحالة النهائية للمعدة وفقاً للمعاينة الميدانية</p>
+                            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">{{ __('إقرار النتيجة الشاملة للفحص (Declaration)') }}</h2>
+                            <p class="text-[11px] text-slate-500">{{ __('تحديد الحالة النهائية للمعدة وفقاً للمعاينة الميدانية') }}</p>
                         </div>
                     </div>
 
@@ -283,7 +283,7 @@ function inspectionInspectorApp() {
                                 :class="overallCondition === 'safe' ? 'bg-emerald-600 text-white ring-2 ring-emerald-300 font-extrabold' : 'bg-slate-100 text-slate-700 font-semibold'"
                                 class="px-4 py-2 rounded-xl text-xs sm:text-sm transition flex items-center gap-1.5 shadow-2xs cursor-pointer">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                            <span>آمن للاستخدام (SAFE)</span>
+                            <span>{{ __('آمن للاستخدام (SAFE)') }}</span>
                         </button>
 
                         <button type="button" 
@@ -291,7 +291,7 @@ function inspectionInspectorApp() {
                                 :class="overallCondition === 'unsafe' ? 'bg-rose-600 text-white ring-2 ring-rose-300 font-extrabold' : 'bg-slate-100 text-slate-700 font-semibold'"
                                 class="px-4 py-2 rounded-xl text-xs sm:text-sm transition flex items-center gap-1.5 shadow-2xs cursor-pointer">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                            <span>غير آمن (UNSAFE)</span>
+                            <span>{{ __('غير آمن (UNSAFE)') }}</span>
                         </button>
                     </div>
                 </div>
@@ -306,7 +306,7 @@ function inspectionInspectorApp() {
                             العيوب المكتشفة (Defect(s) Identified)
                         </label>
                         <textarea name="defects_identified" rows="3" 
-                                  placeholder="اكتب العيوب المكتشفة إن وجدت، أو اتركها خالية إن كانت المعدة سليمة تماماً..."
+                                  placeholder="{{ __('اكتب العيوب المكتشفة إن وجدت، أو اتركها خالية إن كانت المعدة سليمة تماماً...') }}"
                                   class="w-full text-xs rounded-xl border-slate-300 focus:ring-[#0E4DA4] focus:border-[#0E4DA4]">{{ old('defects_identified', $inspection->defects_identified) }}</textarea>
                     </div>
 
@@ -316,7 +316,7 @@ function inspectionInspectorApp() {
                             الإجراءات التصحيحية المطلوبة (Corrective Action Required)
                         </label>
                         <textarea name="corrective_actions" rows="3" 
-                                  placeholder="التوصيات الفنية أو الإصلاحات المطلوبة قبل التشغيل..."
+                                  placeholder="{{ __('التوصيات الفنية أو الإصلاحات المطلوبة قبل التشغيل...') }}"
                                   class="w-full text-xs rounded-xl border-slate-300 focus:ring-[#0E4DA4] focus:border-[#0E4DA4]">{{ old('corrective_actions', $inspection->corrective_actions) }}</textarea>
                     </div>
                 </div>
@@ -341,9 +341,9 @@ function inspectionInspectorApp() {
                         <a href="{{ route('inspections.sticker', $inspection) }}" 
                            target="_blank"
                            class="px-3 py-2.5 rounded-xl border border-emerald-600 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 text-xs font-bold transition shadow-2xs flex items-center gap-1.5 shrink-0"
-                           title="طباعة كارت واستيكر فحص المعدة">
+                           title="{{ __('طباعة كارت واستيكر فحص المعدة') }}">
                             <span>🏷️</span>
-                            <span>استيكر المعدة</span>
+                            <span>{{ __('استيكر المعدة') }}</span>
                         </a>
 
                         <!-- Save Draft Button -->

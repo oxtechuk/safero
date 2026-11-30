@@ -27,7 +27,7 @@
                 <img src="{{ asset('branding/safero_logo.jpg') }}" alt="Safero Logo" class="h-12 w-auto object-contain">
                 <div>
                     <span class="text-base font-black text-[#006837] block leading-tight font-en">SAFERO</span>
-                    <span class="text-[11px] text-slate-500 font-semibold block">خدمات الفحص والاستشارات والتدريب المعتمد</span>
+                    <span class="text-[11px] text-slate-500 font-semibold block">{{ __('خدمات الفحص والاستشارات والتدريب المعتمد') }}</span>
                 </div>
             </div>
 
@@ -35,7 +35,7 @@
                target="_blank"
                class="px-4 py-2 rounded-xl bg-[#006837] hover:bg-[#00522c] text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                <span>تحميل نسخة PDF المعتمدة</span>
+                <span>{{ __('تحميل نسخة PDF المعتمدة') }}</span>
             </a>
         </div>
     </header>
@@ -55,7 +55,7 @@
                     </div>
                     <div>
                         <div class="flex items-center gap-2 justify-center sm:justify-start">
-                            <span class="text-xs font-bold text-slate-400">بوابة التحقق الرسمية</span>
+                            <span class="text-xs font-bold text-slate-400">{{ __('بوابة التحقق الرسمية') }}</span>
                             <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
                             <span class="text-xs font-mono font-bold text-[#006837]">{{ $certificate->certificate_serial }}</span>
                         </div>
@@ -89,50 +89,50 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-xs">
                     <div class="p-3 bg-slate-50 rounded-xl">
-                        <span class="text-slate-400 block mb-1">اسم المتدرب (Holder):</span>
+                        <span class="text-slate-400 block mb-1">{{ __('اسم المتدرب (Holder):') }}</span>
                         <span class="font-bold text-slate-900 text-sm block font-en">{{ $certificate->trainee_name }}</span>
                     </div>
 
                     <div class="p-3 bg-slate-50 rounded-xl">
-                        <span class="text-slate-400 block mb-1">عنوان البرنامج التدريبي:</span>
+                        <span class="text-slate-400 block mb-1">{{ __('عنوان البرنامج التدريبي:') }}</span>
                         <span class="font-bold text-[#006837] text-sm block font-en">{{ $certificate->program_title }}</span>
                     </div>
 
                     <div class="p-3 bg-slate-50 rounded-xl">
-                        <span class="text-slate-400 block mb-1">مجال التدريب (Training Scope):</span>
+                        <span class="text-slate-400 block mb-1">{{ __('مجال التدريب (Training Scope):') }}</span>
                         <span class="font-bold text-slate-800 block font-en">{{ $certificate->training_scope }}</span>
                     </div>
 
                     <div class="p-3 bg-slate-50 rounded-xl">
-                        <span class="text-slate-400 block mb-1">عدد الساعات التدريبية:</span>
+                        <span class="text-slate-400 block mb-1">{{ __('عدد الساعات التدريبية:') }}</span>
                         <span class="font-bold text-slate-800 font-en">{{ $certificate->hours }} ساعة تدريبية معتمدة</span>
                     </div>
 
                     <div class="p-3 bg-slate-50 rounded-xl">
-                        <span class="text-slate-400 block mb-1">تاريخ الإصدار:</span>
+                        <span class="text-slate-400 block mb-1">{{ __('تاريخ الإصدار:') }}</span>
                         <span class="font-bold text-slate-800 font-en">{{ $certificate->issue_date->format('d/m/Y') }}</span>
                     </div>
 
                     <div class="p-3 bg-slate-50 rounded-xl">
-                        <span class="text-slate-400 block mb-1">تاريخ الانتهاء:</span>
+                        <span class="text-slate-400 block mb-1">{{ __('تاريخ الانتهاء:') }}</span>
                         <span class="font-bold text-slate-800 font-en">
                             {{ $certificate->expiry_date ? $certificate->expiry_date->format('d/m/Y') : 'دائمة' }}
                         </span>
                     </div>
 
                     <div class="p-3 bg-slate-50 rounded-xl">
-                        <span class="text-slate-400 block mb-1">المحاضر / المدرب:</span>
+                        <span class="text-slate-400 block mb-1">{{ __('المحاضر / المدرب:') }}</span>
                         <span class="font-bold text-slate-800 font-en">{{ $certificate->instructor_name }}</span>
                     </div>
 
                     <div class="p-3 bg-slate-50 rounded-xl">
-                        <span class="text-slate-400 block mb-1">مدير التدريب:</span>
+                        <span class="text-slate-400 block mb-1">{{ __('مدير التدريب:') }}</span>
                         <span class="font-bold text-slate-800 font-en">{{ $certificate->training_manager_name }}</span>
                     </div>
 
                     <div class="p-3 bg-slate-50 rounded-xl">
-                        <span class="text-slate-400 block mb-1">الاعتماد:</span>
-                        <span class="font-bold text-[#006837]">معتمد من المعهد القومي للجودة (NQIT 347/686)</span>
+                        <span class="text-slate-400 block mb-1">{{ __('الاعتماد:') }}</span>
+                        <span class="font-bold text-[#006837]">{{ __('معتمد من المعهد القومي للجودة (NQIT 347/686)') }}</span>
                     </div>
                 </div>
             </div>
@@ -140,7 +140,7 @@
             <!-- Interactive Embed Preview -->
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
                 <div class="flex items-center justify-between mb-3">
-                    <h3 class="text-sm font-black text-slate-800">معاينة الشهادة المعتمدة</h3>
+                    <h3 class="text-sm font-black text-slate-800">{{ __('معاينة الشهادة المعتمدة') }}</h3>
                     <a href="{{ route('training-certificates.pdf', $certificate) }}" target="_blank" class="text-xs text-[#006837] hover:underline font-bold">
                         فتح ملف PDF في نافذة جديدة &larr;
                     </a>

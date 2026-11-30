@@ -101,7 +101,7 @@
     </div>
 
     <!-- Main Form Container -->
-    <form method="POST" action="{{ route('certificates.store') }}" id="certForm" class="space-y-4">
+    <form method="POST" action="{{ route('certificates.store') }}" id="certForm" enctype="multipart/form-data" class="space-y-4">
         @csrf
         <input type="hidden" name="equipment_type" value="{{ $type }}">
         @if($activeTemplate)
@@ -551,6 +551,83 @@
                         <span>{{ __('NO (غير آمنة)') }}</span>
                     </label>
                 </div>
+            </div>
+        </div>
+
+        <!-- CARD 4.5: EQUIPMENT PHOTOS UPLOAD & PRINT OPTIONS -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs space-y-3"
+             x-data="{
+                previews: [],
+                photoError: '',
+                validateFiles(e) {
+                    this.photoError = '';
+                    this.previews = [];
+                    const files = Array.from(e.target.files || []);
+                    if (files.length > 10) {
+                        this.photoError = '{{ __('الحد الأقصى المسموح به هو 10 صور فقط.') }}';
+                        e.target.value = '';
+                        return;
+                    }
+                    const allowed = ['image/jpeg', 'image/png', 'image/jpg', 'image/webp'];
+                    for (const file of files) {
+                        if (!allowed.includes(file.type)) {
+                            this.photoError = '{{ __('يُسمح فقط برفع صور بصيغة JPG أو PNG أو WEBP.') }}';
+                            e.target.value = '';
+                            this.previews = [];
+                            return;
+                        }
+                        if (file.size > 4 * 1024 * 1024) {
+                            this.photoError = '{{ __('حجم كل صورة يجب ألا يتجاوز 4 ميجابايت.') }}';
+                            e.target.value = '';
+                            this.previews = [];
+                            return;
+                        }
+                        this.previews.push({ name: file.name, url: URL.createObjectURL(file) });
+                    }
+                }
+             }">
+            <div class="flex items-center justify-between pb-2 border-b border-slate-100 flex-wrap gap-2">
+                <div class="flex items-center gap-2">
+                    <h2 class="font-bold text-slate-800 text-xs">{{ __('صور المعدة الميدانية (اختياري - حتى 10 صور)') }}</h2>
+                </div>
+                <span class="text-[10px] text-slate-400 font-en">JPG, PNG, WEBP &bull; Max 4MB/photo</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start text-xs">
+                <div>
+                    <label for="equipment_photos" class="block font-bold text-slate-700 mb-1.5">{{ __('رفع صور للمعدة (يمكن اختيار أكثر من صورة):') }}</label>
+                    <input type="file" name="equipment_photos[]" id="equipment_photos" multiple accept="image/jpeg,image/png,image/jpg,image/webp"
+                           @change="validateFiles($event)"
+                           class="w-full text-xs text-slate-600 file:me-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-blue-50 file:text-[#0E4DA4] hover:file:bg-blue-100 border border-slate-200 rounded-lg p-1.5 cursor-pointer">
+                    <p x-show="photoError" x-text="photoError" class="text-red-600 font-bold text-[11px] mt-1"></p>
+                    @error('equipment_photos') <p class="text-red-600 font-bold text-[11px] mt-1">{{ $message }}</p> @enderror
+                    @error('equipment_photos.*') <p class="text-red-600 font-bold text-[11px] mt-1">{{ $message }}</p> @enderror
+                </div>
+
+                <!-- Print Options Checkboxes (Default: Unchecked) -->
+                <div class="space-y-2 bg-slate-50 p-3 rounded-lg border border-slate-200/80">
+                    <span class="block text-[11px] font-bold text-slate-500 mb-1">{{ __('خيارات الطباعة (الافتراضي: لا تُطبع):') }}</span>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" name="print_photos_in_certificate" value="1" {{ old('print_photos_in_certificate') ? 'checked' : '' }}
+                               class="rounded border-slate-300 text-[#0E4DA4] focus:ring-[#0E4DA4] w-4 h-4 cursor-pointer">
+                        <span class="text-xs font-bold text-slate-700">{{ __('طباعة صور المعدة داخل الشهادة') }}</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" name="print_photos_in_invoice" value="1" {{ old('print_photos_in_invoice') ? 'checked' : '' }}
+                               class="rounded border-slate-300 text-[#006837] focus:ring-[#006837] w-4 h-4 cursor-pointer">
+                        <span class="text-xs font-bold text-slate-700">{{ __('طباعة صور المعدة في الفاتورة المرتبطة') }}</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Instant Previews -->
+            <div x-show="previews.length > 0" class="grid grid-cols-3 sm:grid-cols-6 gap-2 pt-2">
+                <template x-for="(img, idx) in previews" :key="idx">
+                    <div class="border border-slate-200 rounded-lg p-1 bg-slate-50 text-center">
+                        <img :src="img.url" class="w-full h-16 object-cover rounded">
+                        <span x-text="img.name" class="block text-[9px] text-slate-500 truncate mt-0.5"></span>
+                    </div>
+                </template>
             </div>
         </div>
 

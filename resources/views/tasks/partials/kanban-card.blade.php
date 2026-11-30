@@ -1,7 +1,9 @@
 @php
     $summary = $task->checklistSummary();
 @endphp
-<div class="bg-white border border-slate-200/90 rounded-xl p-3.5 shadow-2xs hover:shadow-md transition space-y-3 group">
+<div draggable="true"
+     @dragstart="onDragStart({{ $task->id }})"
+     class="bg-white border border-slate-200/90 rounded-xl p-3.5 shadow-2xs hover:shadow-md transition space-y-3 group cursor-grab active:cursor-grabbing">
     
     <!-- Header: Task Number & Priority Badge -->
     <div class="flex items-start justify-between gap-2">
@@ -36,7 +38,7 @@
     <!-- Checklist Progress Bar -->
     <div class="space-y-1">
         <div class="flex justify-between text-[10px] font-mono font-bold">
-            <span class="text-slate-500">الشيك ليست (Checklist):</span>
+            <span class="text-slate-500">{{ __('الشيك ليست (Checklist):') }}</span>
             <span class="{{ $summary['percent'] == 100 ? 'text-[#22A447]' : 'text-slate-700' }}">
                 {{ $summary['pass'] }}/{{ $summary['total'] }} ({{ $summary['percent'] }}%)
             </span>
@@ -59,19 +61,44 @@
         </div>
 
         <!-- Right Quick Action -->
-        <div class="flex items-center gap-1">
+        <div class="flex items-center gap-1" @click.stop>
+            <form method="POST" action="{{ route('tasks.update_status', $task) }}" class="inline">
+                @csrf
+                @method('PATCH')
+                <select name="status" onchange="this.form.submit()"
+                        title="{{ __('تغيير حالة المهمة') }}"
+                        class="px-1.5 py-0.5 rounded text-[10px] font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-300 outline-none cursor-pointer">
+                    <option value="scheduled" @selected($task->status === 'scheduled')>{{ __('مجدولة') }}</option>
+                    <option value="in_progress" @selected($task->status === 'in_progress')>{{ __('قيد الفحص') }}</option>
+                    <option value="completed" @selected($task->status === 'completed')>{{ __('مكتملة') }}</option>
+                    <option value="certified" @selected($task->status === 'certified')>{{ __('معتمدة') }}</option>
+                </select>
+            </form>
+
             @if($task->certificate_id)
                 <a href="{{ route('certificates.show', $task->certificate_id) }}" 
                    class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200" 
-                   title="عرض الشهادة الرسمية المعتمدة">
+                   title="{{ __('عرض الشهادة الرسمية المعتمدة') }}">
                     الشهادة الرسمية
                 </a>
             @else
                 <a href="{{ route('tasks.edit', $task) }}" 
                    class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 hover:bg-blue-100 text-[#0E4DA4]" 
-                   title="متابعة وتعبئة شيك ليست الفحص">
+                   title="{{ __('متابعة وتعبئة شيك ليست الفحص') }}">
                     شيك ليست الفحص
                 </a>
+            @endif
+
+            @if(auth()->user()?->isAdmin())
+                <form method="POST" action="{{ route('tasks.destroy', $task) }}"
+                      onsubmit="return confirm('{{ __('هل أنت متأكد من حذف هذه المهمة نهائياً؟') }}')"
+                      class="inline">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="p-1 rounded text-slate-400 hover:text-red-600 hover:bg-red-50 transition" title="{{ __('حذف المهمة') }}">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                    </button>
+                </form>
             @endif
         </div>
     </div>

@@ -17,7 +17,7 @@
                         <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-xs font-bold font-mono bg-blue-50 text-[#0E4DA4] border border-blue-200">
                             {{ $inspection->inspection_number }}
                         </span>
-                        <h1 class="text-base sm:text-lg font-black text-slate-900">تقرير استمارة الفحص الميداني المعتمدة</h1>
+                        <h1 class="text-base sm:text-lg font-black text-slate-900">{{ __('تقرير استمارة الفحص الميداني المعتمدة') }}</h1>
                         @if($inspection->overall_condition === 'safe')
                             <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-100 text-emerald-800 border border-emerald-300">
                                 آمن للاستخدام (SAFE TO USE)
@@ -35,7 +35,7 @@
                 <a href="{{ route('inspections.inspect', $inspection) }}" 
                    class="px-3.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-bold transition flex items-center gap-1.5 shadow-2xs">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-                    <span>فتح الشيك ليست الميداني</span>
+                    <span>{{ __('فتح الشيك ليست الميداني') }}</span>
                 </a>
 
                 @if(!$inspection->certificate_id)
@@ -44,7 +44,7 @@
                         <button type="submit" 
                                 class="px-4 py-1.5 rounded-lg bg-[#006837] hover:bg-[#00522c] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-2xs">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                            <span>المرحلة 2: إنشاء الشهادة المعتمدة</span>
+                            <span>{{ __('المرحلة 2: إنشاء الشهادة المعتمدة') }}</span>
                         </button>
                     </form>
                 @else
@@ -64,12 +64,12 @@
         <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3 flex-wrap gap-2">
                 <div>
-                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">اسم ووصف المعدة</span>
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">{{ __('اسم ووصف المعدة') }}</span>
                     <h2 class="text-base font-black text-slate-900">{{ $inspection->equipment_name }}</h2>
                     <span class="text-xs text-slate-500 font-mono">{{ $inspection->reference_standard }}</span>
                 </div>
                 <div class="text-left">
-                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">العميل والموقع</span>
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">{{ __('العميل والموقع') }}</span>
                     <div class="text-xs font-extrabold text-[#0E4DA4]">{{ $inspection->customer->name }}</div>
                     <div class="text-[11px] text-slate-500">{{ $inspection->location ?: 'ساحة العميل' }}</div>
                 </div>
@@ -77,19 +77,19 @@
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs bg-slate-50 p-4 rounded-xl border border-slate-100">
                 <div>
-                    <span class="text-slate-400 block text-[10px] font-bold">رقم الأصل / التاج:</span>
+                    <span class="text-slate-400 block text-[10px] font-bold">{{ __('رقم الأصل / التاج:') }}</span>
                     <span class="font-mono font-bold text-slate-800">{{ $inspection->asset_tag ?: '—' }}</span>
                 </div>
                 <div>
-                    <span class="text-slate-400 block text-[10px] font-bold">الرقم المسلسل / الشاسيه:</span>
+                    <span class="text-slate-400 block text-[10px] font-bold">{{ __('الرقم المسلسل / الشاسيه:') }}</span>
                     <span class="font-mono font-bold text-slate-800">{{ $inspection->serial_no ?: '—' }}</span>
                 </div>
                 <div>
-                    <span class="text-slate-400 block text-[10px] font-bold">حمولة التشغيل الآمنة (SWL):</span>
+                    <span class="text-slate-400 block text-[10px] font-bold">{{ __('حمولة التشغيل الآمنة (SWL):') }}</span>
                     <span class="font-bold text-emerald-700">{{ $inspection->swl ?: '—' }}</span>
                 </div>
                 <div>
-                    <span class="text-slate-400 block text-[10px] font-bold">تاريخ المعاينة:</span>
+                    <span class="text-slate-400 block text-[10px] font-bold">{{ __('تاريخ المعاينة:') }}</span>
                     <span class="font-mono font-bold text-slate-800">{{ $inspection->inspection_date->format('Y-m-d') }}</span>
                 </div>
             </div>
@@ -98,7 +98,7 @@
         <!-- Checklist Results -->
         <div class="bg-white border border-slate-200 rounded-2xl shadow-xs overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-100 bg-slate-50/70 flex items-center justify-between">
-                <h3 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider">نتائج بنود الفحص الميداني (Checklist Items)</h3>
+                <h3 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider">{{ __('نتائج بنود الفحص الميداني (Checklist Items)') }}</h3>
                 @php $summary = $inspection->checklistSummary(); @endphp
                 <div class="flex items-center gap-2 text-xs font-mono font-bold">
                     <span class="text-emerald-700">✓ {{ $summary['pass'] }} مطابق</span>
@@ -112,10 +112,10 @@
                     <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200 text-[11px]">
                         <tr>
                             <th class="py-2.5 px-3 w-10 text-center">#</th>
-                            <th class="py-2.5 px-3 w-28">الفقرة القياسية</th>
-                            <th class="py-2.5 px-3">نقطة الفحص</th>
-                            <th class="py-2.5 px-3 text-center w-24">النتيجة</th>
-                            <th class="py-2.5 px-3">ملاحظات / العيوب المرصودة</th>
+                            <th class="py-2.5 px-3 w-28">{{ __('الفقرة القياسية') }}</th>
+                            <th class="py-2.5 px-3">{{ __('نقطة الفحص') }}</th>
+                            <th class="py-2.5 px-3 text-center w-24">{{ __('النتيجة') }}</th>
+                            <th class="py-2.5 px-3">{{ __('ملاحظات / العيوب المرصودة') }}</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100 text-slate-700">
@@ -137,7 +137,7 @@
                                         </span>
                                     @else
                                         <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600">
-                                            غير منطبق
+                                            {{ __('غير منطبق') }}
                                         </span>
                                     @endif
                                 </td>
@@ -153,20 +153,20 @@
 
         <!-- Overall Declaration Box -->
         <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-3">
-            <h3 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider">الإقرار الفني النهائي (Declaration & Findings)</h3>
+            <h3 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider">{{ __('الإقرار الفني النهائي (Declaration & Findings)') }}</h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                 <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                    <span class="font-bold text-slate-700 block">العيوب المرصودة:</span>
+                    <span class="font-bold text-slate-700 block">{{ __('العيوب المرصودة:') }}</span>
                     <p class="text-slate-600">{{ $inspection->defects_identified ?: 'لا توجد عيوب مرصودة أثناء المعاينة.' }}</p>
                 </div>
                 <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                    <span class="font-bold text-slate-700 block">الإجراءات التصحيحية المطلوبة:</span>
+                    <span class="font-bold text-slate-700 block">{{ __('الإجراءات التصحيحية المطلوبة:') }}</span>
                     <p class="text-slate-600">{{ $inspection->corrective_actions ?: 'لا توجد إجراءات إضافية مطلوبة.' }}</p>
                 </div>
             </div>
             <div class="pt-2 text-xs text-slate-500 flex items-center justify-between">
-                <span>اسم الفاحص المعتمد: <strong class="text-slate-800">{{ $inspection->inspector_name }}</strong></span>
-                <span>رقم الاعتماد: <strong class="text-slate-800 font-mono">{{ $inspection->inspector_cert_ref }}</strong></span>
+                <span>{{ __('اسم الفاحص المعتمد:') }} <strong class="text-slate-800">{{ $inspection->inspector_name }}</strong></span>
+                <span>{{ __('رقم الاعتماد:') }} <strong class="text-slate-800 font-mono">{{ $inspection->inspector_cert_ref }}</strong></span>
             </div>
         </div>
     </div>

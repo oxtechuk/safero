@@ -40,7 +40,7 @@
 
             <!-- Role Badge -->
             <div class="text-left md:text-right bg-slate-50 p-3.5 rounded-xl border border-slate-100">
-                <span class="text-[10px] font-bold text-slate-400 block uppercase">الدور الوظيفي الأساسي</span>
+                <span class="text-[10px] font-bold text-slate-400 block uppercase">{{ __('الدور الوظيفي الأساسي') }}</span>
                 <span class="text-xs font-extrabold text-slate-900 block mt-0.5">{{ $user->primaryRoleName() }}</span>
                 <span class="text-[11px] text-slate-500 block mt-1 font-en">Joined: {{ $user->created_at->format('M d, Y') }}</span>
             </div>
@@ -50,8 +50,8 @@
         <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-6">
             <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
                 <div>
-                    <h3 class="text-sm font-extrabold text-slate-900">مصفوفة الصلاحيات المفعلة للمستخدم</h3>
-                    <p class="text-xs text-slate-500">استعراض الصلاحيات الممنوحة من خلال الدور الوظيفي أو الصلاحيات المباشرة الاستثنائية.</p>
+                    <h3 class="text-sm font-extrabold text-slate-900">{{ __('مصفوفة الصلاحيات المفعلة للمستخدم') }}</h3>
+                    <p class="text-xs text-slate-500">{{ __('استعراض الصلاحيات الممنوحة من خلال الدور الوظيفي أو الصلاحيات المباشرة الاستثنائية.') }}</p>
                 </div>
                 <span class="text-xs font-bold font-en text-[#714B67]">{{ $user->allPermissions()->count() }} Permissions Active</span>
             </div>

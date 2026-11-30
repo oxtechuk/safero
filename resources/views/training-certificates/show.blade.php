@@ -11,7 +11,7 @@
         <div class="flex items-center gap-3">
             <a href="{{ route('training-certificates.index') }}" 
                class="p-1.5 rounded hover:bg-slate-100 text-slate-500 hover:text-slate-800 transition" 
-               title="الرجوع للقائمة">
+               title="{{ __('الرجوع للقائمة') }}">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
             </a>
 
@@ -22,7 +22,7 @@
 
             <!-- Breadcrumbs -->
             <div class="flex items-center gap-1.5 text-xs text-slate-500">
-                <a href="{{ route('training-certificates.index') }}" class="hover:underline">شهادات التدريب</a>
+                <a href="{{ route('training-certificates.index') }}" class="hover:underline">{{ __('شهادات التدريب') }}</a>
                 <span>/</span>
                 <span class="font-bold text-slate-900 font-mono">{{ $trainingCertificate->certificate_serial }}</span>
             </div>
@@ -35,14 +35,14 @@
                target="_blank"
                class="px-3 py-1.5 rounded-md bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 text-xs font-bold transition flex items-center gap-1.5">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                <span>طباعة PDF</span>
+                <span>{{ __('طباعة PDF') }}</span>
             </a>
 
             <!-- Edit Button -->
             <a href="{{ route('training-certificates.edit', $trainingCertificate) }}" 
                class="px-3 py-1.5 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition flex items-center gap-1">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-                <span>تعديل</span>
+                <span>{{ __('تعديل') }}</span>
             </a>
 
             <!-- Delete Button -->
@@ -80,14 +80,14 @@
             <div class="space-y-1">
                 <div class="flex items-center gap-2">
                     <span class="px-2.5 py-0.5 rounded-full bg-[#0E4DA4] text-white text-[11px] font-black tracking-wide">WordPress / Iframe Integration</span>
-                    <span class="text-xs font-bold text-slate-700">شورت كود التضمين في موقع الشركة الأساسي</span>
+                    <span class="text-xs font-bold text-slate-700">{{ __('شورت كود التضمين في موقع الشركة الأساسي') }}</span>
                 </div>
                 <p class="text-xs text-slate-600">
                     عندما يقوم أي شخص بمسح رمز الـ QR يدخل على صفحة التحقق في موقع الشركة. يتم تضمين الشهادة مباشرة عبر الشورت كود أو رابط الـ iframe التالي:
                 </p>
             </div>
             <a href="{{ $embedUrl }}" target="_blank" class="shrink-0 text-xs text-[#0E4DA4] hover:underline font-bold flex items-center gap-1">
-                <span>فتح الفريم المباشر</span>
+                <span>{{ __('فتح الفريم المباشر') }}</span>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
             </a>
         </div>
@@ -96,7 +96,7 @@
             <!-- Iframe Code -->
             <div class="bg-white p-3 rounded-xl border border-blue-200">
                 <div class="flex items-center justify-between mb-1.5">
-                    <span class="text-[11px] font-bold text-slate-500 font-mono">كود الـ Iframe المباشر:</span>
+                    <span class="text-[11px] font-bold text-slate-500 font-mono">{{ __('كود الـ Iframe المباشر:') }}</span>
                     <button type="button" 
                             onclick="navigator.clipboard.writeText('<iframe src=\'{{ $embedUrl }}\' width=\'100%\' height=\'680\' frameborder=\'0\' style=\'border:none; border-radius:12px; box-shadow:0 4px 20px rgba(0,0,0,0.08);\'></iframe>'); alert('تم نسخ كود الـ iframe بنجاح!');"
                             class="text-[11px] font-bold text-[#0E4DA4] hover:underline">
@@ -111,7 +111,7 @@
             <!-- Verification URL / Shortcode -->
             <div class="bg-white p-3 rounded-xl border border-blue-200">
                 <div class="flex items-center justify-between mb-1.5">
-                    <span class="text-[11px] font-bold text-slate-500 font-mono">رابط التحقق الخاص بالـ QR:</span>
+                    <span class="text-[11px] font-bold text-slate-500 font-mono">{{ __('رابط التحقق الخاص بالـ QR:') }}</span>
                     <button type="button" 
                             onclick="navigator.clipboard.writeText('{{ $verifyUrl }}'); alert('تم نسخ رابط التحقق بنجاح!');"
                             class="text-[11px] font-bold text-[#0E4DA4] hover:underline">

@@ -28,24 +28,24 @@
     <div class="flex items-center justify-between">
         <div>
             <nav class="flex items-center gap-2 text-xs text-slate-500 mb-1">
-                <a href="{{ route('dashboard') }}" class="hover:text-[#0E4DA4]">الرئيسية</a>
+                <a href="{{ route('dashboard') }}" class="hover:text-[#0E4DA4]">{{ __('الرئيسية') }}</a>
                 <span>/</span>
-                <a href="{{ route('training-certificates.index') }}" class="hover:text-[#0E4DA4]">شهادات التدريب</a>
+                <a href="{{ route('training-certificates.index') }}" class="hover:text-[#0E4DA4]">{{ __('شهادات التدريب') }}</a>
                 <span>/</span>
                 <span class="text-slate-800 font-bold">تعديل #{{ $trainingCertificate->certificate_serial }}</span>
             </nav>
-            <h1 class="text-2xl font-black text-slate-900">تعديل بيانات شهادة التدريب</h1>
-            <p class="text-xs text-slate-500 mt-0.5">تحديث بيانات المتدرب والدورة ورقم المسلسل وتواريخ الصلاحية</p>
+            <h1 class="text-2xl font-black text-slate-900">{{ __('تعديل بيانات شهادة التدريب') }}</h1>
+            <p class="text-xs text-slate-500 mt-0.5">{{ __('تحديث بيانات المتدرب والدورة ورقم المسلسل وتواريخ الصلاحية') }}</p>
         </div>
         <a href="{{ route('training-certificates.show', $trainingCertificate) }}" 
            class="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm transition">
-            معاينة الشهادة
+            {{ __('معاينة الشهادة') }}
         </a>
     </div>
 
     @if($errors->any())
         <div class="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm">
-            <span class="font-bold block mb-1">يرجى تصحيح الأخطاء التالية:</span>
+            <span class="font-bold block mb-1">{{ __('يرجى تصحيح الأخطاء التالية:') }}</span>
             <ul class="list-disc list-inside space-y-0.5">
                 @foreach($errors->all() as $error)
                     <li>{{ $error }}</li>
@@ -72,7 +72,7 @@
                     </label>
                     <select name="trainee_id" id="trainee_select" 
                             class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#0E4DA4] focus:ring-2 focus:ring-[#0E4DA4]/20 outline-none text-xs sm:text-sm bg-white">
-                        <option value="">-- متدرب جديد / إدخال يدوي --</option>
+                        <option value="">{{ __('-- متدرب جديد / إدخال يدوي --') }}</option>
                         @foreach($trainees as $t)
                             <option value="{{ $t->id }}" 
                                     data-name="{{ $t->name }}"
@@ -249,9 +249,9 @@
                     </label>
                     <select name="status" 
                             class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#0E4DA4] outline-none text-xs sm:text-sm bg-white font-bold">
-                        <option value="issued" {{ old('status', $trainingCertificate->status) === 'issued' ? 'selected' : '' }}>معتمدة ومصدرة (Issued)</option>
-                        <option value="draft" {{ old('status', $trainingCertificate->status) === 'draft' ? 'selected' : '' }}>مسودة (Draft)</option>
-                        <option value="revoked" {{ old('status', $trainingCertificate->status) === 'revoked' ? 'selected' : '' }}>ملغاة (Revoked)</option>
+                        <option value="issued" {{ old('status', $trainingCertificate->status) === 'issued' ? 'selected' : '' }}>{{ __('معتمدة ومصدرة (Issued)') }}</option>
+                        <option value="draft" {{ old('status', $trainingCertificate->status) === 'draft' ? 'selected' : '' }}>{{ __('مسودة (Draft)') }}</option>
+                        <option value="revoked" {{ old('status', $trainingCertificate->status) === 'revoked' ? 'selected' : '' }}>{{ __('ملغاة (Revoked)') }}</option>
                     </select>
                 </div>
 
@@ -275,7 +275,7 @@
             <button type="submit" 
                     class="px-8 py-3 rounded-xl bg-[#0E4DA4] hover:bg-[#0a3a7d] text-white font-black text-sm shadow-lg shadow-[#0E4DA4]/30 transition duration-200 flex items-center gap-2">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                <span>حفظ التعديلات</span>
+                <span>{{ __('حفظ التعديلات') }}</span>
             </button>
         </div>
 

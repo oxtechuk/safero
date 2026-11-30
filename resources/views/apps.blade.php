@@ -178,16 +178,13 @@
         <div class="curved-arch">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
-                <!-- The Apps Grid (Clean, Essential 8 Core Enterprise Modules) -->
+                <!-- The Apps Grid (Clean Odoo-style App Launcher) -->
                 <div id="appsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-10 justify-items-center max-w-4xl mx-auto">
 
                     <!-- 1. Start Field Inspection (بدء فحص ميداني - شيك ليست) -->
                     <div class="app-item flex flex-col items-center group cursor-pointer text-center w-28 sm:w-36" data-name="start inspection فحص شيك ليست ميداني معدات لولر أوناش">
-                        <a href="{{ route('inspections.start') }}" class="app-card-btn w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-2xl shadow-[0_8px_20px_rgba(0,0,0,0.06)] border border-slate-100 flex items-center justify-center relative p-2 sm:p-2.5 hover:shadow-lg transition">
+                        <a href="{{ route('inspections.start') }}" class="app-card-btn w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-2xl shadow-[0_8px_20px_rgba(0,0,0,0.06)] border border-slate-100 flex items-center justify-center p-2 sm:p-2.5 hover:shadow-lg transition">
                             <img src="{{ asset('branding/odoo-icons/survey.svg') }}" class="w-14 h-14 sm:w-16 sm:h-16 object-contain transition-transform duration-200 group-hover:scale-110" alt="Start Field Inspection">
-                            <span class="absolute -top-1.5 -right-1.5 px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-600 text-white shadow-sm font-en">
-                                {{ __('جديد') }}
-                            </span>
                         </a>
                         <span class="text-xs sm:text-sm font-bold text-slate-800 mt-2.5 block leading-tight group-hover:text-emerald-700 transition">
                             {{ __('بدء فحص ميداني') }}
@@ -195,13 +192,43 @@
                         <span class="text-[11px] text-slate-400 font-en block mt-0.5">Field Inspection</span>
                     </div>
 
+                    <!-- 1.2 Active Tasks & Work Orders (مهام الفحص الشغالة وأوامر الشغل) -->
+                    <div class="app-item flex flex-col items-center group cursor-pointer text-center w-28 sm:w-36" data-name="tasks work orders مهام الفحص الشغالة اوامر الشغل مشاريع ميداني">
+                        <a href="{{ route('tasks.index') }}" class="app-card-btn w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-2xl shadow-[0_8px_20px_rgba(0,0,0,0.06)] border border-slate-100 flex items-center justify-center p-2 sm:p-2.5 hover:shadow-lg transition">
+                            <img src="{{ asset('branding/odoo-icons/industry_fsm.svg') }}" class="w-14 h-14 sm:w-16 sm:h-16 object-contain transition-transform duration-200 group-hover:scale-110" alt="Active Tasks">
+                        </a>
+                        <span class="text-xs sm:text-sm font-bold text-slate-800 mt-2.5 block leading-tight group-hover:text-indigo-700 transition">
+                            {{ __('مهام الفحص الشغالة') }}
+                        </span>
+                        <span class="text-[11px] text-slate-400 font-en block mt-0.5">Work Orders &amp; Tasks</span>
+                    </div>
+
+                    <!-- 1.5 Quotations Module (عروض الأسعار) -->
+                    <div class="app-item flex flex-col items-center group cursor-pointer text-center w-28 sm:w-36" data-name="quotations sales عروض اسعار تسعير مبيعات مقايسات">
+                        <a href="{{ route('quotations.index') }}" class="app-card-btn w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-2xl shadow-[0_8px_20px_rgba(0,0,0,0.06)] border border-slate-100 flex items-center justify-center p-2 sm:p-2.5 hover:shadow-lg transition">
+                            <img src="{{ asset('branding/odoo-icons/sale_management - sale.svg') }}" class="w-14 h-14 sm:w-16 sm:h-16 object-contain transition-transform duration-200 group-hover:scale-110" alt="Quotations">
+                        </a>
+                        <span class="text-xs sm:text-sm font-bold text-slate-800 mt-2.5 block leading-tight group-hover:text-[#0E4DA4] transition">
+                            {{ __('عروض الأسعار') }}
+                        </span>
+                        <span class="text-[11px] text-slate-400 font-en block mt-0.5">Quotations</span>
+                    </div>
+
+                    <!-- 1.6 Customer Requests (طلبات العملاء) -->
+                    <div class="app-item flex flex-col items-center group cursor-pointer text-center w-28 sm:w-36" data-name="customer requests طلبات العملاء اوامر واردة">
+                        <a href="{{ route('customer-requests.index') }}" class="app-card-btn w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-2xl shadow-[0_8px_20px_rgba(0,0,0,0.06)] border border-slate-100 flex items-center justify-center p-2 sm:p-2.5 hover:shadow-lg transition">
+                            <img src="{{ asset('branding/odoo-icons/helpdesk.svg') }}" class="w-14 h-14 sm:w-16 sm:h-16 object-contain transition-transform duration-200 group-hover:scale-110" alt="Customer Requests">
+                        </a>
+                        <span class="text-xs sm:text-sm font-bold text-slate-800 mt-2.5 block leading-tight group-hover:text-amber-700 transition">
+                            {{ __('طلبات العملاء') }}
+                        </span>
+                        <span class="text-[11px] text-slate-400 font-en block mt-0.5">Requests</span>
+                    </div>
+
                     <!-- 2. Inspection Certificates (شهادات الفحص) -->
                     <div class="app-item flex flex-col items-center group cursor-pointer text-center w-28 sm:w-36" data-name="inspection certificates فحص معايرة معدات أوناش مهمات رفع شهادات">
-                        <a href="{{ route('certificates.index') }}" class="app-card-btn w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-2xl shadow-[0_8px_20px_rgba(0,0,0,0.06)] border border-slate-100 flex items-center justify-center relative p-2 sm:p-2.5 hover:shadow-lg transition">
+                        <a href="{{ route('certificates.index') }}" class="app-card-btn w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-2xl shadow-[0_8px_20px_rgba(0,0,0,0.06)] border border-slate-100 flex items-center justify-center p-2 sm:p-2.5 hover:shadow-lg transition">
                             <img src="{{ asset('branding/odoo-icons/quality_control.svg') }}" class="w-14 h-14 sm:w-16 sm:h-16 object-contain transition-transform duration-200 group-hover:scale-110" alt="Inspection Certificates">
-                            <span class="absolute -top-1.5 -right-1.5 px-2 py-0.5 rounded-full text-[10px] font-black bg-[#0E4DA4] text-white shadow-sm font-en">
-                                {{ $stats['total_certificates'] }}
-                            </span>
                         </a>
                         <span class="text-xs sm:text-sm font-bold text-slate-800 mt-2.5 block leading-tight group-hover:text-[#0E4DA4] transition">
                             {{ __('شهادات الفحص') }}
@@ -211,11 +238,8 @@
 
                     <!-- 3. Invoices & Accounts (الفواتير والحسابات) -->
                     <div class="app-item flex flex-col items-center group cursor-pointer text-center w-28 sm:w-36" data-name="invoices billing accounts فواتير حسابات سداد مدفوع متبقي تحصيل">
-                        <a href="{{ route('invoices.index') }}" class="app-card-btn w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-2xl shadow-[0_8px_20px_rgba(0,0,0,0.06)] border border-slate-100 flex items-center justify-center relative p-2 sm:p-2.5 hover:shadow-lg transition">
+                        <a href="{{ route('invoices.index') }}" class="app-card-btn w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-2xl shadow-[0_8px_20px_rgba(0,0,0,0.06)] border border-slate-100 flex items-center justify-center p-2 sm:p-2.5 hover:shadow-lg transition">
                             <img src="{{ asset('branding/odoo-icons/account.svg') }}" class="w-14 h-14 sm:w-16 sm:h-16 object-contain transition-transform duration-200 group-hover:scale-110" alt="Invoices">
-                            <span class="absolute -top-1.5 -right-1.5 px-2 py-0.5 rounded-full text-[10px] font-black bg-[#006837] text-white shadow-sm font-en">
-                                {{ $stats['total_invoices'] ?? 0 }}
-                            </span>
                         </a>
                         <span class="text-xs sm:text-sm font-bold text-slate-800 mt-2.5 block leading-tight group-hover:text-[#006837] transition">
                             {{ __('الفواتير والحسابات') }}
@@ -223,27 +247,23 @@
                         <span class="text-[11px] text-slate-400 font-en block mt-0.5">Invoices &amp; Billing</span>
                     </div>
 
+                    @if(auth()->user()?->isAdmin())
                     <!-- 4. Profit Reports (تقرير الأرباح السريع) -->
                     <div class="app-item flex flex-col items-center group cursor-pointer text-center w-28 sm:w-36" data-name="profit reports تقرير ارباح ايرادات تحصيل مالي إحصائيات">
-                        <a href="{{ route('reports.index') }}" class="app-card-btn w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-2xl shadow-[0_8px_20px_rgba(0,0,0,0.06)] border border-slate-100 flex items-center justify-center relative p-2 sm:p-2.5 hover:shadow-lg transition">
+                        <a href="{{ route('reports.index') }}" class="app-card-btn w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-2xl shadow-[0_8px_20px_rgba(0,0,0,0.06)] border border-slate-100 flex items-center justify-center p-2 sm:p-2.5 hover:shadow-lg transition">
                             <img src="{{ asset('branding/odoo-icons/point_of_sale.svg') }}" class="w-14 h-14 sm:w-16 sm:h-16 object-contain transition-transform duration-200 group-hover:scale-110" alt="Profit Reports">
-                            <span class="absolute -top-1.5 -right-1.5 px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500 text-white shadow-sm font-en">
-                                {{ __('أرباح') }}
-                            </span>
                         </a>
                         <span class="text-xs sm:text-sm font-bold text-slate-800 mt-2.5 block leading-tight group-hover:text-amber-600 transition">
                             {{ __('تقارير الأرباح') }}
                         </span>
                         <span class="text-[11px] text-slate-400 font-en block mt-0.5">Profit Analytics</span>
                     </div>
+                    @endif
 
                     <!-- 5. Customers CRM (إدارة العملاء) -->
                     <div class="app-item flex flex-col items-center group cursor-pointer text-center w-28 sm:w-36" data-name="customers crm عملاء شركات مصانع">
-                        <a href="{{ route('customers.index') }}" class="app-card-btn w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-2xl shadow-[0_8px_20px_rgba(0,0,0,0.06)] border border-slate-100 flex items-center justify-center relative p-2 sm:p-2.5 hover:shadow-lg transition">
+                        <a href="{{ route('customers.index') }}" class="app-card-btn w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-2xl shadow-[0_8px_20px_rgba(0,0,0,0.06)] border border-slate-100 flex items-center justify-center p-2 sm:p-2.5 hover:shadow-lg transition">
                             <img src="{{ asset('branding/odoo-icons/crm.svg') }}" class="w-14 h-14 sm:w-16 sm:h-16 object-contain transition-transform duration-200 group-hover:scale-110" alt="Customers CRM">
-                            <span class="absolute -top-1.5 -right-1.5 px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-500 text-white shadow-sm font-en">
-                                {{ $stats['total_customers'] }}
-                            </span>
                         </a>
                         <span class="text-xs sm:text-sm font-bold text-slate-800 mt-2.5 block leading-tight group-hover:text-rose-600 transition">
                             {{ __('إدارة العملاء') }}
@@ -253,11 +273,8 @@
 
                     <!-- 6. Training Certificates (شهادات التدريب) -->
                     <div class="app-item flex flex-col items-center group cursor-pointer text-center w-28 sm:w-36" data-name="training certificates شهادات التدريب دورات تدريبية">
-                        <a href="{{ route('training-certificates.index') }}" class="app-card-btn w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-2xl shadow-[0_8px_20px_rgba(0,0,0,0.06)] border border-slate-100 flex items-center justify-center relative p-2 sm:p-2.5 hover:shadow-lg transition">
+                        <a href="{{ route('training-certificates.index') }}" class="app-card-btn w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-2xl shadow-[0_8px_20px_rgba(0,0,0,0.06)] border border-slate-100 flex items-center justify-center p-2 sm:p-2.5 hover:shadow-lg transition">
                             <img src="{{ asset('branding/odoo-icons/industry_certification.svg') }}" class="w-14 h-14 sm:w-16 sm:h-16 object-contain transition-transform duration-200 group-hover:scale-110" alt="Training Certificates">
-                            <span class="absolute -top-1.5 -right-1.5 px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-600 text-white shadow-sm font-en">
-                                {{ $stats['total_training_certificates'] }}
-                            </span>
                         </a>
                         <span class="text-xs sm:text-sm font-bold text-slate-800 mt-2.5 block leading-tight group-hover:text-emerald-700 transition">
                             {{ __('شهادات التدريب') }}
@@ -267,11 +284,8 @@
 
                     <!-- 7. Trainees CRM (سجل المتدربين) -->
                     <div class="app-item flex flex-col items-center group cursor-pointer text-center w-28 sm:w-36" data-name="trainees متدربين متدرب crm سجل المتدربين">
-                        <a href="{{ route('trainees.index') }}" class="app-card-btn w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-2xl shadow-[0_8px_20px_rgba(0,0,0,0.06)] border border-slate-100 flex items-center justify-center relative p-2 sm:p-2.5 hover:shadow-lg transition">
+                        <a href="{{ route('trainees.index') }}" class="app-card-btn w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-2xl shadow-[0_8px_20px_rgba(0,0,0,0.06)] border border-slate-100 flex items-center justify-center p-2 sm:p-2.5 hover:shadow-lg transition">
                             <img src="{{ asset('branding/odoo-icons/contacts.svg') }}" class="w-14 h-14 sm:w-16 sm:h-16 object-contain transition-transform duration-200 group-hover:scale-110" alt="Trainees CRM">
-                            <span class="absolute -top-1.5 -right-1.5 px-2 py-0.5 rounded-full text-[10px] font-black bg-[#0E4DA4] text-white shadow-sm font-en">
-                                {{ $stats['total_trainees'] }}
-                            </span>
                         </a>
                         <span class="text-xs sm:text-sm font-bold text-slate-800 mt-2.5 block leading-tight group-hover:text-[#0E4DA4] transition">
                             {{ __('سجل المتدربين') }}
@@ -279,13 +293,11 @@
                         <span class="text-[11px] text-slate-400 font-en block mt-0.5">Trainees CRM</span>
                     </div>
 
+                    @if(auth()->user()?->isAdmin())
                     <!-- 8. Expenses Module (سجل المصروفات والنفقات) -->
                     <div class="app-item flex flex-col items-center group cursor-pointer text-center w-28 sm:w-36" data-name="expenses مصاريف نفقات تكاليف صرف أرباح">
-                        <a href="{{ route('expenses.index') }}" class="app-card-btn w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-2xl shadow-[0_8px_20px_rgba(0,0,0,0.06)] border border-slate-100 flex items-center justify-center relative p-2 sm:p-2.5 hover:shadow-lg transition">
+                        <a href="{{ route('expenses.index') }}" class="app-card-btn w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-2xl shadow-[0_8px_20px_rgba(0,0,0,0.06)] border border-slate-100 flex items-center justify-center p-2 sm:p-2.5 hover:shadow-lg transition">
                             <img src="{{ asset('branding/odoo-icons/account.svg') }}" class="w-14 h-14 sm:w-16 sm:h-16 object-contain transition-transform duration-200 group-hover:scale-110" style="filter: hue-rotate(140deg);" alt="Expenses">
-                            <span class="absolute -top-1.5 -right-1.5 px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-600 text-white shadow-sm font-en">
-                                {{ __('مصاريف') }}
-                            </span>
                         </a>
                         <span class="text-xs sm:text-sm font-bold text-slate-800 mt-2.5 block leading-tight group-hover:text-rose-600 transition">
                             {{ __('المصروفات والنفقات') }}
@@ -303,6 +315,7 @@
                         </span>
                         <span class="text-[11px] text-slate-400 font-en block mt-0.5">System Settings</span>
                     </div>
+                    @endif
 
                 </div>
 

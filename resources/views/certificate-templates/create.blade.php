@@ -11,27 +11,24 @@
      })">
 
     <!-- Top Breadcrumb & Actions Bar -->
-    <div class="flex items-center justify-between flex-wrap gap-3 pb-2 border-b border-slate-200">
+    <div class="flex items-center justify-between flex-wrap gap-2.5 pb-2 border-b border-slate-200">
         <div class="flex items-center gap-2">
             <a href="{{ route('certificate-templates.index') }}" class="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-600 transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
             </a>
             <div>
-                <div class="flex items-center gap-2">
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#E6F2FF] text-[#0E4DA4]">{{ __('ستوديو قوالب الفحص') }}</span>
-                    <h1 class="text-sm sm:text-base font-extrabold text-slate-900">{{ __('إنشاء قالب جديد') }}</h1>
-                </div>
-                <p class="text-[11px] text-slate-500">{{ __('صمم قالباً مخصصاً للمعدة وأدوات الفحص وبنود الاختبار لإعادة استخدامه بنقرة واحدة') }}</p>
+                <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">{{ __('إنشاء قالب جديد') }}</h1>
+                <p class="text-[11px] text-slate-500 hidden sm:block">{{ __('صمم قالباً مخصصاً للمعدة وأدوات الفحص وبنود الاختبار لإعادة استخدامه بنقرة واحدة') }}</p>
             </div>
         </div>
 
         <div class="flex items-center gap-2">
-            <a href="{{ route('certificate-templates.index') }}" class="px-3 py-1.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">
+            <a href="{{ route('certificate-templates.index') }}" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">
                 {{ __('إلغاء') }}
             </a>
-            <button type="submit" form="studioForm" class="px-4 py-1.5 rounded-xl bg-[#0E4DA4] hover:bg-[#0a3a7d] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
-                <span>{{ __('حفظ ونشر القالب في الاستوديو') }}</span>
+            <button type="submit" form="studioForm" class="px-3.5 py-1.5 rounded-lg bg-[#0E4DA4] hover:bg-[#0a3a7d] text-white text-xs font-bold transition flex items-center gap-1 shadow-2xs">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
+                <span>{{ __('حفظ القالب') }}</span>
             </button>
         </div>
     </div>
@@ -50,66 +47,27 @@
     <form method="POST" action="{{ route('certificate-templates.store') }}" id="studioForm" class="space-y-4">
         @csrf
 
-        <!-- CARD 1: Template Identity & Category -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-4">
+        <!-- CARD 1: Template Identity -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-2xs space-y-4">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                <div class="flex items-center gap-2.5">
-                    <span class="w-6 h-6 rounded-lg bg-blue-50 text-[#0E4DA4] text-xs font-bold flex items-center justify-center">1</span>
+                <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold flex items-center justify-center">1</span>
                     <h2 class="font-bold text-slate-800 text-xs sm:text-sm">{{ __('بيانات وهوية القالب (Template Identity)') }}</h2>
                 </div>
                 <span class="text-[11px] text-slate-400 font-en">Basic Properties</span>
             </div>
 
-            <!-- Equipment Type Selector Tabs -->
-            <div>
-                <label class="block font-bold text-slate-700 text-xs mb-2">{{ __('نوع فئة القالب (Equipment Category)') }} <span class="text-red-500">*</span></label>
-                <div class="grid grid-cols-3 gap-3">
-                    <label class="cursor-pointer border-2 rounded-xl p-3 flex items-center gap-3 transition"
-                           :class="type === 'crane' ? 'border-[#0E4DA4] bg-blue-50/50' : 'border-slate-200 hover:border-slate-300 bg-white'">
-                        <input type="radio" name="equipment_type" value="crane" x-model="type" class="sr-only">
-                        <div class="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center shrink-0">
-                            <img src="{{ asset('branding/IsoOx-icons/fleet.svg') }}" class="w-5 h-5">
-                        </div>
-                        <div>
-                            <strong class="text-xs font-bold block text-slate-800">{{ __('أوناش وروافع') }}</strong>
-                            <span class="text-[10px] text-slate-500 font-en">Cranes &amp; Lifting Appliances</span>
-                        </div>
-                    </label>
+            <!-- Hidden input for equipment_type to preserve compatibility without displaying bulky category cards -->
+            <input type="hidden" name="equipment_type" :value="type">
 
-                    <label class="cursor-pointer border-2 rounded-xl p-3 flex items-center gap-3 transition"
-                           :class="type === 'accessory' ? 'border-[#0E4DA4] bg-blue-50/50' : 'border-slate-200 hover:border-slate-300 bg-white'">
-                        <input type="radio" name="equipment_type" value="accessory" x-model="type" class="sr-only">
-                        <div class="w-8 h-8 rounded-lg bg-slate-50 flex items-center justify-center shrink-0">
-                            <img src="{{ asset('branding/IsoOx-icons/maintenance.svg') }}" class="w-5 h-5">
-                        </div>
-                        <div>
-                            <strong class="text-xs font-bold block text-slate-800">{{ __('مهمات رفع وحبال') }}</strong>
-                            <span class="text-[10px] text-slate-500 font-en">Slings, Shackles &amp; Gear</span>
-                        </div>
-                    </label>
-
-                    <label class="cursor-pointer border-2 rounded-xl p-3 flex items-center gap-3 transition"
-                           :class="type === 'general' ? 'border-[#0E4DA4] bg-blue-50/50' : 'border-slate-200 hover:border-slate-300 bg-white'">
-                        <input type="radio" name="equipment_type" value="general" x-model="type" class="sr-only">
-                        <div class="w-8 h-8 rounded-lg bg-slate-50 flex items-center justify-center shrink-0">
-                            <img src="{{ asset('branding/IsoOx-icons/repair.svg') }}" class="w-5 h-5">
-                        </div>
-                        <div>
-                            <strong class="text-xs font-bold block text-slate-800">{{ __('معدات عامة وباليتات') }}</strong>
-                            <span class="text-[10px] text-slate-500 font-en">General Cargo Units</span>
-                        </div>
-                    </label>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-1">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                 <div class="sm:col-span-2">
                     <label for="name" class="block font-bold text-slate-700 mb-1">
-                        {{ __('اسم القالب في الاستوديو (Template Name)') }} <span class="text-red-500">*</span>
+                        {{ __('اسم القالب (Template Name)') }} <span class="text-red-500">*</span>
                     </label>
                     <input type="text" name="name" id="name" value="{{ old('name') }}" required 
-                           placeholder="مثال: ونش تلسكوبي ليبهر 90 طن أو وايرات قماشية 30 طن"
-                           class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#0E4DA4] outline-none font-semibold text-slate-800">
+                           placeholder="{{ __('مثال: ونش تلسكوبي ليبهر 90 طن أو وايرات قماشية 30 طن') }}"
+                           class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#0E4DA4] focus:ring-1 focus:ring-[#0E4DA4] outline-none font-semibold text-slate-800 text-xs">
                 </div>
 
                 <div>
@@ -118,7 +76,7 @@
                     </label>
                     <input type="text" name="code" id="code" value="{{ old('code') }}" 
                            placeholder="TMP-CRANE-01"
-                           class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#0E4DA4] font-mono outline-none">
+                           class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#0E4DA4] focus:ring-1 focus:ring-[#0E4DA4] font-mono outline-none text-xs">
                 </div>
             </div>
 
@@ -127,7 +85,7 @@
                     <label for="validity_months" class="block font-bold text-slate-700 mb-1">
                         {{ __('دورة الصلاحية الافتراضية (الفحص القادم)') }} <span class="text-red-500">*</span>
                     </label>
-                    <select name="validity_months" id="validity_months" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white outline-none font-bold text-[#0E4DA4]">
+                    <select name="validity_months" id="validity_months" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white outline-none font-bold text-slate-800 text-xs">
                         <option value="6" {{ old('validity_months', 6) == 6 ? 'selected' : '' }}>{{ __('كل 6 أشهر (نصف سنوي - مهمات الرفع والأوناش)') }}</option>
                         <option value="12" {{ old('validity_months') == 12 ? 'selected' : '' }}>{{ __('كل 12 شهراً (سنوي - المعدات العامة)') }}</option>
                         <option value="3" {{ old('validity_months') == 3 ? 'selected' : '' }}>{{ __('كل 3 أشهر (فحص ربع سنوي شاق)') }}</option>
@@ -135,30 +93,43 @@
                     </select>
                 </div>
 
-                <div class="flex items-center gap-3 pt-5">
+                <div class="flex items-center gap-3 pt-2 sm:pt-6">
                     <label class="flex items-center gap-2 cursor-pointer">
-                        <input type="checkbox" name="is_active" value="1" {{ old('is_active', true) ? 'checked' : '' }} class="w-4 h-4 rounded text-[#0E4DA4]">
-                        <span class="font-bold text-slate-700">{{ __('تفعيل القالب في الاستوديو') }}</span>
+                        <input type="checkbox" name="is_active" value="1" {{ old('is_active', true) ? 'checked' : '' }} class="w-4 h-4 rounded text-[#0E4DA4] focus:ring-0">
+                        <span class="font-bold text-slate-700 text-xs">{{ __('تفعيل القالب في الاستوديو') }}</span>
                     </label>
                 </div>
 
-                <div class="flex items-center gap-3 pt-5">
+                <div class="flex items-center gap-3 pt-2 sm:pt-6">
                     <label class="flex items-center gap-2 cursor-pointer">
-                        <input type="checkbox" name="is_default" value="1" {{ old('is_default') ? 'checked' : '' }} class="w-4 h-4 rounded text-[#0E4DA4]">
-                        <span class="font-bold text-purple-700">{{ __('تعيين كقالب معتمد افتراضي للفئة') }}</span>
+                        <input type="checkbox" name="is_default" value="1" {{ old('is_default') ? 'checked' : '' }} class="w-4 h-4 rounded text-[#0E4DA4] focus:ring-0">
+                        <span class="font-bold text-slate-700 text-xs">{{ __('تعيين كقالب افتراضي') }}</span>
                     </label>
                 </div>
             </div>
         </div>
 
-        <!-- CARD 2: Standard Equipment Specifications -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-4">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                <div class="flex items-center gap-2.5">
-                    <span class="w-6 h-6 rounded-lg bg-blue-50 text-[#0E4DA4] text-xs font-bold flex items-center justify-center">2</span>
-                    <h2 class="font-bold text-slate-800 text-xs sm:text-sm">{{ __('المواصفات الفنية الافتراضية للمعدة') }}</h2>
+        <!-- CARD 2: Flexible Equipment Specifications & Custom Fields -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-2xs space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100 flex-wrap gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold flex items-center justify-center">2</span>
+                    <div>
+                        <h2 class="font-bold text-slate-800 text-xs sm:text-sm">{{ __('المواصفات الفنية للمعدة (Equipment Specifications)') }}</h2>
+                        <p class="text-[11px] text-slate-500">{{ __('يمكنك تعديل أي قيمة، إخفاء/حذف الحقول غير المرغوبة، أو إضافة مواصفات مخصصة بحرية تامة') }}</p>
+                    </div>
                 </div>
-                <span class="text-[11px] text-slate-400 font-en">Default Specifications</span>
+                <div class="flex items-center gap-2">
+                    <button type="button" @click="addCustomField()" 
+                            class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center gap-1 border border-slate-200">
+                        <svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                        <span>{{ __('+ إضافة حقل مواصفة') }}</span>
+                    </button>
+                    <button type="button" @click="showAllFields = !showAllFields" 
+                            class="px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 text-[11px] font-semibold transition"
+                            x-text="showAllFields ? '{{ __('إخفاء الحقول غير النشطة') }}' : '{{ __('عرض جميع الحقول') }}'">
+                    </button>
+                </div>
             </div>
 
             <div class="space-y-3 text-xs">
@@ -167,59 +138,111 @@
                         {{ __('وصف المعدة (Equipment Description)') }}
                     </label>
                     <textarea name="equipment_description" id="equipment_description" rows="2"
-                              placeholder="مثال: Mobile Telescopic Crane (Liebherr LTM 1090-4.1) أو Endless Round Polyester Webbing Sling"
-                              class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#0E4DA4] outline-none font-semibold text-slate-800">{{ old('equipment_description') }}</textarea>
+                              placeholder="{{ __('مثال: Mobile Telescopic Crane (Liebherr LTM 1090-4.1) أو Endless Round Polyester Webbing Sling') }}"
+                              class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#0E4DA4] focus:ring-1 focus:ring-[#0E4DA4] outline-none font-semibold text-slate-800 text-xs">{{ old('equipment_description') }}</textarea>
                 </div>
 
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div>
-                        <label for="swl" class="block font-bold text-slate-700 mb-1">{{ __('الحمل الآمن للتشغيل (SWL)') }}</label>
+                <!-- Grid of Standard Specifications with Individual Visibility and Customization -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <!-- SWL -->
+                    <div x-show="fields.swl || showAllFields" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 relative group">
+                        <div class="flex items-center justify-between mb-1">
+                            <label for="swl" class="font-bold text-slate-700">{{ __('الحمل الآمن (SWL)') }}</label>
+                            <button type="button" @click="removeField('swl')" class="text-slate-400 hover:text-red-500 text-[10px] cursor-pointer" title="{{ __('حذف من الجدول') }}">✕</button>
+                        </div>
                         <input type="text" name="swl" id="swl" value="{{ old('swl') }}" placeholder="90 Ton / 30 Ton"
-                               class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#0E4DA4] font-bold text-[#0E4DA4] outline-none">
+                               class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white focus:border-[#0E4DA4] font-bold text-slate-800 outline-none text-xs">
                     </div>
 
-                    <div>
-                        <label for="reference_standard" class="block font-bold text-slate-700 mb-1">المواصفة المرجعية</label>
-                        <input type="text" name="reference_standard" id="reference_standard" value="{{ old('reference_standard') }}" placeholder="EN 13000 / BS EN 1492 / ASTM A6"
-                               class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
+                    <!-- Reference Standard -->
+                    <div x-show="fields.reference_standard || showAllFields" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 relative group">
+                        <div class="flex items-center justify-between mb-1">
+                            <label for="reference_standard" class="font-bold text-slate-700">{{ __('المواصفة المرجعية') }}</label>
+                            <button type="button" @click="removeField('reference_standard')" class="text-slate-400 hover:text-red-500 text-[10px] cursor-pointer" title="{{ __('حذف من الجدول') }}">✕</button>
+                        </div>
+                        <input type="text" name="reference_standard" id="reference_standard" value="{{ old('reference_standard') }}" placeholder="EN 13000 / BS EN 1492"
+                               class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white focus:border-[#0E4DA4] font-en outline-none text-xs">
                     </div>
 
-                    <div>
-                        <label for="safety_factor" class="block font-bold text-slate-700 mb-1">معامل الأمان (Safety Factor)</label>
-                        <input type="text" name="safety_factor" id="safety_factor" value="{{ old('safety_factor') }}" placeholder="1.25 أو 7:1 أو 6:1"
-                               class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
+                    <!-- Safety Factor -->
+                    <div x-show="fields.safety_factor || showAllFields" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 relative group">
+                        <div class="flex items-center justify-between mb-1">
+                            <label for="safety_factor" class="font-bold text-slate-700">{{ __('معامل الأمان') }}</label>
+                            <button type="button" @click="removeField('safety_factor')" class="text-slate-400 hover:text-red-500 text-[10px] cursor-pointer" title="{{ __('حذف من الجدول') }}">✕</button>
+                        </div>
+                        <input type="text" name="safety_factor" id="safety_factor" value="{{ old('safety_factor') }}" placeholder="{{ __('1.25 أو 7:1 أو 6:1') }}"
+                               class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white focus:border-[#0E4DA4] font-en outline-none text-xs">
                     </div>
 
-                    <div>
-                        <label for="capacity" class="block font-bold text-slate-700 mb-1">{{ __('السعة / أقصى قدرة') }}</label>
+                    <!-- Capacity -->
+                    <div x-show="fields.capacity || showAllFields" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 relative group">
+                        <div class="flex items-center justify-between mb-1">
+                            <label for="capacity" class="font-bold text-slate-700">{{ __('السعة / القدرة') }}</label>
+                            <button type="button" @click="removeField('capacity')" class="text-slate-400 hover:text-red-500 text-[10px] cursor-pointer" title="{{ __('حذف من الجدول') }}">✕</button>
+                        </div>
                         <input type="text" name="capacity" id="capacity" value="{{ old('capacity') }}" placeholder="90 Ton @ 3m radius"
-                               class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
+                               class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white focus:border-[#0E4DA4] font-en outline-none text-xs">
+                    </div>
+
+                    <!-- Manufacturer -->
+                    <div x-show="fields.manufacturer || showAllFields" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 relative group">
+                        <div class="flex items-center justify-between mb-1">
+                            <label for="manufacturer" class="font-bold text-slate-700">{{ __('الشركة المصنعة') }}</label>
+                            <button type="button" @click="removeField('manufacturer')" class="text-slate-400 hover:text-red-500 text-[10px] cursor-pointer" title="{{ __('حذف من الجدول') }}">✕</button>
+                        </div>
+                        <input type="text" name="manufacturer" id="manufacturer" value="{{ old('manufacturer') }}" placeholder="Liebherr / Crosby"
+                               class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white focus:border-[#0E4DA4] font-en outline-none text-xs">
+                    </div>
+
+                    <!-- Model -->
+                    <div x-show="fields.model || showAllFields" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 relative group">
+                        <div class="flex items-center justify-between mb-1">
+                            <label for="model" class="font-bold text-slate-700">{{ __('الموديل (Model)') }}</label>
+                            <button type="button" @click="removeField('model')" class="text-slate-400 hover:text-red-500 text-[10px] cursor-pointer" title="{{ __('حذف من الجدول') }}">✕</button>
+                        </div>
+                        <input type="text" name="model" id="model" value="{{ old('model') }}" placeholder="LTM 1090-4.1"
+                               class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white focus:border-[#0E4DA4] font-en outline-none text-xs">
+                    </div>
+
+                    <!-- Dimensions -->
+                    <div x-show="fields.dimensions || showAllFields" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 relative group">
+                        <div class="flex items-center justify-between mb-1">
+                            <label for="dimensions" class="font-bold text-slate-700">{{ __('الأبعاد / القطر') }}</label>
+                            <button type="button" @click="removeField('dimensions')" class="text-slate-400 hover:text-red-500 text-[10px] cursor-pointer" title="{{ __('حذف من الجدول') }}">✕</button>
+                        </div>
+                        <input type="text" name="dimensions" id="dimensions" value="{{ old('dimensions') }}" placeholder="Length: 6.0 m | Width: 0.48 m"
+                               class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white focus:border-[#0E4DA4] font-en outline-none text-xs">
+                    </div>
+
+                    <!-- Length -->
+                    <div x-show="fields.length || showAllFields" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 relative group">
+                        <div class="flex items-center justify-between mb-1">
+                            <label for="length" class="font-bold text-slate-700">{{ __('الطول الفعال') }}</label>
+                            <button type="button" @click="removeField('length')" class="text-slate-400 hover:text-red-500 text-[10px] cursor-pointer" title="{{ __('حذف من الجدول') }}">✕</button>
+                        </div>
+                        <input type="text" name="length" id="length" value="{{ old('length') }}" placeholder="50 m / 6.0 m"
+                               class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white focus:border-[#0E4DA4] font-en outline-none text-xs">
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div>
-                        <label for="manufacturer" class="block font-bold text-slate-700 mb-1">الشركة المصنعة</label>
-                        <input type="text" name="manufacturer" id="manufacturer" value="{{ old('manufacturer') }}" placeholder="Liebherr / Crosby / Gunnebo"
-                               class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
-                    </div>
-
-                    <div>
-                        <label for="model" class="block font-bold text-slate-700 mb-1">الموديل (Model)</label>
-                        <input type="text" name="model" id="model" value="{{ old('model') }}" placeholder="LTM 1090-4.1"
-                               class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
-                    </div>
-
-                    <div>
-                        <label for="dimensions" class="block font-bold text-slate-700 mb-1">{{ __('الأبعاد / الطول والقطر') }}</label>
-                        <input type="text" name="dimensions" id="dimensions" value="{{ old('dimensions') }}" placeholder="Length: 6.0 m | Width: 0.48 m"
-                               class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
-                    </div>
-
-                    <div>
-                        <label for="length" class="block font-bold text-slate-700 mb-1">{{ __('الطول الفعال (Length)') }}</label>
-                        <input type="text" name="length" id="length" value="{{ old('length') }}" placeholder="50 m / 6.0 m"
-                               class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
+                <!-- Custom Additional Fields Dynamically Added by Admin -->
+                <div x-show="customFields.length > 0" class="pt-3 border-t border-slate-100 space-y-2">
+                    <span class="block text-slate-600 font-bold text-xs">{{ __('مواصفات إضافية مخصصة للمعدة:') }}</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                        <template x-for="(cField, cIdx) in customFields" :key="cIdx">
+                            <div class="p-2.5 rounded-xl border border-slate-200 bg-white shadow-2xs space-y-1.5">
+                                <div class="flex items-center justify-between gap-1">
+                                    <input type="text" :name="`custom_specifications[${specs.length + cIdx}][name]`" x-model="cField.name" 
+                                           placeholder="{{ __('اسم المواصفة (مثال: نوع الواير)') }}" 
+                                           class="w-full font-bold text-slate-700 bg-transparent outline-none text-xs border-b border-dashed border-slate-300 pb-0.5">
+                                    <input type="hidden" :name="`custom_specifications[${specs.length + cIdx}][type]`" value="spec">
+                                    <button type="button" @click="removeCustomField(cIdx)" class="text-slate-400 hover:text-red-500 text-xs p-0.5" title="{{ __('حذف') }}">✕</button>
+                                </div>
+                                <input type="text" :name="`custom_specifications[${specs.length + cIdx}][value]`" x-model="cField.value" 
+                                       placeholder="{{ __('القيمة الافتراضية') }}" 
+                                       class="w-full px-2 py-1 rounded border border-slate-200 bg-slate-50 focus:bg-white text-xs outline-none">
+                            </div>
+                        </template>
                     </div>
                 </div>
             </div>
@@ -231,8 +254,8 @@
                 <div class="flex items-center gap-2.5">
                     <span class="w-6 h-6 rounded-lg bg-blue-50 text-[#0E4DA4] text-xs font-bold flex items-center justify-center">3</span>
                     <div>
-                        <h2 class="font-bold text-slate-800 text-xs sm:text-sm">أدوات ومعدات الفحص والمواصفات الديناميكية (CMS Tools &amp; Equipment)</h2>
-                        <p class="text-[11px] text-slate-500">أضف أدوات قياس، أجهزة اختبار NDT، شروط خاصة أو معايير إضافية يطلبها العميل بحرية</p>
+                        <h2 class="font-bold text-slate-800 text-xs sm:text-sm">{{ __('أدوات ومعدات الفحص والمواصفات الديناميكية (CMS Tools &amp; Equipment)') }}</h2>
+                        <p class="text-[11px] text-slate-500">{{ __('أضف أدوات قياس، أجهزة اختبار NDT، شروط خاصة أو معايير إضافية يطلبها العميل بحرية') }}</p>
                     </div>
                 </div>
                 <button type="button" @click="addSpec()" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#0E4DA4] text-xs font-bold transition flex items-center gap-1 border border-blue-200">
@@ -245,21 +268,21 @@
                     <div class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
                         <div class="w-1/3">
                             <input type="text" :name="`custom_specifications[${idx}][name]`" x-model="spec.name" 
-                                   placeholder="اسم الأداة / المعدة (مثال: جهاز اختبار NDT)" 
+                                   placeholder="{{ __('اسم الأداة / المعدة (مثال: جهاز اختبار NDT)') }}" 
                                    class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold">
                         </div>
                         <div class="w-1/4">
                             <select :name="`custom_specifications[${idx}][type]`" x-model="spec.type" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-slate-700">
-                                <option value="tool">أداة قياس (Tool)</option>
-                                <option value="equipment">جهاز فحص / NDT</option>
-                                <option value="standard">مواصفة / كود</option>
-                                <option value="safety">نظام أمان (Safety)</option>
-                                <option value="compliance">متطلب قانوني</option>
+                                <option value="tool">{{ __('أداة قياس (Tool)') }}</option>
+                                <option value="equipment">{{ __('جهاز فحص / NDT') }}</option>
+                                <option value="standard">{{ __('مواصفة / كود') }}</option>
+                                <option value="safety">{{ __('نظام أمان (Safety)') }}</option>
+                                <option value="compliance">{{ __('متطلب قانوني') }}</option>
                             </select>
                         </div>
                         <div class="flex-1">
                             <input type="text" :name="`custom_specifications[${idx}][value]`" x-model="spec.value" 
-                                   placeholder="القيمة / كود المعايرة / الرقم التسلسلي" 
+                                   placeholder="{{ __('القيمة / كود المعايرة / الرقم التسلسلي') }}" 
                                    class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white">
                         </div>
                         <button type="button" @click="removeSpec(idx)" class="p-1.5 rounded-lg hover:bg-red-100 text-slate-400 hover:text-red-600 transition shrink-0">
@@ -280,13 +303,13 @@
                 <div class="flex items-center gap-2.5">
                     <span class="w-6 h-6 rounded-lg bg-blue-50 text-[#0E4DA4] text-xs font-bold flex items-center justify-center">4</span>
                     <div>
-                        <h2 class="font-bold text-slate-800 text-xs sm:text-sm">قائمة الفحص المعتمدة للقالب (Checklist Items Manager)</h2>
-                        <p class="text-[11px] text-slate-500">حدد بنود الفحص المعتمدة التي ستظهر وتُطبع في الشهادة لهذا القالب</p>
+                        <h2 class="font-bold text-slate-800 text-xs sm:text-sm">{{ __('قائمة الفحص المعتمدة للقالب (Checklist Items Manager)') }}</h2>
+                        <p class="text-[11px] text-slate-500">{{ __('حدد بنود الفحص المعتمدة التي ستظهر وتُطبع في الشهادة لهذا القالب') }}</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
                     <button type="button" @click="addChecklistItem()" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#0E4DA4] text-xs font-bold transition flex items-center gap-1 border border-blue-200">
-                        <span>+ إضافة بند فحص</span>
+                        <span>{{ __('+ إضافة بند فحص') }}</span>
                     </button>
                 </div>
             </div>
@@ -296,11 +319,11 @@
                     <thead class="bg-slate-100 text-slate-700 sticky top-0 font-bold">
                         <tr>
                             <th class="p-2.5 w-10 text-center">#</th>
-                            <th class="p-2.5 w-1/4">التصنيف (Category)</th>
-                            <th class="p-2.5">بند الفحص وموضع الاختبار (Item / Question)</th>
-                            <th class="p-2.5 w-24 text-center">النتيجة الافتراضية</th>
-                            <th class="p-2.5 w-1/4">ملاحظات الحالة (Remarks)</th>
-                            <th class="p-2.5 w-10 text-center">حذف</th>
+                            <th class="p-2.5 w-1/4">{{ __('التصنيف (Category)') }}</th>
+                            <th class="p-2.5">{{ __('بند الفحص وموضع الاختبار (Item / Question)') }}</th>
+                            <th class="p-2.5 w-24 text-center">{{ __('النتيجة الافتراضية') }}</th>
+                            <th class="p-2.5 w-1/4">{{ __('ملاحظات الحالة (Remarks)') }}</th>
+                            <th class="p-2.5 w-10 text-center">{{ __('حذف') }}</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100 bg-white">
@@ -317,9 +340,9 @@
                                 </td>
                                 <td class="p-2 text-center">
                                     <select :name="`checklist_items[${idx}][status]`" x-model="item.status" class="px-2 py-1 rounded border border-slate-300 font-bold text-[11px]">
-                                        <option value="Pass">Pass (مطابق)</option>
-                                        <option value="Fail">Fail (معيب)</option>
-                                        <option value="N/A">N/A (غير منطبق)</option>
+                                        <option value="Pass">{{ __('Pass (مطابق)') }}</option>
+                                        <option value="Fail">{{ __('Fail (معيب)') }}</option>
+                                        <option value="N/A">{{ __('N/A (غير منطبق)') }}</option>
                                     </select>
                                 </td>
                                 <td class="p-2">
@@ -343,51 +366,51 @@
             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                 <div class="flex items-center gap-2.5">
                     <span class="w-6 h-6 rounded-lg bg-blue-50 text-[#0E4DA4] text-xs font-bold flex items-center justify-center">5</span>
-                    <h2 class="font-bold text-slate-800 text-xs sm:text-sm">نصوص الفحوصات المنفذة والملاحظات</h2>
+                    <h2 class="font-bold text-slate-800 text-xs sm:text-sm">{{ __('نصوص الفحوصات المنفذة والملاحظات') }}</h2>
                 </div>
             </div>
 
             <div class="space-y-3 text-xs">
                 <div>
-                    <label for="tests_carried_out" class="block font-bold text-slate-700 mb-1">الفحوصات والاختبارات المنفذة الافتراضية (Tests Carried Out)</label>
+                    <label for="tests_carried_out" class="block font-bold text-slate-700 mb-1">{{ __('الفحوصات والاختبارات المنفذة الافتراضية (Tests Carried Out)') }}</label>
                     <textarea name="tests_carried_out" id="tests_carried_out" rows="2"
                               class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#0E4DA4] outline-none font-en">{{ old('tests_carried_out', 'Visual Inspection, Function Test Were Carried Out and ACCEPTED.') }}</textarea>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label for="defect_identification" class="block font-bold text-slate-700 mb-1">تعيين العيوب الافتراضي (Defects)</label>
+                        <label for="defect_identification" class="block font-bold text-slate-700 mb-1">{{ __('تعيين العيوب الافتراضي (Defects)') }}</label>
                         <input type="text" name="defect_identification" id="defect_identification" value="{{ old('defect_identification', 'NONE') }}" 
                                class="w-full px-3 py-2 rounded-xl border border-slate-300 font-en outline-none">
                     </div>
                     <div>
-                        <label for="repair_particulars" class="block font-bold text-slate-700 mb-1">تفاصيل الإصلاحات الافتراضية (Repairs)</label>
+                        <label for="repair_particulars" class="block font-bold text-slate-700 mb-1">{{ __('تفاصيل الإصلاحات الافتراضية (Repairs)') }}</label>
                         <input type="text" name="repair_particulars" id="repair_particulars" value="{{ old('repair_particulars', 'NONE') }}" 
                                class="w-full px-3 py-2 rounded-xl border border-slate-300 font-en outline-none">
                     </div>
                 </div>
 
                 <div>
-                    <label for="notes" class="block font-bold text-slate-700 mb-1">ملاحظات داخلية للقالب (Internal Studio Notes)</label>
-                    <textarea name="notes" id="notes" rows="2" placeholder="ملاحظات توجيهية للفاحصين عند استخدام هذا القالب..."
+                    <label for="notes" class="block font-bold text-slate-700 mb-1">{{ __('ملاحظات داخلية للقالب (Internal Studio Notes)') }}</label>
+                    <textarea name="notes" id="notes" rows="2" placeholder="{{ __('ملاحظات توجيهية للفاحصين عند استخدام هذا القالب...') }}"
                               class="w-full px-3 py-2 rounded-xl border border-slate-300 outline-none">{{ old('notes') }}</textarea>
                 </div>
             </div>
         </div>
 
         <!-- Sticky Bottom Actions -->
-        <div class="sticky bottom-4 bg-slate-900/90 backdrop-blur-md text-white p-3.5 rounded-2xl flex items-center justify-between shadow-2xl z-30">
+        <div class="sticky bottom-3 bg-white/95 backdrop-blur-md border border-slate-200 text-slate-800 p-3 rounded-xl flex items-center justify-between shadow-lg z-30">
             <div class="flex items-center gap-2 text-xs">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>جاهز للحفظ والنشر في استوديو شهادات الفحص</span>
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span class="font-bold text-slate-700">{{ __('جاهز لحفظ القالب في الاستوديو') }}</span>
             </div>
             <div class="flex items-center gap-2">
-                <a href="{{ route('certificate-templates.index') }}" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition">
-                    إلغاء
+                <a href="{{ route('certificate-templates.index') }}" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-600 text-xs font-semibold transition">
+                    {{ __('إلغاء') }}
                 </a>
-                <button type="submit" class="px-5 py-2 rounded-xl bg-[#0E4DA4] hover:bg-blue-600 text-white text-xs font-bold transition flex items-center gap-2 shadow-sm">
-                    <span>حفظ القالب الآن</span>
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                <button type="submit" class="px-4 py-1.5 rounded-lg bg-[#0E4DA4] hover:bg-[#0a3a7d] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs">
+                    <span>{{ __('حفظ القالب') }}</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                 </button>
             </div>
         </div>
@@ -397,10 +420,52 @@
 
 <script>
 function certificateStudio(config) {
+    const rawSpecs = config.specs || [];
+    const tools = [];
+    const customSpecs = [];
+
+    rawSpecs.forEach(item => {
+        if (item.type === 'spec') {
+            customSpecs.push(item);
+        } else {
+            tools.push(item);
+        }
+    });
+
     return {
         type: config.type || 'crane',
-        specs: config.specs || [],
+        specs: tools,
+        customFields: customSpecs,
+        showAllFields: false,
+        fields: {
+            swl: true,
+            reference_standard: true,
+            safety_factor: true,
+            capacity: true,
+            manufacturer: true,
+            model: true,
+            dimensions: true,
+            length: true,
+        },
         checklist: config.checklist || [],
+
+        removeField(key) {
+            this.fields[key] = false;
+            const input = document.getElementById(key);
+            if (input) input.value = '';
+        },
+
+        addCustomField() {
+            this.customFields.push({
+                name: '',
+                type: 'spec',
+                value: ''
+            });
+        },
+
+        removeCustomField(index) {
+            this.customFields.splice(index, 1);
+        },
 
         addSpec() {
             this.specs.push({

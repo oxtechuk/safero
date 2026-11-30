@@ -13,7 +13,7 @@
         <div class="flex items-center gap-3">
             <a href="{{ route('certificates.index') }}" 
                class="p-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition"
-               title="الرجوع لسجل الشهادات">
+               title="{{ __('الرجوع لسجل الشهادات') }}">
                 <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
             </a>
             <div>
@@ -26,7 +26,7 @@
                     </h1>
                 </div>
                 <p class="text-xs text-slate-500">
-                    تم تحديد <span class="font-bold text-[#0E4DA4] font-mono">{{ $stickers->count() }}</span> شهادات مختلفة موزعة على <span class="font-bold text-emerald-700 font-mono">{{ $sheets->count() }}</span> صفحة A4 بنظام 2×2
+                    تم تحديد <span class="font-bold text-[#0E4DA4] font-mono">{{ $stickers->count() }}</span> {{ __('شهادات مختلفة موزعة على') }} <span class="font-bold text-emerald-700 font-mono">{{ $sheets->count() }}</span> صفحة A4 بنظام 2×2
                 </p>
             </div>
         </div>
@@ -41,14 +41,14 @@
                         :class="layout === 'a4_grid' ? 'bg-[#006837] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'"
                         class="px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5">
                     <span>📄</span>
-                    <span>ورقة A4 (4 استيكرات 2×2)</span>
+                    <span>{{ __('ورقة A4 (4 استيكرات 2×2)') }}</span>
                 </button>
                 <button type="button" 
                         @click="layout = 'single'"
                         :class="layout === 'single' ? 'bg-[#006837] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'"
                         class="px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5">
                     <span>🏷️</span>
-                    <span>فردي متتالي</span>
+                    <span>{{ __('فردي متتالي') }}</span>
                 </button>
             </div>
 
@@ -56,7 +56,7 @@
             <button type="button" onclick="window.print()" 
                     class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#006837] to-[#15803d] hover:from-[#00502a] hover:to-[#166534] text-white text-xs sm:text-sm font-extrabold transition flex items-center gap-2 shadow-md hover:shadow-lg cursor-pointer active:scale-95">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-                <span>طباعة جميع الصفحات (Print)</span>
+                <span>{{ __('طباعة جميع الصفحات (Print)') }}</span>
             </button>
         </div>
     </div>
@@ -66,7 +66,7 @@
         <div class="flex items-center gap-2">
             <span class="text-base">💡</span>
             <span>
-                كل كارت يحتوي تلقائياً على <strong>بيانات الشهادة المحددة، كود المعدة الفعلي، وكود QR الخاص بها</strong> للتحقق الفوري.
+                كل كارت يحتوي تلقائياً على <strong>{{ __('بيانات الشهادة المحددة، كود المعدة الفعلي، وكود QR الخاص بها') }}</strong> للتحقق الفوري.
                 مقسم بنظام 4 استيكرات في ورقة A4 واحدة (2×2) مع خطوط قص واضحة.
             </span>
         </div>

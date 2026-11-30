@@ -36,7 +36,7 @@ return new class extends Migration
             Schema::table('invoices', function (Blueprint $table) {
                 $table->index('invoice_date', 'inv_date_idx');
                 $table->index('due_date', 'inv_due_date_idx');
-                $table->index('status', 'inv_status_idx');
+                $table->index('payment_status', 'inv_status_idx');
             });
         }
 

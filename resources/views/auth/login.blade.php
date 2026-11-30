@@ -290,7 +290,7 @@
                     <img src="{{ asset('branding/safero_logo.jpg') }}" alt="Safero Logo" class="brand-logo">
                     <div class="brand-title">SAFERO SERVICES</div>
                     <div class="brand-sub">Services &amp; Consultations</div>
-                    <span class="sr-only">تسجيل الدخول للنظام</span>
+                    <span class="sr-only">{{ __('تسجيل الدخول للنظام') }}</span>
                 </div>
 
                 <!-- Error Notice Box (Matching Screenshot Pink Style) -->

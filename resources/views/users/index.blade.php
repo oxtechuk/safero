@@ -132,7 +132,7 @@
                                             {{ $user->name }}
                                         </a>
                                         @if($user->signature_path)
-                                            <span class="inline-flex items-center gap-0.5 text-[9.5px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200" title="يوجد توقيع معتمد للمهندس">
+                                            <span class="inline-flex items-center gap-0.5 text-[9.5px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200" title="{{ __('يوجد توقيع معتمد للمهندس') }}">
                                                 ✍️ توقيع معتمد
                                             </span>
                                         @endif
@@ -160,7 +160,7 @@
                                     @if($user->isAdmin())
                                         <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold bg-purple-100 text-[#714B67] border border-purple-200">
                                             <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                                            <span>مسؤول نظام (Super Admin)</span>
+                                            <span>{{ __('مسؤول نظام (Super Admin)') }}</span>
                                         </span>
                                     @else
                                         @php $role = $user->roles->first(); @endphp
@@ -177,7 +177,7 @@
                                             {{ $user->isAdmin() ? 'Full Access' : $user->allPermissions()->count() . ' صلاحيات' }}
                                         </span>
                                         @if($user->directPermissions->count() > 0)
-                                            <span class="text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.2 rounded font-bold" title="صلاحيات استثنائية مخصصة مباشرة">
+                                            <span class="text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.2 rounded font-bold" title="{{ __('صلاحيات استثنائية مخصصة مباشرة') }}">
                                                 +{{ $user->directPermissions->count() }} مخصصة
                                             </span>
                                         @endif
@@ -194,7 +194,7 @@
                                     @else
                                         <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-50 text-red-600">
                                             <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
-                                            <span>معطل</span>
+                                            <span>{{ __('معطل') }}</span>
                                         </span>
                                     @endif
                                 </td>
@@ -209,7 +209,7 @@
                                     <div class="flex items-center justify-center gap-1">
                                         <a href="{{ route('users.edit', $user) }}" 
                                            class="p-1 rounded text-slate-400 hover:text-[#714B67] hover:bg-purple-50 transition" 
-                                           title="تعديل الحساب والصلاحيات">
+                                           title="{{ __('تعديل الحساب والصلاحيات') }}">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
                                         </a>
 
@@ -229,7 +229,7 @@
                                                 @method('DELETE')
                                                 <button type="submit" 
                                                         class="p-1 rounded text-slate-400 hover:text-red-600 hover:bg-red-50 transition" 
-                                                        title="حذف المستخدم">
+                                                        title="{{ __('حذف المستخدم') }}">
                                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                                                 </button>
                                             </form>
@@ -242,8 +242,8 @@
                                 <td colspan="8" class="text-center py-12 text-slate-400">
                                     <div class="max-w-xs mx-auto space-y-2">
                                         <svg class="w-10 h-10 mx-auto text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
-                                        <p class="font-bold text-slate-700">لا يوجد مستخدمون مطابقون لبحثك</p>
-                                        <p class="text-xs text-slate-400">جرب تعديل معايير البحث أو إضافة مستخدم جديد.</p>
+                                        <p class="font-bold text-slate-700">{{ __('لا يوجد مستخدمون مطابقون لبحثك') }}</p>
+                                        <p class="text-xs text-slate-400">{{ __('جرب تعديل معايير البحث أو إضافة مستخدم جديد.') }}</p>
                                     </div>
                                 </td>
                             </tr>
@@ -306,14 +306,14 @@
                                 {{ $user->primaryRoleName() }}
                             </span>
                             @if($user->signature_path)
-                                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200" title="يوجد توقيع معتمد">
+                                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200" title="{{ __('يوجد توقيع معتمد') }}">
                                     ✍️ توقيع
                                 </span>
                             @endif
                         </div>
 
                         <a href="{{ route('users.edit', $user) }}" class="text-xs font-bold text-[#714B67] hover:underline flex items-center gap-1">
-                            <span>تعديل الصلاحيات</span>
+                            <span>{{ __('تعديل الصلاحيات') }}</span>
                             <svg class="w-3 h-3 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                         </a>
                     </div>

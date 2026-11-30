@@ -30,7 +30,7 @@
    
 
     <!-- Main Edit Form -->
-    <form method="POST" action="{{ route('certificates.update', $certificate) }}" id="certEditForm" class="space-y-4">
+    <form method="POST" action="{{ route('certificates.update', $certificate) }}" id="certEditForm" enctype="multipart/form-data" class="space-y-4">
         @csrf
         @method('PUT')
         <input type="hidden" name="equipment_type" value="{{ $type }}">
@@ -111,11 +111,11 @@
                 <div class="space-y-3 text-xs">
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div class="sm:col-span-2">
-                            <label for="equipment_description" class="block font-bold text-slate-700 mb-1">وصف المعدة</label>
+                            <label for="equipment_description" class="block font-bold text-slate-700 mb-1">{{ __('وصف المعدة') }}</label>
                             <input type="text" name="equipment_description" id="equipment_description" value="{{ old('equipment_description', $certificate->equipment_description) }}" required class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-semibold outline-none">
                         </div>
                         <div>
-                            <label for="manufacturer" class="block font-bold text-slate-700 mb-1">الشركة المصنعة</label>
+                            <label for="manufacturer" class="block font-bold text-slate-700 mb-1">{{ __('الشركة المصنعة') }}</label>
                             <input type="text" name="manufacturer" id="manufacturer" value="{{ old('manufacturer', $certificate->manufacturer) }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-en outline-none">
                         </div>
                     </div>
@@ -134,7 +134,7 @@
                             <input type="text" name="chassis_no" id="chassis_no" value="{{ old('chassis_no', $certificate->chassis_no) }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-en font-bold outline-none">
                         </div>
                         <div>
-                            <label for="date_of_manufacture" class="block font-bold text-slate-700 mb-1">سنة الصنع</label>
+                            <label for="date_of_manufacture" class="block font-bold text-slate-700 mb-1">{{ __('سنة الصنع') }}</label>
                             <input type="text" name="date_of_manufacture" id="date_of_manufacture" value="{{ old('date_of_manufacture', $certificate->date_of_manufacture) }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-en outline-none">
                         </div>
                     </div>
@@ -159,7 +159,7 @@
                     </div>
 
                     <div>
-                        <label for="test_point" class="block font-bold text-slate-700 mb-1">مواصفات ونقطة تجربة الحمل</label>
+                        <label for="test_point" class="block font-bold text-slate-700 mb-1">{{ __('مواصفات ونقطة تجربة الحمل') }}</label>
                         <input type="text" name="test_point" id="test_point" value="{{ old('test_point', $certificate->test_point) }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-en outline-none">
                     </div>
                 </div>
@@ -167,30 +167,30 @@
                 <div class="space-y-3 text-xs">
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div class="sm:col-span-2">
-                            <label for="equipment_description" class="block font-bold text-slate-700 mb-1">وصف المهمات</label>
+                            <label for="equipment_description" class="block font-bold text-slate-700 mb-1">{{ __('وصف المهمات') }}</label>
                             <input type="text" name="equipment_description" id="equipment_description" value="{{ old('equipment_description', $certificate->equipment_description) }}" required class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-semibold outline-none">
                         </div>
                         <div>
-                            <label for="manufacturer" class="block font-bold text-slate-700 mb-1">جهة التصنيع</label>
+                            <label for="manufacturer" class="block font-bold text-slate-700 mb-1">{{ __('جهة التصنيع') }}</label>
                             <input type="text" name="manufacturer" id="manufacturer" value="{{ old('manufacturer', $certificate->manufacturer) }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-en outline-none">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                         <div>
-                            <label for="safety_factor" class="block font-bold text-slate-700 mb-1">معامل الأمان</label>
+                            <label for="safety_factor" class="block font-bold text-slate-700 mb-1">{{ __('معامل الأمان') }}</label>
                             <input type="text" name="safety_factor" id="safety_factor" value="{{ old('safety_factor', $certificate->safety_factor) }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-en font-bold text-emerald-700 outline-none">
                         </div>
                         <div>
-                            <label for="length" class="block font-bold text-slate-700 mb-1">الطول</label>
+                            <label for="length" class="block font-bold text-slate-700 mb-1">{{ __('الطول') }}</label>
                             <input type="text" name="length" id="length" value="{{ old('length', $certificate->length) }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-en outline-none">
                         </div>
                         <div>
-                            <label for="quantity" class="block font-bold text-slate-700 mb-1">الكمية</label>
+                            <label for="quantity" class="block font-bold text-slate-700 mb-1">{{ __('الكمية') }}</label>
                             <input type="number" name="quantity" id="quantity" value="{{ old('quantity', $certificate->quantity) }}" min="1" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-en outline-none">
                         </div>
                         <div>
-                            <label for="equipment_id_range" class="block font-bold text-slate-700 mb-1">سيريال / كود المهمات</label>
+                            <label for="equipment_id_range" class="block font-bold text-slate-700 mb-1">{{ __('سيريال / كود المهمات') }}</label>
                             <input type="text" name="equipment_id_range" id="equipment_id_range" value="{{ old('equipment_id_range', $certificate->equipment_id_range) }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-en font-bold text-[#0E4DA4] outline-none">
                         </div>
                     </div>
@@ -199,26 +199,26 @@
                 <div class="space-y-3 text-xs">
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div class="sm:col-span-2">
-                            <label for="equipment_description" class="block font-bold text-slate-700 mb-1">وصف المعدة</label>
+                            <label for="equipment_description" class="block font-bold text-slate-700 mb-1">{{ __('وصف المعدة') }}</label>
                             <input type="text" name="equipment_description" id="equipment_description" value="{{ old('equipment_description', $certificate->equipment_description) }}" required class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-semibold outline-none">
                         </div>
                         <div>
-                            <label for="date_of_manufacture" class="block font-bold text-slate-700 mb-1">سنة الصنع</label>
+                            <label for="date_of_manufacture" class="block font-bold text-slate-700 mb-1">{{ __('سنة الصنع') }}</label>
                             <input type="text" name="date_of_manufacture" id="date_of_manufacture" value="{{ old('date_of_manufacture', $certificate->date_of_manufacture) }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-en outline-none">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
-                            <label for="dimensions" class="block font-bold text-slate-700 mb-1">الأبعاد (Dimensions)</label>
+                            <label for="dimensions" class="block font-bold text-slate-700 mb-1">{{ __('الأبعاد (Dimensions)') }}</label>
                             <input type="text" name="dimensions" id="dimensions" value="{{ old('dimensions', $certificate->dimensions) }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-en outline-none">
                         </div>
                         <div>
-                            <label for="quantity" class="block font-bold text-slate-700 mb-1">الكمية</label>
+                            <label for="quantity" class="block font-bold text-slate-700 mb-1">{{ __('الكمية') }}</label>
                             <input type="number" name="quantity" id="quantity" value="{{ old('quantity', $certificate->quantity) }}" min="1" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-en outline-none">
                         </div>
                         <div>
-                            <label for="equipment_id_range" class="block font-bold text-slate-700 mb-1">ترقيم المعدات</label>
+                            <label for="equipment_id_range" class="block font-bold text-slate-700 mb-1">{{ __('ترقيم المعدات') }}</label>
                             <input type="text" name="equipment_id_range" id="equipment_id_range" value="{{ old('equipment_id_range', $certificate->equipment_id_range) }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-en font-bold text-[#0E4DA4] outline-none">
                         </div>
                     </div>
@@ -232,7 +232,7 @@
                 <div class="flex items-center justify-between pb-2 border-b border-slate-100 flex-wrap gap-2">
                     <div class="flex items-center gap-2">
                         <span class="w-5 h-5 rounded bg-blue-50 text-[#0E4DA4] text-[11px] font-bold flex items-center justify-center">3</span>
-                        <h2 class="font-bold text-slate-800 text-xs">قائمة الفحص الهندسي للونش (28 نقطة)</h2>
+                        <h2 class="font-bold text-slate-800 text-xs">{{ __('قائمة الفحص الهندسي للونش (28 نقطة)') }}</h2>
                     </div>
                     <div class="flex items-center gap-3 flex-wrap">
                         <!-- Toggle for Include in Certificate -->
@@ -297,7 +297,7 @@
             <div class="flex items-center justify-between pb-2 border-b border-slate-100">
                 <div class="flex items-center gap-2">
                     <span class="w-5 h-5 rounded bg-blue-50 text-[#0E4DA4] text-[11px] font-bold flex items-center justify-center">{{ $type === 'crane' ? '4' : '3' }}</span>
-                    <h2 class="font-bold text-slate-800 text-xs">أسئلة الفحص والقرار الفني</h2>
+                    <h2 class="font-bold text-slate-800 text-xs">{{ __('أسئلة الفحص والقرار الفني') }}</h2>
                 </div>
                 <span class="text-[11px] text-slate-400 font-en">Statutory Findings</span>
             </div>
@@ -354,7 +354,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-1">
                 <div>
-                    <label for="defect_identification" class="block font-bold text-slate-700 mb-1">الأجزاء المعيبة</label>
+                    <label for="defect_identification" class="block font-bold text-slate-700 mb-1">{{ __('الأجزاء المعيبة') }}</label>
                     <input type="text" name="defect_identification" id="defect_identification" value="{{ old('defect_identification', $certificate->defect_identification) }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-en outline-none">
                 </div>
 
@@ -379,7 +379,7 @@
 
             <div class="p-3 rounded-lg border border-emerald-300 bg-emerald-50/50 flex items-center justify-between">
                 <div>
-                    <span class="block font-bold text-slate-900 text-xs">هل المعدة آمنة تماماً للتشغيل؟ (Safe to Operate)</span>
+                    <span class="block font-bold text-slate-900 text-xs">{{ __('هل المعدة آمنة تماماً للتشغيل؟ (Safe to Operate)') }}</span>
                 </div>
                 <div class="flex items-center gap-2 font-en text-xs font-bold">
                     <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-white border border-emerald-300 text-[#22A447] shadow-2xs">
@@ -391,6 +391,95 @@
                         <span>{{ __('NO (غير آمنة)') }}</span>
                     </label>
                 </div>
+            </div>
+        </div>
+
+        <!-- CARD 4.5: EQUIPMENT PHOTOS UPLOAD & PRINT OPTIONS -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs space-y-3"
+             x-data="{
+                previews: [],
+                photoError: '',
+                validateFiles(e) {
+                    this.photoError = '';
+                    this.previews = [];
+                    const files = Array.from(e.target.files || []);
+                    if (files.length > 10) {
+                        this.photoError = '{{ __('الحد الأقصى المسموح به هو 10 صور فقط.') }}';
+                        e.target.value = '';
+                        return;
+                    }
+                    const allowed = ['image/jpeg', 'image/png', 'image/jpg', 'image/webp'];
+                    for (const file of files) {
+                        if (!allowed.includes(file.type)) {
+                            this.photoError = '{{ __('يُسمح فقط برفع صور بصيغة JPG أو PNG أو WEBP.') }}';
+                            e.target.value = '';
+                            this.previews = [];
+                            return;
+                        }
+                        if (file.size > 4 * 1024 * 1024) {
+                            this.photoError = '{{ __('حجم كل صورة يجب ألا يتجاوز 4 ميجابايت.') }}';
+                            e.target.value = '';
+                            this.previews = [];
+                            return;
+                        }
+                        this.previews.push({ name: file.name, url: URL.createObjectURL(file) });
+                    }
+                }
+             }">
+            <div class="flex items-center justify-between pb-2 border-b border-slate-100 flex-wrap gap-2">
+                <div class="flex items-center gap-2">
+                    <h2 class="font-bold text-slate-800 text-xs">{{ __('صور المعدة الميدانية (اختياري - حتى 10 صور)') }}</h2>
+                </div>
+                <span class="text-[10px] text-slate-400 font-en">JPG, PNG, WEBP &bull; Max 4MB/photo</span>
+            </div>
+
+            @if(!empty($certificate->equipment_photos))
+                <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 pb-2">
+                    @foreach($certificate->equipment_photos as $photoPath)
+                        <label class="relative border border-slate-200 rounded-lg p-1 bg-slate-50 text-center cursor-pointer group">
+                            <img src="{{ asset(ltrim($photoPath, '/')) }}" class="w-full h-16 object-cover rounded">
+                            <span class="mt-1 inline-flex items-center gap-1 text-[10px] text-red-600 font-bold">
+                                <input type="checkbox" name="remove_photos[]" value="{{ $photoPath }}" class="rounded border-slate-300 text-red-600 w-3 h-3">
+                                {{ __('حذف') }}
+                            </span>
+                        </label>
+                    @endforeach
+                </div>
+            @endif
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start text-xs">
+                <div>
+                    <label for="equipment_photos" class="block font-bold text-slate-700 mb-1.5">{{ __('إضافة صور جديدة للمعدة:') }}</label>
+                    <input type="file" name="equipment_photos[]" id="equipment_photos" multiple accept="image/jpeg,image/png,image/jpg,image/webp"
+                           @change="validateFiles($event)"
+                           class="w-full text-xs text-slate-600 file:me-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-blue-50 file:text-[#0E4DA4] hover:file:bg-blue-100 border border-slate-200 rounded-lg p-1.5 cursor-pointer">
+                    <p x-show="photoError" x-text="photoError" class="text-red-600 font-bold text-[11px] mt-1"></p>
+                    @error('equipment_photos') <p class="text-red-600 font-bold text-[11px] mt-1">{{ $message }}</p> @enderror
+                    @error('equipment_photos.*') <p class="text-red-600 font-bold text-[11px] mt-1">{{ $message }}</p> @enderror
+                </div>
+
+                <div class="space-y-2 bg-slate-50 p-3 rounded-lg border border-slate-200/80">
+                    <span class="block text-[11px] font-bold text-slate-500 mb-1">{{ __('خيارات الطباعة (الافتراضي: لا تُطبع):') }}</span>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" name="print_photos_in_certificate" value="1" {{ old('print_photos_in_certificate', $certificate->print_photos_in_certificate) ? 'checked' : '' }}
+                               class="rounded border-slate-300 text-[#0E4DA4] focus:ring-[#0E4DA4] w-4 h-4 cursor-pointer">
+                        <span class="text-xs font-bold text-slate-700">{{ __('طباعة صور المعدة داخل الشهادة') }}</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" name="print_photos_in_invoice" value="1" {{ old('print_photos_in_invoice', $certificate->print_photos_in_invoice) ? 'checked' : '' }}
+                               class="rounded border-slate-300 text-[#006837] focus:ring-[#006837] w-4 h-4 cursor-pointer">
+                        <span class="text-xs font-bold text-slate-700">{{ __('طباعة صور المعدة في الفاتورة المرتبطة') }}</span>
+                    </label>
+                </div>
+            </div>
+
+            <div x-show="previews.length > 0" class="grid grid-cols-3 sm:grid-cols-6 gap-2 pt-2">
+                <template x-for="(img, idx) in previews" :key="idx">
+                    <div class="border border-slate-200 rounded-lg p-1 bg-slate-50 text-center">
+                        <img :src="img.url" class="w-full h-16 object-cover rounded">
+                        <span x-text="img.name" class="block text-[9px] text-slate-500 truncate mt-0.5"></span>
+                    </div>
+                </template>
             </div>
         </div>
 
@@ -448,7 +537,7 @@
                 </div>
 
                 <div>
-                    <label for="authenticator_name" class="block font-bold text-slate-700 mb-1">معتمد الشهادة</label>
+                    <label for="authenticator_name" class="block font-bold text-slate-700 mb-1">{{ __('معتمد الشهادة') }}</label>
                     <input type="text" name="authenticator_name" id="authenticator_name" value="{{ old('authenticator_name', $certificate->authenticator_name) }}" required class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-en outline-none">
                 </div>
 
@@ -457,7 +546,7 @@
                     <select name="status" id="status" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white outline-none">
                         <option value="issued" {{ old('status', $certificate->status) === 'issued' ? 'selected' : '' }}>{{ __('معتمدة ومصدرة (Issued)') }}</option>
                         <option value="draft" {{ old('status', $certificate->status) === 'draft' ? 'selected' : '' }}>{{ __('مسودة للمراجعة (Draft)') }}</option>
-                        <option value="revoked" {{ old('status', $certificate->status) === 'revoked' ? 'selected' : '' }}>ملغاة (Revoked)</option>
+                        <option value="revoked" {{ old('status', $certificate->status) === 'revoked' ? 'selected' : '' }}>{{ __('ملغاة (Revoked)') }}</option>
                     </select>
                 </div>
 
@@ -467,7 +556,7 @@
                     </a>
                     <button type="submit" class="px-5 py-1.5 rounded-lg bg-[#0E4DA4] hover:bg-[#0a3a7d] text-white font-bold shadow-xs transition flex items-center gap-1.5">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                        <span>حفظ التعديلات</span>
+                        <span>{{ __('حفظ التعديلات') }}</span>
                     </button>
                 </div>
             </div>

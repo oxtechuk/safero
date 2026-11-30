@@ -7,10 +7,13 @@ use App\Models\InspectionTask;
 use App\Models\Setting;
 use App\Models\User;
 use App\Services\GoogleSheetsSyncService;
+use App\Services\SystemBackupService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Throwable;
 
 class SettingController extends Controller
 {
@@ -23,6 +26,7 @@ class SettingController extends Controller
         $groupedSettings = Setting::getAllGrouped();
         $users = User::orderBy('id')->get();
         $userCount = $users->count();
+        $backups = (new SystemBackupService)->listBackups();
 
         // IsoOx 17/18 Menu Items definition (Image 1 Technical -> Menu Items)
         $menuItems = [
@@ -160,7 +164,7 @@ class SettingController extends Controller
             ],
         ];
 
-        return view('settings.index', compact('groupedSettings', 'activeTab', 'users', 'userCount', 'menuItems'));
+        return view('settings.index', compact('groupedSettings', 'activeTab', 'users', 'userCount', 'menuItems', 'backups'));
     }
 
     /**
@@ -388,5 +392,92 @@ class SettingController extends Controller
 
         return redirect()->route('settings.index', ['tab' => 'google_sheets'])
             ->with('error', 'فشل اختبار المزامنة: '.$result['message']);
+    }
+
+    /**
+     * Create a full or database-only system backup ZIP.
+     */
+    public function createBackup(Request $request, SystemBackupService $backupService): RedirectResponse
+    {
+        $validated = $request->validate([
+            'scope' => ['nullable', 'in:full,db_only'],
+        ]);
+
+        try {
+            $result = $backupService->createBackup($validated['scope'] ?? 'full');
+
+            return redirect()->route('settings.index', ['tab' => 'backup'])
+                ->with('success', 'تم إنشاء النسخة الاحتياطية بنجاح: '.$result['filename']);
+        } catch (Throwable $e) {
+            return redirect()->route('settings.index', ['tab' => 'backup'])
+                ->withErrors(['backup' => 'فشل إنشاء النسخة الاحتياطية: '.$e->getMessage()]);
+        }
+    }
+
+    /**
+     * Download a stored backup ZIP archive.
+     */
+    public function downloadBackup(string $filename, SystemBackupService $backupService): BinaryFileResponse|RedirectResponse
+    {
+        $path = $backupService->getBackupPath($filename);
+        if (! $path) {
+            return redirect()->route('settings.index', ['tab' => 'backup'])
+                ->withErrors(['backup' => 'ملف النسخة الاحتياطية غير موجود.']);
+        }
+
+        return response()->download($path, basename($path));
+    }
+
+    /**
+     * Restore the system from a stored backup or an uploaded ZIP file.
+     */
+    public function restoreBackup(Request $request, SystemBackupService $backupService): RedirectResponse
+    {
+        $request->validate([
+            'backup_file' => ['nullable', 'file', 'mimes:zip', 'max:204800'],
+            'existing_filename' => ['nullable', 'string', 'max:255'],
+        ]);
+
+        $tempPath = null;
+        try {
+            if ($request->hasFile('backup_file')) {
+                $uploaded = $request->file('backup_file');
+                $tempPath = storage_path('app/backups/tmp_restore_'.Str::uuid().'.zip');
+                $uploaded->move(dirname($tempPath), basename($tempPath));
+                $targetZip = $tempPath;
+            } elseif ($request->filled('existing_filename')) {
+                $targetZip = $backupService->getBackupPath((string) $request->input('existing_filename'));
+                if (! $targetZip) {
+                    return redirect()->route('settings.index', ['tab' => 'backup'])
+                        ->withErrors(['backup' => 'النسخة المحددة غير موجودة على السيرفر.']);
+                }
+            } else {
+                return redirect()->route('settings.index', ['tab' => 'backup'])
+                    ->withErrors(['backup' => 'يرجى اختيار نسخة محفوظة أو رفع ملف نسخة احتياطية (.zip).']);
+            }
+
+            $summary = $backupService->restoreFromZip($targetZip, true);
+
+            return redirect()->route('settings.index', ['tab' => 'backup'])
+                ->with('success', "تم الاسترداد الكامل بنجاح! (الملفات المستعادة: {$summary['restored_files']} | نسخة الأمان الاحتياطية: {$summary['safety_backup']})");
+        } catch (Throwable $e) {
+            return redirect()->route('settings.index', ['tab' => 'backup'])
+                ->withErrors(['backup' => 'فشل الاسترداد: '.$e->getMessage()]);
+        } finally {
+            if ($tempPath && file_exists($tempPath)) {
+                @unlink($tempPath);
+            }
+        }
+    }
+
+    /**
+     * Delete a stored backup file.
+     */
+    public function deleteBackup(string $filename, SystemBackupService $backupService): RedirectResponse
+    {
+        $deleted = $backupService->deleteBackup($filename);
+
+        return redirect()->route('settings.index', ['tab' => 'backup'])
+            ->with($deleted ? 'success' : 'error', $deleted ? 'تم حذف النسخة الاحتياطية بنجاح.' : 'تعذر حذف الملف.');
     }
 }

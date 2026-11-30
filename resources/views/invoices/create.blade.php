@@ -214,7 +214,7 @@
                     <!-- Subtotal -->
                     <div class="flex items-center justify-between text-xs font-bold text-slate-700">
                         <span>{{ __('المجموع الفرعي (Subtotal):') }}</span>
-                        <span class="font-mono text-sm" x-text="subtotal.toFixed(2) + ' ' + currencySymbol">0.00 ج.م</span>
+                        <span class="font-mono text-sm" x-text="subtotal.toFixed(2) + ' ' + currencySymbol">{{ __('0.00 ج.م') }}</span>
                     </div>
 
                     <!-- Discount Section (% or Fixed EGP) -->
@@ -249,7 +249,7 @@
                     <!-- Total Amount -->
                     <div class="pt-2 border-t border-slate-200 flex items-center justify-between text-sm font-black text-slate-900">
                         <span>{{ __('الإجمالي المطلوب (Total Amount):') }}</span>
-                        <span class="font-mono text-base text-[#0E4DA4]" x-text="totalAmount.toFixed(2) + ' ' + currencySymbol">0.00 ج.م</span>
+                        <span class="font-mono text-base text-[#0E4DA4]" x-text="totalAmount.toFixed(2) + ' ' + currencySymbol">{{ __('0.00 ج.م') }}</span>
                     </div>
 
                     <!-- Amount Paid (دفع كم) -->
@@ -273,7 +273,7 @@
                             <span class="text-xs font-bold text-slate-700 block">{{ __('المبلغ المتبقي (Balance Due):') }}</span>
                             <span class="text-base font-black font-mono" 
                                   :class="remainingBalance > 0 ? 'text-red-600' : 'text-emerald-600'"
-                                  x-text="remainingBalance.toFixed(2) + ' ' + currencySymbol">0.00 ج.م</span>
+                                  x-text="remainingBalance.toFixed(2) + ' ' + currencySymbol">{{ __('0.00 ج.م') }}</span>
                         </div>
 
                         <div>

@@ -231,6 +231,8 @@ class InvoiceController extends Controller
 
     public function destroy(Invoice $invoice): RedirectResponse
     {
+        abort_unless(auth()->user()?->isAdmin(), 403, __('حذف الفواتير متاح لمدير النظام فقط.'));
+
         $num = $invoice->invoice_number;
         $invoice->delete();
 

@@ -238,6 +238,8 @@ class TrainingCertificateController extends Controller
 
     public function destroy(TrainingCertificate $trainingCertificate): RedirectResponse
     {
+        abort_unless(auth()->user()?->hasPermissionTo('training.delete'), 403, __('غير مصرح لك بحذف شهادات التدريب.'));
+
         $trainingCertificate->delete();
 
         return redirect()->route('training-certificates.index')

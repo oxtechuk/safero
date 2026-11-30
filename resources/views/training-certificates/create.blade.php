@@ -139,7 +139,7 @@
                            id="trainee_name_input"
                            value="{{ old('trainee_name') }}"
                            :required="mode === 'single'"
-                           placeholder="مثال: Mohamed Mahmoud Mahran"
+                           placeholder="{{ __('مثال: Mohamed Mahmoud Mahran') }}"
                            class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#0E4DA4] focus:ring-2 focus:ring-[#0E4DA4]/20 outline-none text-xs sm:text-sm font-semibold">
                     <span class="text-[11px] text-slate-400 mt-0.5 block">{{ __('الاسم الذي سيظهر بالخط العريض في منتصف الشهادة') }}</span>
                 </div>
@@ -275,7 +275,7 @@
                            name="program_title" 
                            value="{{ old('program_title', 'Defensive Driving') }}"
                            required 
-                           placeholder="مثال: Rigging & Slinger Competence"
+                           placeholder="{{ __('مثال: Rigging & Slinger Competence') }}"
                            class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#0E4DA4] focus:ring-2 focus:ring-[#0E4DA4]/20 outline-none text-xs sm:text-sm font-bold">
                 </div>
 

@@ -24,8 +24,8 @@
         <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-6">
             <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
                 <div>
-                    <h3 class="text-sm font-extrabold text-slate-900">البيانات الأساسية للحساب (General Information)</h3>
-                    <p class="text-xs text-slate-500">تعديل معلومات الحساب الشخصية وبيانات التواصل.</p>
+                    <h3 class="text-sm font-extrabold text-slate-900">{{ __('البيانات الأساسية للحساب (General Information)') }}</h3>
+                    <p class="text-xs text-slate-500">{{ __('تعديل معلومات الحساب الشخصية وبيانات التواصل.') }}</p>
                 </div>
                 <div class="w-10 h-10 rounded-lg bg-[#714B67] text-white flex items-center justify-center font-bold text-base shadow-2xs font-en uppercase">
                     {{ mb_substr($user->name, 0, 1) }}
@@ -76,9 +76,9 @@
                            name="password" 
                            id="password" 
                            dir="ltr"
-                           placeholder="اتركه فارغاً للإبقاء على كلمة المرور الحالية" 
+                           placeholder="{{ __('اتركه فارغاً للإبقاء على كلمة المرور الحالية') }}" 
                            class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#714B67] focus:border-[#714B67] outline-hidden transition text-left">
-                    <span class="text-[10px] text-slate-400 mt-1 block">اتركه فارغاً ما لم ترغب في تعيين كلمة مرور جديدة.</span>
+                    <span class="text-[10px] text-slate-400 mt-1 block">{{ __('اتركه فارغاً ما لم ترغب في تعيين كلمة مرور جديدة.') }}</span>
                     @error('password')
                         <p class="text-red-600 text-[11px] mt-1">{{ $message }}</p>
                     @enderror
@@ -119,7 +119,7 @@
                                value="1" 
                                {{ old('is_active', $user->is_active ? '1' : '0') == '1' ? 'checked' : '' }}
                                class="rounded border-slate-300 text-[#714B67] focus:ring-[#714B67] w-4 h-4 cursor-pointer">
-                        <span class="text-xs font-bold text-slate-800">الحساب مفعل وجاهز للتشغيل والولوج الفوري (Active Account)</span>
+                        <span class="text-xs font-bold text-slate-800">{{ __('الحساب مفعل وجاهز للتشغيل والولوج الفوري (Active Account)') }}</span>
                     </label>
                 </div>
 
@@ -132,7 +132,7 @@
                            name="job_title_ar" 
                            id="job_title_ar" 
                            value="{{ old('job_title_ar', $user->job_title_ar) }}" 
-                           placeholder="مثال: فاحص معتمد للأوناش والروافع" 
+                           placeholder="{{ __('مثال: فاحص معتمد للأوناش والروافع') }}" 
                            class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#714B67] focus:border-[#714B67] outline-hidden transition">
                 </div>
 
@@ -172,7 +172,7 @@
                                 </span>
                                 <label class="flex items-center gap-1.5 text-xs text-red-600 hover:text-red-700 cursor-pointer pr-2 border-r border-slate-200">
                                     <input type="checkbox" name="remove_signature" value="1" x-model="removeSignature" class="rounded border-slate-300 text-red-600 focus:ring-red-500 w-3.5 h-3.5">
-                                    <span class="text-[11px] font-semibold">حذف التوقيع</span>
+                                    <span class="text-[11px] font-semibold">{{ __('حذف التوقيع') }}</span>
                                 </label>
                             </div>
                         @endif
@@ -190,7 +190,7 @@
                         <template x-if="signaturePreview">
                             <div class="flex items-center gap-3 p-1.5 bg-emerald-50 border border-emerald-200 rounded-lg">
                                 <img :src="signaturePreview" alt="معاينة التوقيع الجديد" class="h-10 max-w-[140px] object-contain">
-                                <span class="text-[11px] font-bold text-emerald-700">توقيع جديد جاهز للحفظ</span>
+                                <span class="text-[11px] font-bold text-emerald-700">{{ __('توقيع جديد جاهز للحفظ') }}</span>
                             </div>
                         </template>
                     </div>
@@ -206,11 +206,11 @@
         <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-4">
             <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
                 <div>
-                    <h3 class="text-sm font-extrabold text-slate-900">الدور الوظيفي الرئيسي (Predefined System Role)</h3>
-                    <p class="text-xs text-slate-500">اختر دوراً قياسياً لتطبيق حزمة الصلاحيات القياسية تلقائياً، مع إمكانية التخصيص الإضافي أدناه.</p>
+                    <h3 class="text-sm font-extrabold text-slate-900">{{ __('الدور الوظيفي الرئيسي (Predefined System Role)') }}</h3>
+                    <p class="text-xs text-slate-500">{{ __('اختر دوراً قياسياً لتطبيق حزمة الصلاحيات القياسية تلقائياً، مع إمكانية التخصيص الإضافي أدناه.') }}</p>
                 </div>
                 <a href="{{ route('roles.index') }}" target="_blank" class="text-xs font-bold text-[#714B67] hover:underline flex items-center gap-1">
-                    <span>إدارة حزم الأدوار</span>
+                    <span>{{ __('إدارة حزم الأدوار') }}</span>
                     <svg class="w-3 h-3 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                 </a>
             </div>
@@ -241,8 +241,8 @@
         <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-6">
             <div class="border-b border-slate-100 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                    <h3 class="text-sm font-extrabold text-slate-900">مصفوفة الصلاحيات المتقدمة (Dynamic Permissions Matrix)</h3>
-                    <p class="text-xs text-slate-500">صلاحيات مخصصة مباشرة لهذا المستخدم (Direct Overrides). الصلاحيات المحددة تم تفعيلها للمستخدم.</p>
+                    <h3 class="text-sm font-extrabold text-slate-900">{{ __('مصفوفة الصلاحيات المتقدمة (Dynamic Permissions Matrix)') }}</h3>
+                    <p class="text-xs text-slate-500">{{ __('صلاحيات مخصصة مباشرة لهذا المستخدم (Direct Overrides). الصلاحيات المحددة تم تفعيلها للمستخدم.') }}</p>
                 </div>
                 <div class="flex items-center gap-2 text-xs">
                     <span class="text-slate-400 text-[11px]">المديولات المكتشفة: {{ count($matrix) }} مديول</span>
@@ -274,7 +274,7 @@
                                 <button type="button" 
                                         @click="toggleModule('{{ $moduleKey }}', true)" 
                                         class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition">
-                                    تحديد الكل
+                                    {{ __('تحديد الكل') }}
                                 </button>
                                 <button type="button" 
                                         @click="toggleModule('{{ $moduleKey }}', false)" 

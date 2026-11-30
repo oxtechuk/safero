@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>التحقق من شهادة الفحص - Safero Services</title>
+    <title>{{ __('التحقق من شهادة الفحص - Safero Services') }}</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +31,7 @@
                 <img src="{{ asset('branding/safero_logo.jpg') }}" alt="Safero Logo" class="h-14 w-auto mx-auto object-contain">
             </div>
             <h1 class="text-lg font-black text-[#0E4DA4] font-en tracking-wider">SAFERO SERVICES &amp; CONSULTATIONS</h1>
-            <p class="text-xs text-slate-500 font-medium">بوابة التحقق الإلكتروني الرسمي من شهادات وتقارير الفحص</p>
+            <p class="text-xs text-slate-500 font-medium">{{ __('بوابة التحقق الإلكتروني الرسمي من شهادات وتقارير الفحص') }}</p>
         </div>
 
         <!-- Verification Result Card -->
@@ -48,7 +48,7 @@
                     <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold font-en uppercase tracking-wider mb-1">
                         OFFICIALLY VERIFIED &amp; APPROVED
                     </span>
-                    <h2 class="text-xl sm:text-2xl font-black">شهادة فحص معتمدة وسارية</h2>
+                    <h2 class="text-xl sm:text-2xl font-black">{{ __('شهادة فحص معتمدة وسارية') }}</h2>
                     <p class="text-xs text-emerald-100 mt-1">
                         تم التحقق من صحة هذه الشهادة ومطابقتها للسجلات الرقمية الرسمية لشركة سافيرو
                     </p>
@@ -60,7 +60,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
                     </div>
-                    <h2 class="text-xl sm:text-2xl font-black">شهادة فحص منتهية الصلاحية</h2>
+                    <h2 class="text-xl sm:text-2xl font-black">{{ __('شهادة فحص منتهية الصلاحية') }}</h2>
                     <p class="text-xs text-amber-100 mt-1">
                         هذه الشهادة مسجلة ولكن تجاوزت موعد الفحص الدوري القادم (Due for Re-examination)
                     </p>
@@ -72,7 +72,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
                         </svg>
                     </div>
-                    <h2 class="text-xl sm:text-2xl font-black">المعدة غير مصرح بتشغيلها</h2>
+                    <h2 class="text-xl sm:text-2xl font-black">{{ __('المعدة غير مصرح بتشغيلها') }}</h2>
                     <p class="text-xs text-red-100 mt-1">
                         الشهادة مسجلة كغير آمنة للتشغيل أو ملغاة
                     </p>
@@ -97,17 +97,17 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                     <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/60">
-                        <span class="text-slate-400 block mb-1">اسم العميل (Customer)</span>
+                        <span class="text-slate-400 block mb-1">{{ __('اسم العميل (Customer)') }}</span>
                         <span class="font-bold text-slate-900 text-sm block">{{ $certificate->customer?->name }}</span>
                     </div>
 
                     <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/60">
-                        <span class="text-slate-400 block mb-1">موقع الفحص (Address)</span>
+                        <span class="text-slate-400 block mb-1">{{ __('موقع الفحص (Address)') }}</span>
                         <span class="font-bold text-slate-900 text-sm block">{{ $certificate->examination_address }}</span>
                     </div>
 
                     <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/60">
-                        <span class="text-slate-400 block mb-1">المعدة المفحوصة (Equipment)</span>
+                        <span class="text-slate-400 block mb-1">{{ __('المعدة المفحوصة (Equipment)') }}</span>
                         <span class="font-bold text-slate-900 text-sm block">{{ $certificate->equipment_description }}</span>
                         @if($certificate->equipment_type === 'crane')
                             <span class="text-[11px] text-[#0E4DA4] font-en block mt-0.5">Model: {{ $certificate->model ?? '—' }} &bull; Chassis: {{ $certificate->chassis_no ?? '—' }} &bull; Hook: {{ $certificate->hook_block ?? '—' }}</span>
@@ -119,27 +119,27 @@
                     </div>
 
                     <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/60">
-                        <span class="text-slate-400 block mb-1">الحمل الآمن للتشغيل (SWL)</span>
+                        <span class="text-slate-400 block mb-1">{{ __('الحمل الآمن للتشغيل (SWL)') }}</span>
                         <span class="font-black text-[#0E4DA4] text-base block font-en">{{ $certificate->swl }}</span>
                     </div>
 
                     <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/60">
-                        <span class="text-slate-400 block mb-1">تاريخ الفحص الشامل (Exam Date)</span>
+                        <span class="text-slate-400 block mb-1">{{ __('تاريخ الفحص الشامل (Exam Date)') }}</span>
                         <span class="font-bold text-slate-800 text-sm block font-en">{{ $certificate->thorough_examination_date->format('d/m/Y') }}</span>
                     </div>
 
                     <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/60">
-                        <span class="text-slate-400 block mb-1">تاريخ الاستحقاق القادم (Due Date)</span>
+                        <span class="text-slate-400 block mb-1">{{ __('تاريخ الاستحقاق القادم (Due Date)') }}</span>
                         <span class="font-bold text-slate-800 text-sm block font-en">{{ $certificate->next_examination_due_date->format('d/m/Y') }}</span>
                     </div>
 
                     <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/60">
-                        <span class="text-slate-400 block mb-1">المواصفة المرجعية (Standard)</span>
+                        <span class="text-slate-400 block mb-1">{{ __('المواصفة المرجعية (Standard)') }}</span>
                         <span class="font-bold text-slate-800 text-sm block font-en">{{ $certificate->reference_standard }}</span>
                     </div>
 
                     <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/60">
-                        <span class="text-slate-400 block mb-1">القرار الفني للسلامة</span>
+                        <span class="text-slate-400 block mb-1">{{ __('القرار الفني للسلامة') }}</span>
                         <span class="font-bold {{ $certificate->is_safe_to_operate ? 'text-[#22A447]' : 'text-red-600' }} text-sm block">
                             {{ $certificate->is_safe_to_operate ? 'آمنة للتشغيل (Safe to Operate)' : 'غير آمنة للتشغيل' }}
                         </span>
@@ -149,11 +149,11 @@
                 <!-- Signatures & Authority -->
                 <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between text-xs gap-3">
                     <div>
-                        <span class="text-slate-400 block">مهندس الفحص:</span>
+                        <span class="text-slate-400 block">{{ __('مهندس الفحص:') }}</span>
                         <span class="font-bold text-slate-800 font-en">{{ $certificate->issuer_name }}</span>
                     </div>
                     <div>
-                        <span class="text-slate-400 block">معتمد الشهادة:</span>
+                        <span class="text-slate-400 block">{{ __('معتمد الشهادة:') }}</span>
                         <span class="font-bold text-slate-800 font-en">{{ $certificate->authenticator_name }}</span>
                     </div>
                     <div class="shrink-0">
@@ -170,7 +170,7 @@
                        target="_blank"
                        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-[#0E4DA4] hover:bg-[#0a3a7d] text-white font-bold text-sm shadow-lg shadow-[#0E4DA4]/25 transition">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                        <span>تحميل النسخة الرسمية المعتمدة (PDF)</span>
+                        <span>{{ __('تحميل النسخة الرسمية المعتمدة (PDF)') }}</span>
                     </a>
                 </div>
 
@@ -180,7 +180,7 @@
 
         <!-- Footer Info -->
         <div class="text-center text-xs text-slate-400 space-y-1">
-            <p>شركة سافيرو للخدمات والاستشارات (Safero Services &amp; Consultations)</p>
+            <p>{{ __('شركة سافيرو للخدمات والاستشارات (Safero Services &amp; Consultations)') }}</p>
             <p class="font-en">Website: <a href="https://safero-eg.com" target="_blank" class="text-[#0E4DA4] hover:underline">safero-eg.com</a></p>
         </div>
 

@@ -97,62 +97,62 @@
                     
                     <!-- Back to Apps Launcher Button (IsoOx Return Pattern) -->
                     <a href="{{ route('apps') }}" 
-                       class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100/90 hover:bg-slate-200 text-slate-700 hover:text-slate-900 border border-slate-200 transition-all duration-150 shadow-2xs group" 
+                       class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100/90 hover:bg-slate-200 text-slate-700 hover:text-slate-900 border border-slate-200 transition-all duration-150 shadow-2xs group shrink-0 whitespace-nowrap" 
                        title="{{ __('الرجوع إلى شاشة التطبيقات الرئيسية (Apps Launcher)') }}">
-                        <svg class="w-4 h-4 text-slate-500 group-hover:text-slate-800 transition transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-3.5 h-3.5 text-slate-500 group-hover:text-slate-800 transition rtl:rotate-0 ltr:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
                         </svg>
-                        <img src="{{ asset('branding/odoo-icons/apps.svg') }}" class="w-4 h-4 object-contain shrink-0" alt="Apps">
-                        <span class="text-xs font-bold text-slate-700 group-hover:text-slate-900 hidden md:inline">{{ __('الرئيسية') }}</span>
+                        <img src="{{ asset(ltrim(setting('app_icon_path') ?: 'branding/odoo-icons/apps.svg', '/')) }}" class="w-4 h-4 object-contain shrink-0 rounded" alt="Apps">
+                        <span class="text-[11px] font-bold text-slate-700 group-hover:text-slate-900 hidden xl:inline whitespace-nowrap">{{ __('الرئيسية') }}</span>
                     </a>
 
                     <!-- Current Active Module Brand / Icon -->
-                    <div class="flex items-center gap-2 pr-2 border-r border-slate-200">
+                    <div class="flex items-center gap-1.5 px-2 border-e border-slate-200 shrink-0 whitespace-nowrap">
                         @if(request()->routeIs('settings.*'))
                             <div class="w-6 h-6 rounded bg-purple-50 text-white flex items-center justify-center p-0.5 shadow-2xs border border-purple-200">
                                 <img src="{{ asset('branding/odoo-icons/settings.svg') }}" class="w-4 h-4 object-contain" alt="Settings">
                             </div>
-                            <span class="text-xs sm:text-sm font-extrabold text-slate-900 tracking-tight">{{ __('الإعدادات') }}</span>
+                            <span class="text-xs font-extrabold text-slate-900 tracking-tight whitespace-nowrap">{{ __('الإعدادات') }}</span>
                         @elseif(request()->routeIs('inspections.*'))
                             <div class="w-6 h-6 rounded bg-emerald-50 text-white flex items-center justify-center p-0.5 shadow-2xs border border-emerald-200">
                                 <img src="{{ asset('branding/odoo-icons/survey.svg') }}" class="w-4 h-4 object-contain" alt="Field Inspections">
                             </div>
-                            <span class="text-xs sm:text-sm font-extrabold text-slate-900 tracking-tight">{{ __('بدء فحص ميداني') }}</span>
+                            <span class="text-xs font-extrabold text-slate-900 tracking-tight whitespace-nowrap">{{ __('بدء فحص ميداني') }}</span>
                         @elseif(request()->routeIs('invoices.*'))
                             <div class="w-6 h-6 rounded bg-blue-50 text-white flex items-center justify-center p-0.5 shadow-2xs border border-blue-200">
                                 <img src="{{ asset('branding/odoo-icons/account.svg') }}" class="w-4 h-4 object-contain" alt="Invoices">
                             </div>
-                            <span class="text-xs sm:text-sm font-extrabold text-slate-900 tracking-tight">{{ __('الفواتير والحسابات') }}</span>
+                            <span class="text-xs font-extrabold text-slate-900 tracking-tight whitespace-nowrap">{{ __('الفواتير والحسابات') }}</span>
                         @elseif(request()->routeIs('reports.*'))
                             <div class="w-6 h-6 rounded bg-amber-50 text-white flex items-center justify-center p-0.5 shadow-2xs border border-amber-200">
                                 <img src="{{ asset('branding/odoo-icons/point_of_sale.svg') }}" class="w-4 h-4 object-contain" alt="Reports">
                             </div>
-                            <span class="text-xs sm:text-sm font-extrabold text-slate-900 tracking-tight">{{ __('تقارير الأرباح') }}</span>
+                            <span class="text-xs font-extrabold text-slate-900 tracking-tight whitespace-nowrap">{{ __('تقارير الأرباح') }}</span>
                         @elseif(request()->routeIs('training-certificates.*') || request()->routeIs('trainees.*'))
                             <div class="w-6 h-6 rounded bg-emerald-50 text-white flex items-center justify-center p-0.5 shadow-2xs border border-emerald-200">
                                 <img src="{{ asset('branding/odoo-icons/industry_certification.svg') }}" class="w-4 h-4 object-contain" alt="Training">
                             </div>
-                            <span class="text-xs sm:text-sm font-extrabold text-slate-900 tracking-tight">{{ __('شهادات التدريب') }}</span>
+                            <span class="text-xs font-extrabold text-slate-900 tracking-tight whitespace-nowrap">{{ __('شهادات التدريب') }}</span>
                         @elseif(request()->routeIs('certificates.*') || request()->routeIs('certificate-templates.*'))
                             <div class="w-6 h-6 rounded bg-blue-50 text-white flex items-center justify-center p-0.5 shadow-2xs border border-blue-200">
                                 <img src="{{ asset('branding/odoo-icons/quality_control.svg') }}" class="w-4 h-4 object-contain" alt="Inspection">
                             </div>
-                            <span class="text-xs sm:text-sm font-extrabold text-slate-900 tracking-tight">{{ __('شهادات الفحص') }}</span>
+                            <span class="text-xs font-extrabold text-slate-900 tracking-tight whitespace-nowrap">{{ __('شهادات الفحص') }}</span>
                         @elseif(request()->routeIs('customers.*'))
                             <div class="w-6 h-6 rounded bg-amber-50 text-white flex items-center justify-center p-0.5 shadow-2xs border border-amber-200">
                                 <img src="{{ asset('branding/odoo-icons/crm.svg') }}" class="w-4 h-4 object-contain" alt="Customers">
                             </div>
-                            <span class="text-xs sm:text-sm font-extrabold text-slate-900 tracking-tight">{{ __('العملاء') }}</span>
+                            <span class="text-xs font-extrabold text-slate-900 tracking-tight whitespace-nowrap">{{ __('العملاء') }}</span>
                         @elseif(request()->routeIs('users.*') || request()->routeIs('roles.*'))
                             <div class="w-6 h-6 rounded bg-purple-50 text-white flex items-center justify-center p-0.5 shadow-2xs border border-purple-200">
                                 <img src="{{ asset('branding/odoo-icons/hr.svg') }}" class="w-4 h-4 object-contain" alt="Users">
                             </div>
-                            <span class="text-xs sm:text-sm font-extrabold text-slate-900 tracking-tight">{{ __('المستخدمون') }}</span>
+                            <span class="text-xs font-extrabold text-slate-900 tracking-tight whitespace-nowrap">{{ __('المستخدمون') }}</span>
                         @elseif(request()->routeIs('tasks.*'))
                             <div class="w-6 h-6 rounded bg-blue-50 text-white flex items-center justify-center p-0.5 shadow-2xs border border-blue-200">
                                 <img src="{{ asset('branding/odoo-icons/timer.svg') }}" class="w-4 h-4 object-contain" alt="Tasks">
                             </div>
-                            <span class="text-xs sm:text-sm font-extrabold text-slate-900 tracking-tight">{{ __('مهام الفحص') }}</span>
+                            <span class="text-xs font-extrabold text-slate-900 tracking-tight whitespace-nowrap">{{ __('مهام الفحص') }}</span>
                         @else
                             <img src="{{ asset(setting('logo_path', '/branding/safero_logo.jpg')) }}" alt="{{ setting('company_name_en', 'Safero') }}" class="h-5 w-auto object-contain">
                         @endif
@@ -178,22 +178,22 @@
                         @if(request()->routeIs('settings.*'))
                             <!-- IsoOx Enterprise Settings Sub-navigation Bar (Image 1 Exact Match) -->
                             <a href="{{ route('settings.index', ['tab' => 'general']) }}" 
-                               class="px-2.5 py-1.5 rounded text-xs font-bold transition flex items-center gap-1.5 {{ request('tab', 'general') === 'general' ? 'bg-purple-100 text-[#714B67]' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}">
+                               class="px-2 py-1 rounded text-[11px] font-bold transition flex items-center gap-1 whitespace-nowrap shrink-0 {{ request('tab', 'general') === 'general' ? 'bg-purple-100 text-[#714B67]' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}">
                                 <span>{{ __('الإعدادات العامة') }}</span>
                             </a>
 
                             <a href="{{ route('settings.index', ['tab' => 'users']) }}" 
-                               class="px-2.5 py-1.5 rounded text-xs font-bold transition flex items-center gap-1.5 {{ request('tab') === 'users' ? 'bg-purple-100 text-[#714B67]' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}">
+                               class="px-2 py-1 rounded text-[11px] font-bold transition flex items-center gap-1 whitespace-nowrap shrink-0 {{ request('tab') === 'users' ? 'bg-purple-100 text-[#714B67]' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}">
                                 <span>{{ __('المستخدمون') }}</span>
                             </a>
 
                             <a href="{{ route('settings.index', ['tab' => 'localization']) }}" 
-                               class="px-2.5 py-1.5 rounded text-xs font-bold transition flex items-center gap-1.5 {{ request('tab') === 'localization' ? 'bg-purple-100 text-[#714B67]' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}">
+                               class="px-2 py-1 rounded text-[11px] font-bold transition flex items-center gap-1 whitespace-nowrap shrink-0 {{ request('tab') === 'localization' ? 'bg-purple-100 text-[#714B67]' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}">
                                 <span>{{ __('اللغات والترجمة') }}</span>
                             </a>
 
                             <a href="{{ route('settings.index', ['tab' => 'google_sheets']) }}" 
-                               class="px-2.5 py-1.5 rounded text-xs font-bold transition flex items-center gap-1.5 {{ request('tab') === 'google_sheets' ? 'bg-emerald-100 text-emerald-800' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}">
+                               class="px-2 py-1 rounded text-[11px] font-bold transition flex items-center gap-1 whitespace-nowrap shrink-0 {{ request('tab') === 'google_sheets' ? 'bg-emerald-100 text-emerald-800' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}">
                                 <span class="w-2 h-2 rounded-full {{ setting('google_sheets_webhook_url') ? 'bg-emerald-500' : 'bg-slate-300' }}"></span>
                                 <span>{{ __('ربط Google Sheets') }}</span>
                             </a>
@@ -205,7 +205,7 @@
                                 
                                 <button type="button" 
                                         @click="activeMenu = (activeMenu === 'technical' ? null : 'technical')"
-                                        class="px-2.5 py-1.5 rounded text-xs font-bold transition flex items-center gap-1.5 {{ in_array(request('tab'), ['technical', 'saas']) ? 'bg-purple-100 text-[#714B67]' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}">
+                                        class="px-2 py-1 rounded text-[11px] font-bold transition flex items-center gap-1 whitespace-nowrap shrink-0 {{ in_array(request('tab'), ['technical', 'saas']) ? 'bg-purple-100 text-[#714B67]' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}">
                                     <span>{{ __('الخيارات التقنية (Technical)') }}</span>
                                     <svg class="w-3 h-3 text-slate-400 transition-transform duration-150" :class="{ 'rotate-180': activeMenu === 'technical' }" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                                 </button>
@@ -259,6 +259,66 @@
                         @else
                             <!-- Standard App Modules Navigation -->
 
+                            <!-- 0. Sales & Quotations Dropdown (Pipeline Stage 1 & 2: Requests & Quotes) -->
+                            <div class="relative py-2 -my-2 menu-item-group" 
+                                 @mouseenter="enter('sales')" 
+                                 @mouseleave="leave()">
+                                
+                                <button type="button" 
+                                        @click="activeMenu = (activeMenu === 'sales' ? null : 'sales')"
+                                        class="px-2 py-1 rounded text-[11px] font-bold transition flex items-center gap-1 whitespace-nowrap shrink-0 {{ request()->routeIs('quotations.*') || request()->routeIs('customer-requests.*') ? 'bg-slate-100 text-[#0E4DA4]' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}">
+                                    <span>{{ __('عروض الأسعار والطلبات') }}</span>
+                                    <svg class="w-3 h-3 text-slate-400 transition-transform duration-150" :class="{ 'rotate-180': activeMenu === 'sales' }" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                                </button>
+
+                                <div x-show="activeMenu === 'sales'" 
+                                     x-cloak
+                                     x-transition:enter="transition ease-out duration-100"
+                                     x-transition:enter-start="opacity-0 translate-y-1"
+                                     x-transition:enter-end="opacity-100 translate-y-0"
+                                     x-transition:leave="transition ease-in duration-75"
+                                     x-transition:leave-start="opacity-100 translate-y-0"
+                                     x-transition:leave-end="opacity-0 translate-y-1"
+                                     class="menu-popup-box absolute right-0 top-full pt-1 z-50 text-xs"
+                                     style="min-width: 270px; width: 270px;">
+                                    
+                                    <div class="w-68 bg-white border border-slate-200 rounded-lg shadow-2xl py-1.5 divide-y divide-slate-100" style="min-width: 270px; width: 270px;">
+                                        <!-- عروض الأسعار -->
+                                        <div class="py-1">
+                                            <div class="px-3 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+                                                {{ __('عروض الأسعار (Quotations)') }}
+                                            </div>
+                                            <a href="{{ route('quotations.create') }}" class="block px-3.5 py-1.5 hover:bg-blue-50 text-slate-700 hover:text-[#0E4DA4] transition font-bold {{ request()->routeIs('quotations.create') ? 'bg-blue-50/70 text-[#0E4DA4]' : '' }}">
+                                                {{ __('+ إنشاء عرض سعر جديد') }}
+                                            </a>
+                                            <a href="{{ route('quotations.index') }}" class="block px-3.5 py-1.5 hover:bg-slate-100/80 text-slate-700 hover:text-[#0E4DA4] transition {{ request()->routeIs('quotations.index') ? 'bg-blue-50/70 font-bold text-[#0E4DA4]' : '' }}">
+                                                {{ __('سجل عروض الأسعار') }}
+                                            </a>
+                                        </div>
+
+                                        <!-- طلبات العملاء -->
+                                        <div class="py-1">
+                                            <div class="px-3 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+                                                {{ __('طلبات العملاء (Customer Requests)') }}
+                                            </div>
+                                            <a href="{{ route('customer-requests.create') }}" class="block px-3.5 py-1.5 hover:bg-amber-50 text-slate-700 hover:text-amber-800 transition font-bold {{ request()->routeIs('customer-requests.create') ? 'bg-amber-50/70 text-amber-800' : '' }}">
+                                                {{ __('+ تسجيل طلب عميل جديد') }}
+                                            </a>
+                                            <a href="{{ route('customer-requests.index') }}" class="block px-3.5 py-1.5 hover:bg-slate-100/80 text-slate-700 hover:text-amber-800 transition {{ request()->routeIs('customer-requests.index') ? 'bg-amber-50/70 font-bold text-amber-800' : '' }}">
+                                                {{ __('سجل طلبات العملاء الواردة') }}
+                                            </a>
+                                        </div>
+
+                                        <!-- الربط مع أوامر الشغل -->
+                                        <div class="py-1 bg-slate-50/50">
+                                            <a href="{{ route('tasks.index') }}" class="block px-3.5 py-1.5 hover:bg-indigo-50 text-slate-700 hover:text-indigo-800 transition font-semibold">
+                                                {{ __('أوامر الشغل ومهام الفحص الميداني') }}
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
                             <!-- 1. Inspection Certificates Dropdown (Odoo Style Tree Menu) -->
                             <div class="relative py-2 -my-2 menu-item-group" 
                                  @mouseenter="enter('inspection')" 
@@ -266,7 +326,7 @@
                                 
                                 <button type="button" 
                                         @click="activeMenu = (activeMenu === 'inspection' ? null : 'inspection')"
-                                        class="px-2.5 py-1.5 rounded text-xs font-bold transition flex items-center gap-1.5 {{ (request()->routeIs('certificates.*') || request()->routeIs('certificate-templates.*')) && !request()->routeIs('certificates.verify.*') ? 'bg-slate-100 text-[#0E4DA4]' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}">
+                                        class="px-2 py-1 rounded text-[11px] font-bold transition flex items-center gap-1 whitespace-nowrap shrink-0 {{ (request()->routeIs('certificates.*') || request()->routeIs('certificate-templates.*')) && !request()->routeIs('certificates.verify.*') ? 'bg-slate-100 text-[#0E4DA4]' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}">
                                     <span>{{ __('شهادات الفحص') }}</span>
                                     <svg class="w-3 h-3 text-slate-400 transition-transform duration-150" :class="{ 'rotate-180': activeMenu === 'inspection' }" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                                 </button>
@@ -303,27 +363,7 @@
                                             </a>
                                         </div>
 
-                                        <!-- Tree Branch 1: نماذج الفحص المعتمدة -->
-                                        <div class="py-1">
-                                            <div class="px-3 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
-                                                {{ __('نماذج الفحص المعتمدة') }}
-                                            </div>
-                                            <a href="{{ route('certificates.create', ['type' => 'crane']) }}" 
-                                               class="flex flex-col px-3.5 py-2 hover:bg-[#E6F2FF] hover:text-[#0E4DA4] text-slate-700 transition group {{ (request()->routeIs('certificates.create') && request('type', 'crane') === 'crane') ? 'bg-blue-50/70 font-bold text-[#0E4DA4]' : '' }}">
-                                                <span class="font-bold text-xs group-hover:text-[#0E4DA4]">{{ __('فحص الأوناش والروافع') }}</span>
-                                                <span class="text-[10px] text-slate-400 font-en">Lifting Appliances (Cranes - LOLER)</span>
-                                            </a>
-                                            <a href="{{ route('certificates.create', ['type' => 'accessory']) }}" 
-                                               class="flex flex-col px-3.5 py-2 hover:bg-[#E6F2FF] hover:text-[#0E4DA4] text-slate-700 transition group {{ (request()->routeIs('certificates.create') && request('type') === 'accessory') ? 'bg-blue-50/70 font-bold text-[#0E4DA4]' : '' }}">
-                                                <span class="font-bold text-xs group-hover:text-[#0E4DA4]">{{ __('مهمات الرفع والحبال') }}</span>
-                                                <span class="text-[10px] text-slate-400 font-en">Lifting Accessories (Slings / Shackles)</span>
-                                            </a>
-                                            <a href="{{ route('certificates.create', ['type' => 'general']) }}" 
-                                               class="flex flex-col px-3.5 py-2 hover:bg-[#E6F2FF] hover:text-[#0E4DA4] text-slate-700 transition group {{ (request()->routeIs('certificates.create') && request('type') === 'general') ? 'bg-blue-50/70 font-bold text-[#0E4DA4]' : '' }}">
-                                                <span class="font-bold text-xs group-hover:text-[#0E4DA4]">{{ __('معدات عامة وباليتات') }}</span>
-                                                <span class="text-[10px] text-slate-400 font-en">General Cargo Units &amp; Pallets</span>
-                                            </a>
-                                        </div>
+                                        
 
                                         <!-- Tree Branch: ستوديو قوالب الفحص (Studio) -->
                                         <div class="py-1 bg-slate-50/50">
@@ -393,7 +433,7 @@
                                 
                                 <button type="button" 
                                         @click="activeMenu = (activeMenu === 'training' ? null : 'training')"
-                                        class="px-2.5 py-1.5 rounded text-xs font-bold transition flex items-center gap-1.5 {{ request()->routeIs('training-certificates.*') || request()->routeIs('trainees.*') ? 'bg-slate-100 text-[#006837]' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}">
+                                        class="px-2 py-1 rounded text-[11px] font-bold transition flex items-center gap-1 whitespace-nowrap shrink-0 {{ request()->routeIs('training-certificates.*') || request()->routeIs('trainees.*') ? 'bg-slate-100 text-[#006837]' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}">
                                     <span>{{ __('شهادات التدريب') }}</span>
                                     <svg class="w-3 h-3 text-slate-400 transition-transform duration-150" :class="{ 'rotate-180': activeMenu === 'training' }" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                                 </button>
@@ -447,7 +487,7 @@
                                 
                                 <button type="button" 
                                         @click="activeMenu = (activeMenu === 'customers' ? null : 'customers')"
-                                        class="px-2.5 py-1.5 rounded text-xs font-bold transition flex items-center gap-1.5 {{ request()->routeIs('customers.*') ? 'bg-slate-100 text-[#0E4DA4]' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}">
+                                        class="px-2 py-1 rounded text-[11px] font-bold transition flex items-center gap-1 whitespace-nowrap shrink-0 {{ request()->routeIs('customers.*') ? 'bg-slate-100 text-[#0E4DA4]' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}">
                                     <span>{{ __('العملاء') }}</span>
                                     <svg class="w-3 h-3 text-slate-400 transition-transform duration-150" :class="{ 'rotate-180': activeMenu === 'customers' }" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                                 </button>
@@ -484,7 +524,7 @@
                                 
                                 <button type="button" 
                                         @click="activeMenu = (activeMenu === 'invoices' ? null : 'invoices')"
-                                        class="px-2.5 py-1.5 rounded text-xs font-bold transition flex items-center gap-1.5 {{ request()->routeIs('invoices.*') ? 'bg-slate-100 text-[#006837]' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}">
+                                        class="px-2 py-1 rounded text-[11px] font-bold transition flex items-center gap-1 whitespace-nowrap shrink-0 {{ request()->routeIs('invoices.*') ? 'bg-slate-100 text-[#006837]' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}">
                                     <span>{{ __('الفواتير والحسابات') }}</span>
                                     <svg class="w-3 h-3 text-slate-400 transition-transform duration-150" :class="{ 'rotate-180': activeMenu === 'invoices' }" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                                 </button>
@@ -530,7 +570,7 @@
                                 
                                 <button type="button" 
                                         @click="activeMenu = (activeMenu === 'reporting' ? null : 'reporting')"
-                                        class="px-2.5 py-1.5 rounded text-xs font-bold transition flex items-center gap-1.5 {{ request()->routeIs('dashboard') || request()->routeIs('reports.*') ? 'bg-slate-100 text-amber-600' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}">
+                                        class="px-2 py-1 rounded text-[11px] font-bold transition flex items-center gap-1 whitespace-nowrap shrink-0 {{ request()->routeIs('dashboard') || request()->routeIs('reports.*') ? 'bg-slate-100 text-amber-600' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}">
                                     <span>{{ __('التقارير') }}</span>
                                     <svg class="w-3 h-3 text-slate-400 transition-transform duration-150" :class="{ 'rotate-180': activeMenu === 'reporting' }" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                                 </button>
@@ -566,6 +606,7 @@
                                 </div>
                             </div>
 
+                            @if(auth()->user()?->isAdmin())
                             <!-- 5. Configuration & Settings Dropdown -->
                             <div class="relative py-2 -my-2 menu-item-group" 
                                  @mouseenter="enter('settings')" 
@@ -590,6 +631,7 @@
                                      style="min-width: 288px; width: 288px;">
                                     
                                     <div class="w-72 bg-white border border-slate-200 rounded-lg shadow-2xl py-1.5 divide-y divide-slate-100" style="min-width: 288px; width: 288px;">
+                                        @if(auth()->user()?->isAdmin())
                                         <div class="py-1">
                                             <div class="px-3 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
                                                 {{ __('إعدادات النظام والشركة') }}
@@ -610,6 +652,7 @@
                                                 {{ __('منصة SaaS والمديولات (Architecture)') }}
                                             </a>
                                         </div>
+                                        @endif
                                         <div class="py-1">
                                             <div class="px-3 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
                                                 {{ __('أدوات المنظومة') }}
@@ -624,6 +667,7 @@
                                     </div>
                                 </div>
                             </div>
+                            @endif
 
                         @endif
 
@@ -632,7 +676,7 @@
                 </div>
 
                 <!-- Right Utilities (Exact Match to Image 1: Clock + Chat + Company + Avatar + Logout) -->
-                <div class="flex items-center gap-1.5 sm:gap-3">
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                     
                     <!-- Quick Tool 1: Chat / Communication Bubble -->
                     <button type="button" 
@@ -669,13 +713,13 @@
                     </div>
 
                     <!-- User Initials Box (Image 1 Plum Square / Rounded 'A Administrator') -->
-                    <div class="flex items-center gap-1.5 pr-1 sm:pr-2 border-r border-slate-200">
-                        <div class="w-7 h-7 rounded bg-[#714B67] text-white flex items-center justify-center font-bold text-xs shadow-2xs font-en uppercase" title="{{ Auth::user()->name ?? 'Administrator' }}">
+                    <div class="flex items-center gap-1.5 ps-1 sm:ps-2 border-s border-slate-200 shrink-0">
+                        <div class="w-6 h-6 rounded bg-[#714B67] text-white flex items-center justify-center font-bold text-[11px] shadow-2xs font-en uppercase shrink-0" title="{{ Auth::user()->name ?? 'Administrator' }}">
                             {{ mb_substr(Auth::user()->name ?? 'A', 0, 1) }}
                         </div>
 
-                        <div class="text-right hidden sm:block">
-                            <span class="block text-xs font-bold text-slate-800 leading-tight">{{ Auth::user()->name ?? 'Administrator' }}</span>
+                        <div class="hidden xl:block">
+                            <span class="block text-[11px] font-bold text-slate-800 leading-tight whitespace-nowrap">{{ Auth::user()->name ?? 'Administrator' }}</span>
                         </div>
 
                         <!-- Logout Button -->
@@ -782,6 +826,7 @@
                         <svg class="w-4 h-4 text-[#0E4DA4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                         <span>{{ __('إنشاء فاتورة') }}</span>
                     </a>
+                    @if(auth()->user()?->isAdmin())
                     <a href="{{ route('reports.index') }}" class="p-2.5 rounded-xl bg-white border border-slate-200/90 text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition flex items-center gap-2 shadow-2xs">
                         <img src="{{ asset('branding/IsoOx-icons/point_of_sale.svg') }}" class="w-4 h-4">
                         <span>{{ __('تقرير الأرباح') }}</span>
@@ -790,6 +835,7 @@
                         <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
                         <span>{{ __('المصروفات') }}</span>
                     </a>
+                    @endif
                     <a href="{{ route('customers.index') }}" class="p-2.5 rounded-xl bg-white border border-slate-200/90 text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition flex items-center gap-2 shadow-2xs">
                         <img src="{{ asset('branding/IsoOx-icons/crm.svg') }}" class="w-4 h-4">
                         <span>{{ __('دليل العملاء') }}</span>
@@ -797,6 +843,7 @@
                 </div>
             </div>
 
+            @if(auth()->user()?->isAdmin())
             <!-- Section 3: الإعدادات وتثبيت التطبيق -->
             <div class="pt-2 border-t border-slate-100 space-y-1.5">
                 <div class="font-bold text-slate-400 uppercase text-[10px] tracking-wider">{{ __('الإعدادات') }}</div>
@@ -811,6 +858,7 @@
                     </a>
                 </div>
             </div>
+            @endif
         </div>
     </header>
 
@@ -867,32 +915,32 @@
         <div class="print:hidden no-print bg-white border-b border-slate-200 shadow-2xs">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-between h-10 gap-3 text-xs">
-                    <div class="flex items-center gap-1.5 overflow-x-auto py-1">
+                    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar scrollbar-none flex-nowrap py-1">
                         <a href="{{ route('training-certificates.index') }}" 
-                           class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md font-bold transition {{ (request()->routeIs('training-certificates.index') && !request('status')) ? 'bg-emerald-50 text-[#006837] border border-emerald-200/80 shadow-2xs' : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100' }}">
+                           class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md font-bold transition shrink-0 whitespace-nowrap {{ (request()->routeIs('training-certificates.index') && !request('status')) ? 'bg-emerald-50 text-[#006837] border border-emerald-200/80 shadow-2xs' : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100' }}">
                             <svg class="w-3.5 h-3.5 text-[#006837]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
                             <span>{{ __('سجل شهادات التدريب') }}</span>
                         </a>
 
-                        <span class="text-slate-300">|</span>
+                        <span class="text-slate-300 shrink-0">|</span>
 
                         <a href="{{ route('training-certificates.create') }}" 
-                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition {{ request()->routeIs('training-certificates.create') ? 'bg-[#006837] text-white font-bold shadow-xs' : 'text-slate-700 hover:text-[#006837] hover:bg-emerald-50/70' }}">
+                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition shrink-0 whitespace-nowrap {{ request()->routeIs('training-certificates.create') ? 'bg-[#006837] text-white font-bold shadow-xs' : 'text-slate-700 hover:text-[#006837] hover:bg-emerald-50/70' }}">
                             <span>{{ __('إصدار شهادة تدريب') }}</span>
                         </a>
 
                         <a href="{{ route('trainees.index') }}" 
-                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition {{ request()->routeIs('trainees.index') ? 'bg-[#006837] text-white font-bold shadow-xs' : 'text-slate-700 hover:text-[#006837] hover:bg-emerald-50/70' }}">
+                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition shrink-0 whitespace-nowrap {{ request()->routeIs('trainees.index') ? 'bg-[#006837] text-white font-bold shadow-xs' : 'text-slate-700 hover:text-[#006837] hover:bg-emerald-50/70' }}">
                             <span>{{ __('قاعدة بيانات المتدربين') }}</span>
                         </a>
 
                         <a href="{{ route('trainees.create') }}" 
-                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition {{ request()->routeIs('trainees.create') ? 'bg-[#006837] text-white font-bold shadow-xs' : 'text-slate-700 hover:text-[#006837] hover:bg-emerald-50/70' }}">
+                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition shrink-0 whitespace-nowrap {{ request()->routeIs('trainees.create') ? 'bg-[#006837] text-white font-bold shadow-xs' : 'text-slate-700 hover:text-[#006837] hover:bg-emerald-50/70' }}">
                             <span>{{ __('تسجيل متدرب جديد') }}</span>
                         </a>
                     </div>
 
-                    <div class="hidden md:flex items-center gap-2.5 text-slate-500 text-[11px]">
+                    <div class="hidden md:flex items-center gap-2.5 text-slate-500 text-[11px] shrink-0">
                         <a href="{{ route('training-certificates.index', ['status' => 'issued']) }}" 
                            class="hover:text-emerald-700 transition flex items-center gap-1 px-2 py-0.5 rounded {{ request('status') === 'issued' ? 'bg-emerald-50 text-emerald-800 font-bold' : '' }}">
                             <span class="w-1.5 h-1.5 rounded-full bg-[#22A447]"></span>
@@ -906,27 +954,27 @@
         <div class="print:hidden no-print bg-white border-b border-slate-200 shadow-2xs">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-between h-10 gap-3 text-xs">
-                    <div class="flex items-center gap-1.5 overflow-x-auto py-1">
+                    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar scrollbar-none flex-nowrap py-1">
                         <a href="{{ route('users.index') }}" 
-                           class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md font-bold transition {{ request()->routeIs('users.index') ? 'bg-purple-100 text-[#714B67] border border-purple-200 shadow-2xs' : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100' }}">
+                           class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md font-bold transition shrink-0 whitespace-nowrap {{ request()->routeIs('users.index') ? 'bg-purple-100 text-[#714B67] border border-purple-200 shadow-2xs' : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100' }}">
                             <svg class="w-3.5 h-3.5 text-[#714B67]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
                             <span>{{ __('سجل المستخدمين') }}</span>
                         </a>
 
-                        <span class="text-slate-300">|</span>
+                        <span class="text-slate-300 shrink-0">|</span>
 
                         <a href="{{ route('users.create') }}" 
-                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition {{ request()->routeIs('users.create') ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 hover:text-[#714B67] hover:bg-purple-50' }}">
+                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition shrink-0 whitespace-nowrap {{ request()->routeIs('users.create') ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 hover:text-[#714B67] hover:bg-purple-50' }}">
                             <span>{{ __('إضافة مستخدم جديد') }}</span>
                         </a>
 
                         <a href="{{ route('roles.index') }}" 
-                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition {{ request()->routeIs('roles.*') ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 hover:text-[#714B67] hover:bg-purple-50' }}">
+                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition shrink-0 whitespace-nowrap {{ request()->routeIs('roles.*') ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 hover:text-[#714B67] hover:bg-purple-50' }}">
                             <span>{{ __('أدوار النظام ومصفوفة الصلاحيات') }}</span>
                         </a>
 
                         <a href="{{ route('settings.index', ['tab' => 'users']) }}" 
-                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium text-slate-700 hover:text-[#714B67] hover:bg-purple-50">
+                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium text-slate-700 hover:text-[#714B67] hover:bg-purple-50 shrink-0 whitespace-nowrap">
                             <span>{{ __('إعدادات الشركات والولوج') }}</span>
                         </a>
                     </div>
@@ -937,43 +985,80 @@
         <div class="print:hidden no-print bg-white border-b border-slate-200 shadow-2xs">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-between h-10 gap-3 text-xs">
-                    <div class="flex items-center gap-1.5 overflow-x-auto py-1">
+                    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar scrollbar-none flex-nowrap py-1">
                         <a href="{{ route('settings.index', ['tab' => 'general']) }}" 
-                           class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md font-bold transition {{ request('tab', 'general') === 'general' ? 'bg-purple-100 text-[#714B67] border border-purple-200 shadow-2xs' : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100' }}">
+                           class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md font-bold transition shrink-0 whitespace-nowrap {{ request('tab', 'general') === 'general' ? 'bg-purple-100 text-[#714B67] border border-purple-200 shadow-2xs' : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100' }}">
                             <svg class="w-3.5 h-3.5 text-[#714B67]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
                             <span>{{ __('الإعدادات العامة') }}</span>
                         </a>
 
-                        <span class="text-slate-300">|</span>
+                        <span class="text-slate-300 shrink-0">|</span>
 
                         <a href="{{ route('settings.index', ['tab' => 'users']) }}" 
-                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition {{ request('tab') === 'users' ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 hover:text-[#714B67] hover:bg-purple-50' }}">
+                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition shrink-0 whitespace-nowrap {{ request('tab') === 'users' ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 hover:text-[#714B67] hover:bg-purple-50' }}">
                             <span>{{ __('المستخدمون والشركات') }}</span>
                         </a>
 
                         <a href="{{ route('settings.index', ['tab' => 'localization']) }}" 
-                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition {{ request('tab') === 'localization' ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 hover:text-[#714B67] hover:bg-purple-50' }}">
+                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition shrink-0 whitespace-nowrap {{ request('tab') === 'localization' ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 hover:text-[#714B67] hover:bg-purple-50' }}">
                             <span>{{ __('اللغات والترجمة') }}</span>
                         </a>
 
                         <a href="{{ route('settings.index', ['tab' => 'google_sheets']) }}" 
-                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition {{ request('tab') === 'google_sheets' ? 'bg-[#006837] text-white font-bold shadow-xs' : 'text-slate-700 hover:text-emerald-800 hover:bg-emerald-50' }}">
+                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition shrink-0 whitespace-nowrap {{ request('tab') === 'google_sheets' ? 'bg-[#006837] text-white font-bold shadow-xs' : 'text-slate-700 hover:text-emerald-800 hover:bg-emerald-50' }}">
                             <span>{{ __('ربط Google Sheets') }}</span>
                         </a>
 
                         <a href="{{ route('settings.index', ['tab' => 'branding']) }}" 
-                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition {{ request('tab') === 'branding' ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 hover:text-[#714B67] hover:bg-purple-50' }}">
+                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition shrink-0 whitespace-nowrap {{ request('tab') === 'branding' ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 hover:text-[#714B67] hover:bg-purple-50' }}">
                             <span>{{ __('الشعار والأختام والقوالب') }}</span>
                         </a>
 
                         <a href="{{ route('settings.index', ['tab' => 'technical']) }}" 
-                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition {{ request('tab') === 'technical' ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 hover:text-[#714B67] hover:bg-purple-50' }}">
+                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition shrink-0 whitespace-nowrap {{ request('tab') === 'technical' ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 hover:text-[#714B67] hover:bg-purple-50' }}">
                             <span>{{ __('عناصر القوائم (Menu Items)') }}</span>
                         </a>
 
                         <a href="{{ route('settings.index', ['tab' => 'saas']) }}" 
-                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition {{ request('tab') === 'saas' ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 hover:text-[#714B67] hover:bg-purple-50' }}">
+                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition shrink-0 whitespace-nowrap {{ request('tab') === 'saas' ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 hover:text-[#714B67] hover:bg-purple-50' }}">
                             <span>{{ __('منصة SaaS والمديولات') }}</span>
+                        </a>
+
+                        <a href="{{ route('settings.index', ['tab' => 'backup']) }}" 
+                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition shrink-0 whitespace-nowrap {{ request('tab') === 'backup' ? 'bg-[#0E4DA4] text-white font-bold shadow-xs' : 'text-slate-700 hover:text-[#0E4DA4] hover:bg-blue-50' }}">
+                            <span>{{ __('النسخ الاحتياطي والاسترداد') }}</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @elseif(request()->routeIs('quotations.*') || request()->routeIs('customer-requests.*'))
+        <div class="print:hidden no-print bg-white border-b border-slate-200 shadow-2xs">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-10 gap-3 text-xs">
+                    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar scrollbar-none flex-nowrap py-1">
+                        <a href="{{ route('quotations.index') }}" 
+                           class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md font-bold transition shrink-0 whitespace-nowrap {{ request()->routeIs('quotations.index') ? 'bg-blue-50 text-[#0E4DA4] border border-blue-200/80 shadow-2xs' : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100' }}">
+                            <img src="{{ asset('branding/odoo-icons/sale_management - sale.svg') }}" class="w-3.5 h-3.5 object-contain" alt="">
+                            <span>{{ __('عروض الأسعار') }}</span>
+                        </a>
+
+                        <a href="{{ route('quotations.create') }}" 
+                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition shrink-0 whitespace-nowrap {{ request()->routeIs('quotations.create') ? 'bg-[#0E4DA4] text-white font-bold shadow-xs' : 'text-slate-700 hover:text-[#0E4DA4] hover:bg-blue-50/70' }}">
+                            <span>{{ __('+ إنشاء عرض سعر') }}</span>
+                        </a>
+
+                        <span class="text-slate-300 shrink-0">|</span>
+
+                        <a href="{{ route('customer-requests.index') }}" 
+                           class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md font-medium transition shrink-0 whitespace-nowrap {{ request()->routeIs('customer-requests.*') ? 'bg-amber-50 text-amber-900 font-bold border border-amber-200' : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100' }}">
+                            <img src="{{ asset('branding/IsoOx-icons/crm.svg') }}" class="w-3.5 h-3.5 object-contain" alt="">
+                            <span>{{ __('طلبات العملاء') }}</span>
+                        </a>
+
+                        <a href="{{ route('customer-requests.create') }}" 
+                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition shrink-0 whitespace-nowrap {{ request()->routeIs('customer-requests.create') ? 'bg-amber-600 text-white font-bold shadow-xs' : 'text-slate-700 hover:text-amber-800 hover:bg-amber-50' }}">
+                            <span>{{ __('+ طلب عميل جديد') }}</span>
                         </a>
                     </div>
                 </div>
@@ -982,38 +1067,38 @@
     @elseif(request()->routeIs('tasks.*'))
         <div class="print:hidden no-print bg-white border-b border-slate-200 shadow-2xs">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex items-center justify-between h-10 gap-3 text-xs overflow-x-auto py-1">
-                    <div class="flex items-center gap-1.5 flex-nowrap">
+                <div class="flex items-center justify-between h-10 gap-3 text-xs">
+                    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar scrollbar-none flex-nowrap py-1">
                         <a href="{{ route('tasks.index') }}" 
-                           class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md font-bold transition {{ (request()->routeIs('tasks.index') && !request('status')) ? 'bg-blue-50 text-[#0E4DA4] border border-blue-200 shadow-2xs' : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100' }}">
+                           class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md font-bold transition shrink-0 whitespace-nowrap {{ (request()->routeIs('tasks.index') && !request('status')) ? 'bg-blue-50 text-[#0E4DA4] border border-blue-200 shadow-2xs' : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100' }}">
                             <svg class="w-3.5 h-3.5 text-[#0E4DA4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
                             <span>{{ __('أوامر الشغل ومهام الفحص') }}</span>
                         </a>
 
-                        <span class="text-slate-300">|</span>
+                        <span class="text-slate-300 shrink-0">|</span>
 
                         <a href="{{ route('tasks.create') }}" 
-                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition {{ request()->routeIs('tasks.create') ? 'bg-[#0E4DA4] text-white font-bold shadow-xs' : 'text-slate-700 hover:text-[#0E4DA4] hover:bg-blue-50/70' }}">
+                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition shrink-0 whitespace-nowrap {{ request()->routeIs('tasks.create') ? 'bg-[#0E4DA4] text-white font-bold shadow-xs' : 'text-slate-700 hover:text-[#0E4DA4] hover:bg-blue-50/70' }}">
                             <span>{{ __('+ إضافة أمر شغل جديد') }}</span>
                         </a>
 
-                        <span class="text-slate-300">|</span>
+                        <span class="text-slate-300 shrink-0">|</span>
 
                         <a href="{{ route('tasks.index', ['status' => 'in_progress']) }}" 
-                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition {{ request('status') === 'in_progress' ? 'bg-amber-50 text-amber-800 font-bold border border-amber-200' : 'text-slate-700 hover:text-amber-800 hover:bg-amber-50/70' }}">
+                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition shrink-0 whitespace-nowrap {{ request('status') === 'in_progress' ? 'bg-amber-50 text-amber-800 font-bold border border-amber-200' : 'text-slate-700 hover:text-amber-800 hover:bg-amber-50/70' }}">
                             <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
                             <span>{{ __('قيد الفحص الميداني') }}</span>
                         </a>
 
                         <a href="{{ route('tasks.index', ['status' => 'completed']) }}" 
-                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition {{ request('status') === 'completed' ? 'bg-emerald-50 text-emerald-800 font-bold border border-emerald-200' : 'text-slate-700 hover:text-emerald-800 hover:bg-emerald-50/70' }}">
+                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition shrink-0 whitespace-nowrap {{ request('status') === 'completed' ? 'bg-emerald-50 text-emerald-800 font-bold border border-emerald-200' : 'text-slate-700 hover:text-emerald-800 hover:bg-emerald-50/70' }}">
                             <span class="w-1.5 h-1.5 rounded-full bg-[#22A447]"></span>
                             <span>{{ __('مكتملة الفحص') }}</span>
                         </a>
                     </div>
 
                     <!-- Right: Quick Google Sheets Sync -->
-                    <div class="flex items-center gap-2 flex-nowrap">
+                    <div class="hidden sm:flex items-center gap-2 shrink-0">
                         <form method="POST" action="{{ route('tasks.sync_all') }}" class="inline">
                             @csrf
                             <button type="submit" 
@@ -1023,10 +1108,6 @@
                                 <span>{{ __('مزامنة Google Sheets') }}</span>
                             </button>
                         </form>
-                        <a href="{{ route('settings.index', ['tab' => 'google_sheets']) }}" 
-                           class="text-slate-400 hover:text-slate-700 p-1" title="{{ __('إعدادات الربط') }}">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        </a>
                     </div>
                 </div>
             </div>
@@ -1035,17 +1116,17 @@
         <div class="print:hidden no-print bg-white border-b border-slate-200 shadow-2xs">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-between h-10 gap-3 text-xs">
-                    <div class="flex items-center gap-1.5 overflow-x-auto py-1">
+                    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar scrollbar-none flex-nowrap py-1">
                         <a href="{{ route('customers.index') }}" 
-                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md font-bold transition bg-amber-50 text-amber-900 border border-amber-200 shadow-2xs">
+                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md font-bold transition shrink-0 whitespace-nowrap bg-amber-50 text-amber-900 border border-amber-200 shadow-2xs">
                             <svg class="w-3.5 h-3.5 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
                             <span>{{ __('دليل العملاء والشركات') }}</span>
                         </a>
 
-                        <span class="text-slate-300">|</span>
+                        <span class="text-slate-300 shrink-0">|</span>
 
                         <a href="{{ route('customers.create') }}" 
-                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition {{ request()->routeIs('customers.create') ? 'bg-amber-600 text-white font-bold shadow-xs' : 'text-slate-700 hover:text-amber-800 hover:bg-amber-50' }}">
+                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition shrink-0 whitespace-nowrap {{ request()->routeIs('customers.create') ? 'bg-amber-600 text-white font-bold shadow-xs' : 'text-slate-700 hover:text-amber-800 hover:bg-amber-50' }}">
                             <span>{{ __('إضافة عميل جديد') }}</span>
                         </a>
                     </div>
@@ -1056,22 +1137,22 @@
         <div class="print:hidden no-print bg-white border-b border-slate-200 shadow-2xs">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-between h-10 gap-3 text-xs">
-                    <div class="flex items-center gap-1.5 overflow-x-auto py-1">
+                    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar scrollbar-none flex-nowrap py-1">
                         <a href="{{ route('dashboard') }}" 
-                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md font-bold transition bg-blue-50 text-[#0E4DA4] border border-blue-200 shadow-2xs">
+                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md font-bold transition shrink-0 whitespace-nowrap bg-blue-50 text-[#0E4DA4] border border-blue-200 shadow-2xs">
                             <svg class="w-3.5 h-3.5 text-[#0E4DA4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
                             <span>{{ __('لوحة المؤشرات والتقارير') }}</span>
                         </a>
 
-                        <span class="text-slate-300">|</span>
+                        <span class="text-slate-300 shrink-0">|</span>
 
                         <a href="{{ route('certificates.index') }}" 
-                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium text-slate-700 hover:text-[#0E4DA4] hover:bg-blue-50">
+                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium text-slate-700 hover:text-[#0E4DA4] hover:bg-blue-50 shrink-0 whitespace-nowrap">
                             <span>{{ __('مؤشرات شهادات الفحص') }}</span>
                         </a>
 
                         <a href="{{ route('training-certificates.index') }}" 
-                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium text-slate-700 hover:text-emerald-800 hover:bg-emerald-50">
+                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium text-slate-700 hover:text-emerald-800 hover:bg-emerald-50 shrink-0 whitespace-nowrap">
                             <span>{{ __('مؤشرات شهادات التدريب') }}</span>
                         </a>
                     </div>
@@ -1111,44 +1192,46 @@
 
     <!-- Mobile Quick-Access Floating Bottom Bar (IsoOx Mobile Ergonomic Pattern) -->
     @unless(View::hasSection('hide_bottom_nav'))
-    <nav class="print:hidden no-print md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-3 py-1.5 shadow-2xl flex items-center justify-around text-slate-500 transition-all select-none">
+    <nav class="print:hidden no-print md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-1.5 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] shadow-2xl flex items-center justify-around text-slate-500 transition-all select-none">
         <!-- 1. Apps Home -->
-        <a href="{{ route('apps') }}" class="flex flex-col items-center gap-0.5 py-1 px-2 rounded-lg transition {{ request()->routeIs('apps') ? 'text-[#0E4DA4] font-bold' : 'text-slate-500 hover:text-slate-900' }}">
-            <img src="{{ asset('branding/IsoOx-icons/apps.svg') }}" class="w-5 h-5 object-contain" alt="Apps">
-            <span class="text-[10px]">{{ __('الرئيسية') }}</span>
+        <a href="{{ route('apps') }}" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 py-1 px-1 rounded-lg transition {{ request()->routeIs('apps') ? 'text-[#0E4DA4] font-bold' : 'text-slate-500 hover:text-slate-900' }}">
+            <img src="{{ asset(ltrim(setting('app_icon_path') ?: 'branding/odoo-icons/apps.svg', '/')) }}" class="w-5 h-5 object-contain rounded" alt="Apps">
+            <span class="text-[9.5px] truncate leading-tight">{{ __('الرئيسية') }}</span>
         </a>
 
         <!-- 2. Start Field Inspection (Highlighted Center Action) -->
-        <a href="{{ route('inspections.start') }}" class="flex flex-col items-center gap-0.5 py-1 px-2 rounded-lg transition group">
-            <div class="w-9 h-9 -mt-4 rounded-full bg-[#006837] text-white shadow-md flex items-center justify-center border-2 border-white transform active:scale-95 transition group-hover:bg-[#00502a]">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+        <a href="{{ route('inspections.start') }}" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 py-1 px-1 rounded-lg transition group">
+            <div class="w-8 h-8 -mt-3.5 rounded-full bg-[#006837] text-white shadow-md flex items-center justify-center border-2 border-white transform active:scale-95 transition group-hover:bg-[#00502a]">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
             </div>
-            <span class="text-[10px] font-bold text-slate-800">{{ __('بدء فحص') }}</span>
+            <span class="text-[9.5px] font-bold text-slate-800 truncate leading-tight">{{ __('بدء فحص') }}</span>
         </a>
 
         <!-- 3. Certificates -->
-        <a href="{{ route('certificates.index') }}" class="flex flex-col items-center gap-0.5 py-1 px-2 rounded-lg transition {{ request()->routeIs('certificates.*') ? 'text-[#0E4DA4] font-bold' : 'text-slate-500 hover:text-slate-900' }}">
+        <a href="{{ route('certificates.index') }}" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 py-1 px-1 rounded-lg transition {{ request()->routeIs('certificates.*') ? 'text-[#0E4DA4] font-bold' : 'text-slate-500 hover:text-slate-900' }}">
             <img src="{{ asset('branding/IsoOx-icons/quality_control.svg') }}" class="w-5 h-5 object-contain" alt="Certificates">
-            <span class="text-[10px]">{{ __('الشهادات') }}</span>
+            <span class="text-[9.5px] truncate leading-tight">{{ __('الشهادات') }}</span>
         </a>
 
         <!-- 4. Invoices -->
-        <a href="{{ route('invoices.index') }}" class="flex flex-col items-center gap-0.5 py-1 px-2 rounded-lg transition {{ request()->routeIs('invoices.*') ? 'text-[#0E4DA4] font-bold' : 'text-slate-500 hover:text-slate-900' }}">
+        <a href="{{ route('invoices.index') }}" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 py-1 px-1 rounded-lg transition {{ request()->routeIs('invoices.*') ? 'text-[#0E4DA4] font-bold' : 'text-slate-500 hover:text-slate-900' }}">
             <img src="{{ asset('branding/IsoOx-icons/account.svg') }}" class="w-5 h-5 object-contain" alt="Invoices">
-            <span class="text-[10px]">{{ __('الفواتير') }}</span>
+            <span class="text-[9.5px] truncate leading-tight">{{ __('الفواتير') }}</span>
         </a>
 
+        @if(auth()->user()?->isAdmin())
         <!-- 5. Reports & Profits -->
-        <a href="{{ route('reports.index') }}" class="flex flex-col items-center gap-0.5 py-1 px-2 rounded-lg transition {{ request()->routeIs('reports.*') ? 'text-[#0E4DA4] font-bold' : 'text-slate-500 hover:text-slate-900' }}">
+        <a href="{{ route('reports.index') }}" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 py-1 px-1 rounded-lg transition {{ request()->routeIs('reports.*') ? 'text-[#0E4DA4] font-bold' : 'text-slate-500 hover:text-slate-900' }}">
             <img src="{{ asset('branding/IsoOx-icons/point_of_sale.svg') }}" class="w-5 h-5 object-contain" alt="Reports">
-            <span class="text-[10px]">{{ __('الأرباح') }}</span>
+            <span class="text-[9.5px] truncate leading-tight">{{ __('الأرباح') }}</span>
         </a>
 
         <!-- 6. Settings -->
-        <a href="{{ route('settings.index') }}" class="flex flex-col items-center gap-0.5 py-1 px-2 rounded-lg transition {{ request()->routeIs('settings.*') ? 'text-[#0E4DA4] font-bold' : 'text-slate-500 hover:text-slate-900' }}">
+        <a href="{{ route('settings.index') }}" class="flex-1 min-w-0 flex flex-col items-center gap-0.5 py-1 px-1 rounded-lg transition {{ request()->routeIs('settings.*') ? 'text-[#0E4DA4] font-bold' : 'text-slate-500 hover:text-slate-900' }}">
             <img src="{{ asset('branding/IsoOx-icons/settings.svg') }}" class="w-5 h-5 object-contain" alt="Settings">
-            <span class="text-[10px]">{{ __('الإعدادات') }}</span>
+            <span class="text-[9.5px] truncate leading-tight">{{ __('الإعدادات') }}</span>
         </a>
+        @endif
     </nav>
     @endunless
 

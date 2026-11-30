@@ -28,6 +28,8 @@ class Invoice extends Model
         'remaining_balance',
         'payment_status',
         'payment_method',
+        'quotation_id',
+        'customer_request_id',
         'notes',
         'terms',
         'created_by',
@@ -55,6 +57,16 @@ class Invoice extends Model
     public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
+    }
+
+    public function quotation(): BelongsTo
+    {
+        return $this->belongsTo(Quotation::class);
+    }
+
+    public function customerRequest(): BelongsTo
+    {
+        return $this->belongsTo(CustomerRequest::class);
     }
 
     public function items(): HasMany

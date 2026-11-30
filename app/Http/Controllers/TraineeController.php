@@ -82,6 +82,8 @@ class TraineeController extends Controller
 
     public function destroy(Trainee $trainee): RedirectResponse
     {
+        abort_unless(auth()->user()?->hasPermissionTo('training.delete'), 403, __('غير مصرح لك بحذف بيانات المتدربين.'));
+
         $trainee->delete();
 
         return redirect()->route('trainees.index')

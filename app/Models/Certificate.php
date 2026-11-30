@@ -21,6 +21,8 @@ class Certificate extends Model
         'certificate_number',
         'order_no',
         'customer_id',
+        'quotation_id',
+        'task_id',
         'examination_address',
         'thorough_examination_date',
         'next_examination_due_date',
@@ -62,6 +64,9 @@ class Certificate extends Model
         'authenticator_name',
         'status',
         'created_by',
+        'equipment_photos',
+        'print_photos_in_certificate',
+        'print_photos_in_invoice',
     ];
 
     /**
@@ -85,6 +90,9 @@ class Certificate extends Model
             'is_defect_danger_to_process' => 'boolean',
             'is_safe_to_operate' => 'boolean',
             'quantity' => 'integer',
+            'equipment_photos' => 'array',
+            'print_photos_in_certificate' => 'boolean',
+            'print_photos_in_invoice' => 'boolean',
         ];
     }
 
@@ -175,6 +183,16 @@ class Certificate extends Model
     public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
+    }
+
+    public function quotation(): BelongsTo
+    {
+        return $this->belongsTo(Quotation::class);
+    }
+
+    public function task(): BelongsTo
+    {
+        return $this->belongsTo(InspectionTask::class, 'task_id');
     }
 
     /**
