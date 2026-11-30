@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class CertificateController extends Controller
 {
@@ -448,7 +449,7 @@ class CertificateController extends Controller
             ->with('success', 'تم حذف الشهادة بنجاح.');
     }
 
-    public function pdf(Request $request, string|Certificate $certificate): Response
+    public function pdf(Request $request, string|Certificate $certificate): Response|BinaryFileResponse
     {
         if (is_string($certificate)) {
             $raw = trim(urldecode($certificate));
