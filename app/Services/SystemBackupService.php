@@ -23,8 +23,8 @@ class SystemBackupService
         }
 
         $htaccess = $dir.'/.htaccess';
-        if (! file_exists($htaccess)) {
-            file_put_contents($htaccess, "Deny from all\n");
+        if (! file_exists($htaccess) && is_writable($dir)) {
+            @file_put_contents($htaccess, "Deny from all\n");
         }
 
         return $dir;
