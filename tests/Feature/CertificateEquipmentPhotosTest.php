@@ -139,4 +139,57 @@ class CertificateEquipmentPhotosTest extends TestCase
             ->assertOk()
             ->assertSee('/uploads/certificates/sample-test.jpg');
     }
+
+    public function test_checklist_can_be_hidden_on_create_and_photos_render_in_certificate_pdf(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin', 'is_active' => true]);
+        $customer = Customer::create(['name' => 'Cert PDF Client']);
+
+        $this->actingAs($admin);
+
+        // Create crane certificate WITHOUT include_checklist, WITH print_photos_in_certificate
+        $photo = UploadedFile::fake()->image('crane_photo.jpg', 300, 200);
+
+        $response = $this->post(route('certificates.store'), [
+            'customer_id' => $customer->id,
+            'equipment_type' => 'crane',
+            'certificate_number' => 'CERT-HIDE-CHK-01',
+            'examination_address' => 'Alexandria Port',
+            'equipment_description' => 'Mobile Crane 50T',
+            'swl' => '50 Ton',
+            'reference_standard' => 'EN 13000',
+            'tests_carried_out' => 'Visual and Load Test',
+            'thorough_examination_date' => '2026-12-01',
+            'next_examination_due_date' => '2027-06-01',
+            'issuer_name' => 'Eng. Test',
+            'authenticator_name' => 'Director Test',
+            'status' => 'issued',
+            'equipment_photos' => [$photo],
+            'print_photos_in_certificate' => '1',
+        ]);
+
+        $cert = Certificate::where('certificate_number', 'CERT-HIDE-CHK-01')->firstOrFail();
+        $response->assertRedirect(route('certificates.show', $cert));
+
+        $this->assertFalse((bool) $cert->include_checklist);
+        $this->assertTrue((bool) $cert->print_photos_in_certificate);
+        $this->assertCount(1, $cert->equipment_photos ?? []);
+
+        // Show page must NOT display checklist, and MUST display equipment photo
+        $this->get(route('certificates.show', $cert))
+            ->assertOk()
+            ->assertDontSee('MOBILE CRANE INSPECTION CHECKLIST')
+            ->assertSee($cert->equipment_photos[0]);
+
+        // PDF endpoint must succeed and return application/pdf
+        $pdfResponse = $this->get(route('certificates.pdf', $cert));
+        $pdfResponse->assertOk();
+        $this->assertEquals('application/pdf', $pdfResponse->headers->get('content-type'));
+
+        // Clean up uploaded test file
+        $uploadedPath = public_path(ltrim($cert->equipment_photos[0], '/\\'));
+        if (file_exists($uploadedPath)) {
+            @unlink($uploadedPath);
+        }
+    }
 }

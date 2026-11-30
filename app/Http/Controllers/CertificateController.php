@@ -228,7 +228,7 @@ class CertificateController extends Controller
         $validated['uuid'] = (string) Str::uuid();
         $validated['created_by'] = Auth::id();
         $validated['quantity'] = (int) ($validated['quantity'] ?? 1);
-        $validated['include_checklist'] = $request->boolean('include_checklist', true);
+        $validated['include_checklist'] = $request->boolean('include_checklist');
         $validated['print_photos_in_certificate'] = $request->boolean('print_photos_in_certificate', false);
         $validated['print_photos_in_invoice'] = $request->boolean('print_photos_in_invoice', false);
         $validated['equipment_photos'] = $this->handleEquipmentPhotosUpload($request);
@@ -563,6 +563,17 @@ class CertificateController extends Controller
             ? $request->boolean('checklist')
             : ($certificate->include_checklist ?? true);
 
+        $includePhotos = (bool) ($certificate->print_photos_in_certificate && ! empty($certificate->equipment_photos));
+        $equipmentPhotosDataUris = [];
+        if ($includePhotos) {
+            foreach ($certificate->equipment_photos as $photoPath) {
+                $resolvedPhoto = $resolveFilePath($photoPath);
+                if ($resolvedPhoto && ! empty($resolvedPhoto['uri'])) {
+                    $equipmentPhotosDataUris[] = $resolvedPhoto['uri'];
+                }
+            }
+        }
+
         $isDownload = $request->boolean('download') || $request->has('dl');
         $forceRefresh = $request->boolean('refresh');
         $filename = 'Safero-Certificate-'.Str::slug($certificate->certificate_number).'.pdf';
@@ -573,7 +584,7 @@ class CertificateController extends Controller
             @mkdir($cacheDir, 0755, true);
         }
 
-        $cacheKey = 'cert_'.$certificate->id.'_'.$certificate->updated_at?->timestamp.'_'.($includeChecklist ? '1' : '0').'.pdf';
+        $cacheKey = 'cert_'.$certificate->id.'_'.$certificate->updated_at?->timestamp.'_'.($includeChecklist ? '1' : '0').'_'.($includePhotos ? '1' : '0').'.pdf';
         $cachedFilePath = $cacheDir.'/'.$cacheKey;
 
         if (! $forceRefresh && file_exists($cachedFilePath) && filesize($cachedFilePath) > 1000) {
@@ -591,6 +602,7 @@ class CertificateController extends Controller
         $pdf = Pdf::loadView('certificates.pdf', [
             'certificate' => $certificate,
             'includeChecklist' => $includeChecklist,
+            'equipmentPhotosDataUris' => $equipmentPhotosDataUris,
             'qrCodeSvg' => $qrCodeSvg,
             'verifyUrl' => $verifyUrl,
             'bgDataUri' => $bgInfo['uri'],

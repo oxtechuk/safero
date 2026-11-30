@@ -136,6 +136,7 @@ class CertificateFlowTest extends TestCase
             'issuer_name' => 'Eng. Mohammed fathy',
             'authenticator_name' => 'Dr. Hany Nabil',
             'status' => 'issued',
+            'include_checklist' => 1,
         ];
 
         $response = $this->actingAs($user)->post('/certificates', $postData);
@@ -313,6 +314,7 @@ class CertificateFlowTest extends TestCase
             'issuer_name' => 'Eng. Mohammed fathy',
             'authenticator_name' => 'Dr. Hany Nabil',
             'status' => 'issued',
+            'include_checklist' => 1,
         ];
 
         $response = $this->actingAs($user)->post('/certificates', $postData);
@@ -366,6 +368,7 @@ class CertificateFlowTest extends TestCase
             'issuer_name' => 'Eng. Mohammed fathy',
             'authenticator_name' => 'Dr. Hany Nabil',
             'status' => 'issued',
+            'include_checklist' => 1,
         ];
 
         $response = $this->actingAs($user)->post('/certificates', $postData);

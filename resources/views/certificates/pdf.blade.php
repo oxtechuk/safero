@@ -519,5 +519,50 @@
         </div>
     @endif
 
+    @if(!empty($equipmentPhotosDataUris) && count($equipmentPhotosDataUris) > 0)
+        <!-- ======================================================= -->
+        <!-- EQUIPMENT FIELD PHOTOS PAGE (When Enabled)              -->
+        <!-- ======================================================= -->
+        <div class="page-break"></div>
+        <div class="page-container">
+            @if(!empty($bgDataUri))
+                <img src="{{ $bgDataUri }}" class="letterhead-bg" alt="Background">
+            @elseif(!empty($bgBase64))
+                <img src="data:image/jpeg;base64,{{ $bgBase64 }}" class="letterhead-bg" alt="Background">
+            @endif
+
+            <div class="content-layer">
+                <div style="margin-bottom: 10px;">
+                    <div style="font-size: 13px; font-weight: bold; color: #0A3778; border-bottom: 1.5px solid #0A3778; padding-bottom: 4px; margin-bottom: 6px;">
+                        EQUIPMENT INSPECTION PHOTOS
+                    </div>
+                    <table style="width: 100%; border-collapse: collapse; font-size: 8.5px; margin-bottom: 8px;">
+                        <tr>
+                            <td style="padding: 3px 6px; background: #F1F5F9; border: 1px solid #CBD5E1; width: 18%; font-weight: bold;">Certificate No.:</td>
+                            <td style="padding: 3px 6px; border: 1px solid #CBD5E1; width: 32%;">{{ $certificate->certificate_number }}</td>
+                            <td style="padding: 3px 6px; background: #F1F5F9; border: 1px solid #CBD5E1; width: 18%; font-weight: bold;">Customer:</td>
+                            <td style="padding: 3px 6px; border: 1px solid #CBD5E1; width: 32%;">{{ arabic_pdf($certificate->customer->name_en ?? $certificate->customer->name_ar ?? '') }}</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <table style="width: 100%; border-collapse: separate; border-spacing: 8px;">
+                    @foreach(array_chunk($equipmentPhotosDataUris, 2) as $photoRow)
+                        <tr>
+                            @foreach($photoRow as $photoUri)
+                                <td style="width: 50%; border: 1px solid #CBD5E1; background: #FFFFFF; padding: 6px; text-align: center; vertical-align: middle;">
+                                    <img src="{{ $photoUri }}" style="max-width: 100%; max-height: 215px; object-fit: contain;" alt="Equipment Photo">
+                                </td>
+                            @endforeach
+                            @if(count($photoRow) === 1)
+                                <td style="width: 50%;"></td>
+                            @endif
+                        </tr>
+                    @endforeach
+                </table>
+            </div>
+        </div>
+    @endif
+
 </body>
 </html>
