@@ -65,12 +65,19 @@ class CertificateController extends Controller
 
         // Check if loading from Studio Template
         $activeTemplate = null;
+        $templateHiddenFields = [];
         if ($templateId = $request->input('template_id')) {
             $activeTemplate = CertificateTemplate::find($templateId);
             if ($activeTemplate) {
                 $type = $activeTemplate->equipment_type;
                 $months = $activeTemplate->validity_months ?: 6;
                 $nextDue = Carbon::today()->addMonths($months)->subDay();
+
+                foreach (['swl', 'reference_standard', 'safety_factor', 'capacity', 'manufacturer', 'model', 'dimensions', 'length'] as $specField) {
+                    if (blank($activeTemplate->{$specField})) {
+                        $templateHiddenFields[] = $specField;
+                    }
+                }
             }
         }
 
@@ -98,6 +105,7 @@ class CertificateController extends Controller
             'type',
             'templates',
             'activeTemplate',
+            'templateHiddenFields',
             'renewCertificate',
             'inspectors'
         ));
@@ -175,7 +183,18 @@ class CertificateController extends Controller
             $request->merge(['quantity' => $request->input('quantity', 1) ?: 1]);
         }
 
+        $hiddenFieldsInput = $request->input('hidden_fields', []);
+        if (is_array($hiddenFieldsInput)) {
+            if (in_array('swl', $hiddenFieldsInput, true) && ! $request->filled('swl')) {
+                $request->merge(['swl' => '—']);
+            }
+            if (in_array('reference_standard', $hiddenFieldsInput, true) && ! $request->filled('reference_standard')) {
+                $request->merge(['reference_standard' => '—']);
+            }
+        }
+
         $validated = $request->validate([
+            'template_id' => ['nullable', 'exists:certificate_templates,id'],
             'certificate_number' => ['required', 'string', 'max:50', 'unique:certificates,certificate_number'],
             'order_no' => ['nullable', 'string', 'max:50'],
             'customer_id' => ['required', 'exists:customers,id'],
@@ -203,6 +222,12 @@ class CertificateController extends Controller
             'safety_factor' => ['nullable', 'string', 'max:100'],
             'length' => ['nullable', 'string', 'max:100'],
             'checklist_items' => ['nullable', 'array'],
+            'custom_specifications' => ['nullable', 'array'],
+            'custom_specifications.*.name' => ['nullable', 'string', 'max:255'],
+            'custom_specifications.*.type' => ['nullable', 'string', 'max:50'],
+            'custom_specifications.*.value' => ['nullable', 'string', 'max:1000'],
+            'hidden_fields' => ['nullable', 'array'],
+            'hidden_fields.*' => ['string', 'max:100'],
             'is_first_examination_after_installation' => ['boolean'],
             'was_examination_within_6_months' => ['boolean'],
             'has_equipment_installed_correctly' => ['boolean'],
@@ -235,6 +260,11 @@ class CertificateController extends Controller
         $validated['defect_identification'] = $validated['defect_identification'] ?? 'NONE';
         $validated['repair_particulars'] = $validated['repair_particulars'] ?? 'NONE';
         $validated['equipment_type'] = $validated['equipment_type'] ?? 'general';
+        $validated['hidden_fields'] = array_values(array_filter($validated['hidden_fields'] ?? []));
+        $validated['custom_specifications'] = array_values(array_filter(
+            $validated['custom_specifications'] ?? [],
+            fn ($item) => is_array($item) && ! blank($item['name'] ?? ($item['label'] ?? null))
+        ));
 
         if ($validated['equipment_type'] === 'crane' && empty($validated['checklist_items'])) {
             $validated['checklist_items'] = Certificate::defaultCraneChecklist();
@@ -401,6 +431,12 @@ class CertificateController extends Controller
             'safety_factor' => ['nullable', 'string', 'max:100'],
             'length' => ['nullable', 'string', 'max:100'],
             'checklist_items' => ['nullable', 'array'],
+            'custom_specifications' => ['nullable', 'array'],
+            'custom_specifications.*.name' => ['nullable', 'string', 'max:255'],
+            'custom_specifications.*.type' => ['nullable', 'string', 'max:50'],
+            'custom_specifications.*.value' => ['nullable', 'string', 'max:1000'],
+            'hidden_fields' => ['nullable', 'array'],
+            'hidden_fields.*' => ['string', 'max:100'],
             'is_first_examination_after_installation' => ['boolean'],
             'was_examination_within_6_months' => ['boolean'],
             'has_equipment_installed_correctly' => ['boolean'],
@@ -600,7 +636,7 @@ class CertificateController extends Controller
             @mkdir($cacheDir, 0755, true);
         }
 
-        $cacheKey = 'cert_v2_'.$certificate->id.'_'.$certificate->updated_at?->timestamp.'_'.($includeChecklist ? '1' : '0').'_'.($includePhotos ? '1' : '0').'_'.substr(md5($verifyUrl), 0, 8).'.pdf';
+        $cacheKey = 'cert_v3_'.$certificate->id.'_'.$certificate->updated_at?->timestamp.'_'.($includeChecklist ? '1' : '0').'_'.($includePhotos ? '1' : '0').'_'.substr(md5($verifyUrl), 0, 8).'.pdf';
         $cachedFilePath = $cacheDir.'/'.$cacheKey;
 
         if (! $forceRefresh && file_exists($cachedFilePath) && filesize($cachedFilePath) > 1000) {

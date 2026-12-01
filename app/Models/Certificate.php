@@ -23,6 +23,7 @@ class Certificate extends Model
         'customer_id',
         'quotation_id',
         'task_id',
+        'template_id',
         'examination_address',
         'thorough_examination_date',
         'next_examination_due_date',
@@ -42,6 +43,8 @@ class Certificate extends Model
         'safety_factor',
         'length',
         'checklist_items',
+        'custom_specifications',
+        'hidden_fields',
         'include_checklist',
         'equipment_id_range',
         'date_of_manufacture',
@@ -80,6 +83,8 @@ class Certificate extends Model
             'date_of_load_test' => 'date',
             'last_examination_date' => 'date',
             'checklist_items' => 'array',
+            'custom_specifications' => 'array',
+            'hidden_fields' => 'array',
             'include_checklist' => 'boolean',
             'is_first_examination_after_installation' => 'boolean',
             'was_examination_within_6_months' => 'boolean',
@@ -228,5 +233,17 @@ class Certificate extends Model
         }
 
         return route('certificates.verify', ['uuid' => $this->uuid]);
+    }
+
+    public function template(): BelongsTo
+    {
+        return $this->belongsTo(CertificateTemplate::class, 'template_id');
+    }
+
+    public function isFieldVisible(string $field): bool
+    {
+        $hidden = $this->hidden_fields ?? [];
+
+        return ! in_array($field, $hidden, true);
     }
 }

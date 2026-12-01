@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Certificate;
+use App\Models\CertificateTemplate;
 use App\Models\Customer;
 use App\Models\Invoice;
 use App\Models\InvoiceItem;
@@ -191,5 +192,84 @@ class CertificateEquipmentPhotosTest extends TestCase
         if (file_exists($uploadedPath)) {
             @unlink($uploadedPath);
         }
+    }
+
+    public function test_certificate_respects_template_hidden_fields_and_custom_specifications(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin', 'is_active' => true]);
+        $customer = Customer::create(['name' => 'Template Client']);
+
+        $template = CertificateTemplate::create([
+            'name' => 'Custom Jack Template',
+            'code' => 'TMPL-JACK-01',
+            'equipment_type' => 'crane',
+            'equipment_description' => 'Hydraulic Jack 50T',
+            'swl' => '50 Ton',
+            'reference_standard' => 'ASME B30.1',
+            'manufacturer' => 'Enerpac',
+            'model' => null,
+            'capacity' => null,
+            'validity_months' => 6,
+            'is_active' => true,
+            'custom_specifications' => [
+                ['name' => 'Stroke Length', 'type' => 'spec', 'value' => '150 mm'],
+                ['name' => 'Max Pressure', 'type' => 'spec', 'value' => '700 Bar'],
+            ],
+        ]);
+
+        $this->actingAs($admin);
+
+        // Create screen with template_id hides removed fields (model, capacity) and shows custom specs
+        $createRes = $this->get(route('certificates.create', ['template_id' => $template->id]));
+        $createRes->assertOk();
+        $createRes->assertSee('Stroke Length');
+        $createRes->assertSee('Max Pressure');
+        $createRes->assertDontSee('name="model"', false);
+        $createRes->assertDontSee('name="capacity"', false);
+
+        // Store certificate with template hidden_fields & custom_specifications
+        $storeRes = $this->post(route('certificates.store'), [
+            'template_id' => $template->id,
+            'hidden_fields' => ['model', 'capacity'],
+            'customer_id' => $customer->id,
+            'equipment_type' => 'crane',
+            'certificate_number' => 'CERT-TMPL-001',
+            'examination_address' => 'Alexandria Yard',
+            'equipment_description' => 'Hydraulic Jack 50T',
+            'swl' => '50 Ton',
+            'reference_standard' => 'ASME B30.1',
+            'manufacturer' => 'Enerpac',
+            'tests_carried_out' => 'Functional & Pressure Test',
+            'thorough_examination_date' => '2026-12-01',
+            'next_examination_due_date' => '2027-06-01',
+            'issuer_name' => 'Eng. Test',
+            'authenticator_name' => 'Director Test',
+            'status' => 'issued',
+            'custom_specifications' => [
+                ['name' => 'Stroke Length', 'type' => 'spec', 'value' => '180 mm'],
+                ['name' => 'Max Pressure', 'type' => 'spec', 'value' => '700 Bar'],
+            ],
+        ]);
+
+        $cert = Certificate::where('certificate_number', 'CERT-TMPL-001')->firstOrFail();
+        $storeRes->assertRedirect(route('certificates.show', $cert));
+
+        $this->assertEquals($template->id, $cert->template_id);
+        $this->assertEquals(['model', 'capacity'], $cert->hidden_fields);
+        $this->assertCount(2, $cert->custom_specifications);
+
+        // Show view renders custom specs and hides model/capacity
+        $showRes = $this->get(route('certificates.show', $cert));
+        $showRes->assertOk();
+        $showRes->assertSee('Stroke Length');
+        $showRes->assertSee('180 mm');
+        $showRes->assertSee('Max Pressure');
+        $showRes->assertDontSee('Model:');
+        $showRes->assertDontSee('Capacity:');
+
+        // PDF renders without error
+        $pdfRes = $this->get(route('certificates.pdf', $cert));
+        $pdfRes->assertOk();
+        $this->assertEquals('application/pdf', $pdfRes->headers->get('content-type'));
     }
 }

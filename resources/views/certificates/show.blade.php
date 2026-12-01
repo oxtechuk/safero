@@ -231,7 +231,7 @@
                         {{ $certificate->date_of_manufacture ?? '—' }}
                     @endif
                 </div>
-                <div class="p-1.5 font-bold">{{ $certificate->reference_standard }}</div>
+                <div class="p-1.5 font-bold">{{ $certificate->isFieldVisible('reference_standard') ? $certificate->reference_standard : '—' }}</div>
             </div>
 
             <!-- Row 3: Equipment Details -->
@@ -246,32 +246,62 @@
                     @if($certificate->equipment_type === 'crane')
                         <!-- Crane Specifications Compact Grid -->
                         <div class="grid grid-cols-2 gap-x-4 gap-y-0.5 text-xs text-slate-700 bg-slate-50 p-2 rounded border border-slate-300">
-                            <div><strong class="text-slate-900">Manufacturer:</strong> {{ $certificate->manufacturer ?: '—' }}</div>
-                            <div><strong class="text-slate-900">Model:</strong> {{ $certificate->model ?: '—' }}</div>
-                            <div><strong class="text-slate-900">Capacity:</strong> {{ $certificate->capacity ?: '—' }}</div>
-                            <div><strong class="text-slate-900">Chassis No.:</strong> <span class="font-bold text-[#0E4DA4]">{{ $certificate->chassis_no ?: '—' }}</span></div>
-                            <div><strong class="text-slate-900">Main Wire:</strong> {{ $certificate->main_wire ?: '—' }}</div>
-                            <div><strong class="text-slate-900">Hook Block:</strong> {{ $certificate->hook_block ?: '—' }}</div>
+                            @if($certificate->isFieldVisible('manufacturer'))
+                                <div><strong class="text-slate-900">Manufacturer:</strong> {{ $certificate->manufacturer ?: '—' }}</div>
+                            @endif
+                            @if($certificate->isFieldVisible('model'))
+                                <div><strong class="text-slate-900">Model:</strong> {{ $certificate->model ?: '—' }}</div>
+                            @endif
+                            @if($certificate->isFieldVisible('capacity'))
+                                <div><strong class="text-slate-900">Capacity:</strong> {{ $certificate->capacity ?: '—' }}</div>
+                            @endif
+                            @if($certificate->chassis_no || !$certificate->template_id)
+                                <div><strong class="text-slate-900">Chassis No.:</strong> <span class="font-bold text-[#0E4DA4]">{{ $certificate->chassis_no ?: '—' }}</span></div>
+                            @endif
+                            @if($certificate->main_wire || !$certificate->template_id)
+                                <div><strong class="text-slate-900">Main Wire:</strong> {{ $certificate->main_wire ?: '—' }}</div>
+                            @endif
+                            @if($certificate->hook_block || !$certificate->template_id)
+                                <div><strong class="text-slate-900">Hook Block:</strong> {{ $certificate->hook_block ?: '—' }}</div>
+                            @endif
                         </div>
                     @elseif($certificate->equipment_type === 'accessory')
                         <!-- Lifting Accessories Breakdown -->
                         <div class="flex flex-wrap items-center gap-4 text-xs text-slate-700 bg-slate-50 p-1.5 rounded border border-slate-300">
-                            <div><strong class="text-slate-900">SWL:</strong> <span class="font-bold text-[#0E4DA4]">{{ $certificate->swl }}</span></div>
+                            @if($certificate->isFieldVisible('swl'))
+                                <div><strong class="text-slate-900">SWL:</strong> <span class="font-bold text-[#0E4DA4]">{{ $certificate->swl }}</span></div>
+                            @endif
                             <div><strong class="text-slate-900">Quantity:</strong> {{ $certificate->quantity }}</div>
-                            @if($certificate->length)
+                            @if($certificate->isFieldVisible('length') && $certificate->length)
                                 <div><strong class="text-slate-900">Length:</strong> {{ $certificate->length }}</div>
                             @endif
-                            @if($certificate->safety_factor)
+                            @if($certificate->isFieldVisible('safety_factor') && $certificate->safety_factor)
                                 <div><strong class="text-slate-900">Safety factor:</strong> <span class="font-bold text-emerald-700">{{ $certificate->safety_factor }}</span></div>
                             @endif
                         </div>
                     @else
                         <!-- General / Pallets / CCUs -->
                         <div class="text-xs text-slate-700">
-                            @if($certificate->dimensions)
+                            @if($certificate->isFieldVisible('dimensions') && $certificate->dimensions)
                                 <p class="mb-0.5"><strong class="text-slate-900">Dimensions:</strong> {{ $certificate->dimensions }}</p>
                             @endif
-                            <p class="font-bold text-[#0E4DA4]">SWL : {{ $certificate->swl }} &nbsp;&nbsp;|&nbsp;&nbsp; Quantity : {{ sprintf('%02d', $certificate->quantity) }}</p>
+                            <p class="font-bold text-[#0E4DA4]">
+                                @if($certificate->isFieldVisible('swl'))
+                                    SWL : {{ $certificate->swl }} &nbsp;&nbsp;|&nbsp;&nbsp;
+                                @endif
+                                Quantity : {{ sprintf('%02d', $certificate->quantity) }}
+                            </p>
+                        </div>
+                    @endif
+
+                    @if(!empty($certificate->custom_specifications) && count($certificate->custom_specifications) > 0)
+                        <div class="grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-slate-700 bg-blue-50/40 p-2 rounded border border-blue-200 mt-1.5">
+                            @foreach($certificate->custom_specifications as $specItem)
+                                <div>
+                                    <strong class="text-slate-900">{{ $specItem['name'] ?? $specItem['label'] ?? 'Spec' }}:</strong>
+                                    <span>{{ $specItem['value'] ?? '—' }}</span>
+                                </div>
+                            @endforeach
                         </div>
                     @endif
                 </div>
@@ -282,7 +312,7 @@
             </div>
 
             <!-- Optional Row: Load Test Details (For Cranes or when load test data is present) -->
-            @if($certificate->equipment_type === 'crane' || $certificate->load_test_cert_no || $certificate->date_of_load_test)
+            @if((!$certificate->template_id && $certificate->equipment_type === 'crane') || $certificate->load_test_cert_no || $certificate->date_of_load_test)
                 <div class="grid grid-cols-4 border-b border-slate-700 bg-[#E2EEFB] text-[#0A3778]">
                     <div class="p-1.5 border-r border-slate-700 font-bold">Load Test Certificate Number</div>
                     <div class="p-1.5 border-r border-slate-700 font-bold">Date of Load Test</div>

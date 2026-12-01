@@ -2016,5 +2016,11 @@
     "حذف المهام متاح لمدير النظام فقط.": "Deleting tasks is restricted to system administrators only.",
     "تم تحديث حالة المهمة بنجاح.": "Task status updated successfully.",
     "تم حذف المهمة بنجاح.": "Task deleted successfully.",
-    "رابط التحقق من الشهادات (WordPress)": "Certificate Verification URL (WordPress)"
+    "رابط التحقق من الشهادات (WordPress)": "Certificate Verification URL (WordPress)",
+    "الحقول والمواصفات المخصصة (قالب:": "Custom Fields & Specifications (Template:",
+    "اختيار قالب الشهادة": "Select Certificate Template",
+    "القالب المفعّل:": "Active Template:",
+    "ابحث باسم القالب أو اختر من القائمة...": "Search by template name or pick from the list...",
+    "عرض القوالب": "Show Templates",
+    "لا توجد قوالب مطابقة لبحثك": "No templates match your search"
 }

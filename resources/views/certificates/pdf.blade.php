@@ -14,8 +14,8 @@
         body {
             font-family: 'DejaVu Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
             color: #0f172a;
-            font-size: 8.5px;
-            line-height: 1.25;
+            font-size: 9.8px;
+            line-height: 1.38;
             margin: 0;
             padding: 0;
             background-color: #ffffff;
@@ -49,17 +49,17 @@
         .content-area {
             position: relative;
             z-index: 10;
-            padding-top: 172px;
-            padding-left: 28px;
-            padding-right: 28px;
-            padding-bottom: 25px;
+            padding-top: 162px;
+            padding-left: 24px;
+            padding-right: 24px;
+            padding-bottom: 20px;
         }
         .title-block {
             text-align: center;
-            margin-bottom: 7px;
+            margin-bottom: 10px;
         }
         .main-heading {
-            font-size: 13.5px;
+            font-size: 15px;
             font-weight: 900;
             color: #0E4DA4;
             letter-spacing: 0.5px;
@@ -67,28 +67,28 @@
             margin: 0;
         }
         .compliance-subtext {
-            font-size: 8px;
+            font-size: 9px;
             color: #374151;
-            margin-top: 2px;
+            margin-top: 3px;
             font-weight: 500;
         }
         .cert-table {
             width: 100%;
             border-collapse: collapse;
             border: 1.5px solid #0f172a;
-            margin-bottom: 6px;
-            font-size: 9px;
+            margin-bottom: 8px;
+            font-size: 10px;
         }
         .cert-table th, .cert-table td {
             border: 1px solid #1e293b;
-            padding: 3.5px 5.5px;
+            padding: 5.5px 7px;
             vertical-align: middle;
         }
         .th-cell {
             background-color: #DCECFB;
             font-weight: bold;
             color: #0A3778;
-            font-size: 9px;
+            font-size: 9.8px;
         }
         .bold-val {
             font-weight: bold;
@@ -96,62 +96,62 @@
         }
         .safe-decision-box {
             font-weight: 900;
-            font-size: 10.5px;
+            font-size: 12px;
             text-align: center;
         }
         .sign-area-table {
             width: 100%;
             border-collapse: collapse;
             border: 1.5px solid #0f172a;
-            margin-bottom: 4px;
+            margin-bottom: 8px;
         }
         .sign-area-table td {
             border: 1px solid #1e293b;
             vertical-align: top;
-            padding: 2.5px 4px;
+            padding: 4px 6px;
         }
         .sign-title {
-            font-size: 7.8px;
+            font-size: 8.6px;
             font-weight: bold;
             color: #0f172a;
             text-align: center;
             display: block;
-            margin-bottom: 2px;
+            margin-bottom: 3px;
         }
         .sign-person-name {
-            font-size: 8.5px;
+            font-size: 9.8px;
             font-weight: bold;
             text-align: center;
             display: block;
             color: #000000;
         }
         .sign-graphic-box {
-            height: 38px;
+            height: 44px;
             text-align: center;
             vertical-align: middle;
         }
         .sign-img {
-            max-height: 36px;
-            max-width: 130px;
+            max-height: 40px;
+            max-width: 135px;
             display: inline-block;
         }
         .stamp-img {
-            max-height: 58px;
-            max-width: 85px;
+            max-height: 62px;
+            max-width: 90px;
             display: inline-block;
         }
         .qr-img {
-            width: 55px;
-            height: 55px;
+            width: 58px;
+            height: 58px;
             display: inline-block;
         }
         .disclaimer-box {
-            font-size: 6.8px;
+            font-size: 7.5px;
             color: #374151;
             text-align: justify;
-            line-height: 1.2;
+            line-height: 1.32;
             border: 1px solid #1e293b;
-            padding: 3px 5px;
+            padding: 5px 7px;
             background-color: #ffffff;
         }
         /* Page 2: Checklist Table */
@@ -159,11 +159,11 @@
             width: 100%;
             border-collapse: collapse;
             border: 1.5px solid #0f172a;
-            font-size: 8px;
+            font-size: 9px;
         }
         .checklist-table th, .checklist-table td {
             border: 1px solid #1e293b;
-            padding: 2.2px 4px;
+            padding: 3.5px 5.5px;
             vertical-align: middle;
         }
     </style>
@@ -197,7 +197,7 @@
                 </tr>
                 <tr>
                     <td class="bold-val">{{ $certificate->thorough_examination_date?->format('d/m/Y') }}</td>
-                    <td class="bold-val" style="color: #0E4DA4; font-size: 9px;">{{ $certificate->certificate_number }}</td>
+                    <td class="bold-val" style="color: #0E4DA4; font-size: 10.5px;">{{ $certificate->certificate_number }}</td>
                     <td class="bold-val" style="{{ $certificate->next_examination_due_date?->isPast() ? 'color:#b91c1c;' : '' }}">
                         {{ $certificate->next_examination_due_date?->format('d/m/Y') }}
                     </td>
@@ -219,7 +219,7 @@
                     <td>
                         <strong style="color: #000;">{{ arabic_pdf($certificate->customer?->name) }}</strong>
                         @if($certificate->customer?->address && $certificate->customer->address !== $certificate->examination_address)
-                            <br><span style="font-size: 7.5px; color: #4b5563;">{{ arabic_pdf($certificate->customer->address) }}</span>
+                            <br><span style="font-size: 8.5px; color: #4b5563;">{{ arabic_pdf($certificate->customer->address) }}</span>
                         @endif
                     </td>
                     <td>{{ arabic_pdf($certificate->examination_address ?: 'Owner Yard') }}</td>
@@ -230,7 +230,7 @@
                             {{ $certificate->date_of_manufacture ?: '—' }}
                         @endif
                     </td>
-                    <td class="bold-val">{{ $certificate->reference_standard }}</td>
+                    <td class="bold-val">{{ $certificate->isFieldVisible('reference_standard') ? $certificate->reference_standard : '—' }}</td>
                 </tr>
             </table>
 
@@ -241,69 +241,103 @@
                     <td class="th-cell" style="width: 32%;">Equipment ID</td>
                 </tr>
                 <tr>
-                    <td style="min-height: 55px; vertical-align: top;">
-                        <strong style="font-size: 9.5px; color: #000; display: block; margin-bottom: 2px;">
+                    <td style="min-height: 68px; vertical-align: top;">
+                        <strong style="font-size: 10.8px; color: #000; display: block; margin-bottom: 4px;">
                             {{ arabic_pdf($certificate->equipment_description) }}
                         </strong>
 
                         @if($certificate->equipment_type === 'crane')
                             <!-- Crane Specifications (Compact 2-Column Table to save height) -->
-                            <table style="width: 100%; border-collapse: collapse; margin-top: 2px; font-size: 7.8px;">
-                                <tr>
-                                    <td style="border: none; padding: 1px 2px; width: 50%;">
-                                        <strong>Manufacturer:</strong> {{ arabic_pdf($certificate->manufacturer ?: '—') }}
-                                    </td>
-                                    <td style="border: none; padding: 1px 2px; width: 50%;">
-                                        <strong>Model:</strong> {{ arabic_pdf($certificate->model ?: '—') }}
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td style="border: none; padding: 1px 2px;">
-                                        <strong>Capacity:</strong> {{ $certificate->capacity ?: '—' }}
-                                    </td>
-                                    <td style="border: none; padding: 1px 2px;">
-                                        <strong>Chassis No.:</strong> <span style="color: #0E4DA4; font-weight: bold;">{{ $certificate->chassis_no ?: '—' }}</span>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td style="border: none; padding: 1px 2px;">
-                                        <strong>Main Wire:</strong> {{ $certificate->main_wire ?: '—' }}
-                                    </td>
-                                    <td style="border: none; padding: 1px 2px;">
-                                        <strong>Main Hook Block:</strong> {{ $certificate->hook_block ?: '—' }}
-                                    </td>
-                                </tr>
+                            <table style="width: 100%; border-collapse: collapse; margin-top: 3px; font-size: 9.2px;">
+                                @if($certificate->isFieldVisible('manufacturer') || $certificate->isFieldVisible('model'))
+                                    <tr>
+                                        @if($certificate->isFieldVisible('manufacturer'))
+                                            <td style="border: none; padding: 2px 3px; width: 50%;">
+                                                <strong>Manufacturer:</strong> {{ arabic_pdf($certificate->manufacturer ?: '—') }}
+                                            </td>
+                                        @endif
+                                        @if($certificate->isFieldVisible('model'))
+                                            <td style="border: none; padding: 2px 3px; width: 50%;">
+                                                <strong>Model:</strong> {{ arabic_pdf($certificate->model ?: '—') }}
+                                            </td>
+                                        @endif
+                                    </tr>
+                                @endif
+                                @if($certificate->isFieldVisible('capacity') || $certificate->chassis_no)
+                                    <tr>
+                                        @if($certificate->isFieldVisible('capacity'))
+                                            <td style="border: none; padding: 2px 3px;">
+                                                <strong>Capacity:</strong> {{ $certificate->capacity ?: '—' }}
+                                            </td>
+                                        @endif
+                                        @if($certificate->chassis_no || !$certificate->template_id)
+                                            <td style="border: none; padding: 2px 3px;">
+                                                <strong>Chassis No.:</strong> <span style="color: #0E4DA4; font-weight: bold;">{{ $certificate->chassis_no ?: '—' }}</span>
+                                            </td>
+                                        @endif
+                                    </tr>
+                                @endif
+                                @if($certificate->main_wire || $certificate->hook_block || !$certificate->template_id)
+                                    <tr>
+                                        <td style="border: none; padding: 2px 3px;">
+                                            <strong>Main Wire:</strong> {{ $certificate->main_wire ?: '—' }}
+                                        </td>
+                                        <td style="border: none; padding: 2px 3px;">
+                                            <strong>Main Hook Block:</strong> {{ $certificate->hook_block ?: '—' }}
+                                        </td>
+                                    </tr>
+                                @endif
                             </table>
                         @elseif($certificate->equipment_type === 'accessory')
                             <!-- Lifting Accessories / Slings Specifications -->
-                            <div style="font-size: 8px; line-height: 1.3;">
+                            <div style="font-size: 9.5px; line-height: 1.45;">
                                 <div><strong>Quantity:</strong> {{ $certificate->quantity }}</div>
-                                @if($certificate->length)
+                                @if($certificate->isFieldVisible('length') && $certificate->length)
                                     <div><strong>Length:</strong> {{ $certificate->length }}</div>
                                 @endif
-                                @if($certificate->safety_factor)
+                                @if($certificate->isFieldVisible('safety_factor') && $certificate->safety_factor)
                                     <div><strong>Safety factor:</strong> {{ $certificate->safety_factor }}</div>
                                 @endif
                             </div>
                         @else
                             <!-- General / Pallets / Beams -->
-                            <div style="font-size: 8px; line-height: 1.3;">
-                                @if($certificate->dimensions)
+                            <div style="font-size: 9.5px; line-height: 1.45;">
+                                @if($certificate->isFieldVisible('dimensions') && $certificate->dimensions)
                                     <div><strong>Dimensions:</strong> {{ arabic_pdf($certificate->dimensions) }}</div>
                                 @endif
-                                <div><strong>SWL :</strong> {{ $certificate->swl }}</div>
+                                @if($certificate->isFieldVisible('swl'))
+                                    <div><strong>SWL :</strong> {{ $certificate->swl }}</div>
+                                @endif
                                 <div><strong>Quantity :-</strong> {{ sprintf('%02d', $certificate->quantity) }}</div>
                             </div>
                         @endif
+
+                        @if(!empty($certificate->custom_specifications) && count($certificate->custom_specifications) > 0)
+                            <table style="width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 9px;">
+                                @foreach(array_chunk($certificate->custom_specifications, 2) as $specPair)
+                                    <tr>
+                                        @foreach($specPair as $specItem)
+                                            <td style="border: none; padding: 2px 3px; width: 50%;">
+                                                <strong>{{ arabic_pdf($specItem['name'] ?? $specItem['label'] ?? 'Spec') }}:</strong>
+                                                {{ arabic_pdf($specItem['value'] ?? '—') }}
+                                            </td>
+                                        @endforeach
+                                        @if(count($specPair) === 1)
+                                            <td style="border: none; padding: 2px 3px; width: 50%;"></td>
+                                        @endif
+                                    </tr>
+                                @endforeach
+                            </table>
+                        @endif
                     </td>
-                    <td style="font-family: monospace; font-size: 8.5px; vertical-align: middle; text-align: center;">
+                    <td style="font-family: monospace; font-size: 10px; vertical-align: middle; text-align: center;">
                         <div style="white-space: pre-line; font-weight: bold; color: #0E4DA4;">{{ $certificate->equipment_id_range ?: '—' }}</div>
                     </td>
                 </tr>
             </table>
 
             <!-- Table 2b: Load Test Details (When Applicable) -->
-            @if($certificate->equipment_type === 'crane' || $certificate->load_test_cert_no || $certificate->date_of_load_test)
+            @if((!$certificate->template_id && $certificate->equipment_type === 'crane') || $certificate->load_test_cert_no || $certificate->date_of_load_test)
                 <table class="cert-table">
                     <tr>
                         <td class="th-cell" style="width: 25%;">Load Test Certificate Number</td>
@@ -375,7 +409,7 @@
             <!-- Table 6: Statutory Safety Decision -->
             <table class="cert-table">
                 <tr>
-                    <td style="width: 80%; font-weight: bold; font-size: 9px; vertical-align: middle;">Is the Equipment Safe to Operate</td>
+                    <td style="width: 80%; font-weight: bold; font-size: 10.5px; vertical-align: middle;">Is the Equipment Safe to Operate</td>
                     <td class="safe-decision-box" style="width: 20%; {{ $certificate->is_safe_to_operate ? 'background-color: #EAF5EA; color: #15803d;' : 'background-color: #FEE2E2; color: #B91C1C;' }}">
                         {{ $certificate->is_safe_to_operate ? 'Yes' : 'No' }}
                     </td>

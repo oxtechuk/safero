@@ -29,27 +29,58 @@
 @section('content')
 <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-4">
 
-    <!-- Secondary Submenu & Template Selector Bar -->
-    <div class="bg-white rounded-xl border border-slate-200 p-3 shadow-2xs space-y-2">
+    <!-- Practical Template Selector Card (Search & Select Only) -->
+    @php
+        $templateOptions = $templates->map(fn ($tmpl) => [
+            'id' => $tmpl->id,
+            'name' => $tmpl->name,
+            'type_label' => $tmpl->equipment_type_label,
+            'swl' => $tmpl->swl,
+            'url' => route('certificates.create', ['template_id' => $tmpl->id]),
+        ])->values();
+    @endphp
+    <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-2xs space-y-2.5"
+         x-data="{
+            open: false,
+            search: '',
+            templates: {{ json_encode($templateOptions) }},
+            get filtered() {
+                const q = this.search.trim().toLowerCase();
+                if (!q) return this.templates;
+                return this.templates.filter(t =>
+                    (t.name && t.name.toLowerCase().includes(q)) ||
+                    (t.type_label && t.type_label.toLowerCase().includes(q)) ||
+                    (t.swl && t.swl.toLowerCase().includes(q))
+                );
+            }
+         }"
+         @click.outside="open = false">
         <div class="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-slate-100">
-            <div class="flex items-center gap-1.5 flex-wrap">
-                <a href="{{ route('certificates.index') }}" class="px-2.5 py-1 rounded text-xs font-bold text-slate-600 hover:bg-slate-100 transition">
+            <div class="flex items-center gap-2 flex-wrap">
+                <a href="{{ route('certificates.index') }}" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 transition">
                     ← {{ __('سجل الشهادات') }}
                 </a>
                 <span class="text-slate-300">|</span>
-                <span class="text-xs font-bold text-slate-700">{{ __('نوع الفحص:') }}</span>
-                <a href="{{ route('certificates.create', ['type' => 'crane']) }}" class="px-2.5 py-1 rounded text-xs font-bold transition {{ $type === 'crane' ? 'bg-[#0E4DA4] text-white shadow-2xs' : 'bg-slate-100 hover:bg-slate-200 text-slate-700' }}">
-                    {{ __('أوناش (Crane)') }}
-                </a>
-                <a href="{{ route('certificates.create', ['type' => 'accessory']) }}" class="px-2.5 py-1 rounded text-xs font-bold transition {{ $type === 'accessory' ? 'bg-[#0E4DA4] text-white shadow-2xs' : 'bg-slate-100 hover:bg-slate-200 text-slate-700' }}">
-                    {{ __('مهمات رفع (Accessory)') }}
-                </a>
-                <a href="{{ route('certificates.create', ['type' => 'general']) }}" class="px-2.5 py-1 rounded text-xs font-bold transition {{ $type === 'general' ? 'bg-[#0E4DA4] text-white shadow-2xs' : 'bg-slate-100 hover:bg-slate-200 text-slate-700' }}">
-                    {{ __('عام وباليتات (General)') }}
-                </a>
+                <span class="text-xs font-extrabold text-slate-800">{{ __('اختيار قالب الشهادة') }}</span>
+                <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold font-en">{{ $templates->count() }}</span>
             </div>
 
             <div class="flex items-center gap-2">
+                @if($activeTemplate)
+                    <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-[#0E4DA4] border border-blue-200 font-bold text-[11px] flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-[#0E4DA4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        <span>{{ __('القالب المفعّل:') }} <strong>{{ $activeTemplate->name }}</strong></span>
+                    </span>
+                    <a href="{{ route('certificates.create') }}" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-[11px] font-bold transition">
+                        {{ __('إلغاء القالب') }}
+                    </a>
+                @elseif($renewCertificate)
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 border border-slate-200 font-bold text-[11px] flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                        <span>{{ __('تجديد فحص دوري للشهادة:') }} <strong class="font-mono">{{ $renewCertificate->certificate_number }}</strong></span>
+                    </span>
+                @endif
+
                 <a href="{{ route('certificate-templates.index') }}" class="px-3 py-1 rounded-lg border border-slate-200 bg-white text-[#0E4DA4] hover:bg-slate-50 text-xs font-bold transition flex items-center gap-1.5 shadow-2xs">
                     <img src="{{ asset('branding/IsoOx-icons/web_studio.svg') }}" class="w-4 h-4 object-contain" alt="">
                     <span>{{ __('ستوديو قوالب الفحص') }}</span>
@@ -57,46 +88,43 @@
             </div>
         </div>
 
-        <!-- Studio Template Quick-Apply Bar -->
-        <div class="flex items-center justify-between gap-3 flex-wrap bg-slate-50 p-2 rounded-lg border border-slate-200/80 text-xs">
-            <div class="flex items-center gap-2 flex-grow sm:flex-grow-0">
-                <span class="font-bold text-slate-700 whitespace-nowrap flex items-center gap-1">
-                    <span class="w-2 h-2 rounded-full bg-[#0E4DA4]"></span>
-                    <span>{{ __('تحميل قالب فحص من الاستوديو:') }}</span>
-                </span>
-                <select onchange="if(this.value) window.location.href=this.value;" class="bg-white border border-slate-300 rounded-md py-1 px-2.5 text-xs text-slate-800 font-semibold focus:outline-none focus:ring-1 focus:ring-[#0E4DA4] max-w-[280px]">
-                    <option value="{{ route('certificates.create', ['type' => $type]) }}">{{ __('-- اختر قالباً لتعبئة البيانات تلقائياً --') }}</option>
-                    @foreach($templates as $tmpl)
-                        <option value="{{ route('certificates.create', ['template_id' => $tmpl->id]) }}" {{ ($activeTemplate && $activeTemplate->id == $tmpl->id) ? 'selected' : '' }}>
-                            {{ $tmpl->name }} [{{ $tmpl->equipment_type_label }} - {{ $tmpl->swl }}]
-                        </option>
-                    @endforeach
-                </select>
+        <!-- Searchable Template Picker -->
+        <div class="relative">
+            <div class="flex items-center gap-2 bg-slate-50 border border-slate-300 rounded-lg px-3 py-1.5 focus-within:border-[#0E4DA4] focus-within:ring-1 focus-within:ring-[#0E4DA4] focus-within:bg-white transition">
+                <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <input type="text"
+                       x-model="search"
+                       @focus="open = true"
+                       @input="open = true"
+                       placeholder="{{ __('ابحث باسم القالب أو اختر من القائمة...') }}"
+                       class="w-full bg-transparent text-xs font-semibold text-slate-800 placeholder-slate-400 outline-none">
+                <button type="button" x-show="search.length > 0" @click="search = ''; open = true" class="text-slate-400 hover:text-slate-600 text-xs font-bold px-1">✕</button>
+                <button type="button" @click="open = !open" class="text-slate-500 hover:text-[#0E4DA4] text-xs font-bold flex items-center gap-1 shrink-0 border-r border-slate-200 pr-2">
+                    <span>{{ __('عرض القوالب') }}</span>
+                    <svg class="w-3.5 h-3.5 transition-transform" :class="open ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </button>
             </div>
 
-            @if($activeTemplate)
-                <div class="flex items-center gap-2">
-                    <span class="px-2.5 py-1 rounded-md bg-blue-50 text-[#0E4DA4] border border-blue-200 font-bold text-[11px] flex items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5 text-[#0E4DA4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                        <span>{{ __('تم تفعيل القالب:') }} <strong>{{ $activeTemplate->name }}</strong></span>
-                    </span>
-                    <a href="{{ route('certificates.create', ['type' => $type]) }}" class="text-[11px] text-rose-600 hover:underline font-bold">
-                        {{ __('إلغاء القالب') }}
+            <!-- Dropdown Results List -->
+            <div x-show="open" x-cloak
+                 class="absolute z-40 mt-1.5 w-full bg-white border border-slate-200 rounded-xl shadow-lg max-h-72 overflow-y-auto divide-y divide-slate-100">
+                <template x-if="filtered.length === 0">
+                    <div class="p-4 text-center text-xs text-slate-500 font-semibold">
+                        {{ __('لا توجد قوالب مطابقة لبحثك') }}
+                    </div>
+                </template>
+                <template x-for="tmpl in filtered" :key="tmpl.id">
+                    <a :href="tmpl.url"
+                       class="flex items-center justify-between gap-3 px-3.5 py-2 hover:bg-blue-50/70 transition text-xs {{ $activeTemplate ? '' : '' }}"
+                       :class="tmpl.id == {{ $activeTemplate?->id ?? 'null' }} ? 'bg-blue-50 text-[#0E4DA4] font-bold' : 'text-slate-800'">
+                        <span class="font-bold truncate" x-text="tmpl.name"></span>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <span x-show="tmpl.swl" class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-mono font-bold" x-text="tmpl.swl"></span>
+                            <span class="px-2 py-0.5 rounded bg-blue-50 text-[#0E4DA4] text-[10px] font-semibold" x-text="tmpl.type_label"></span>
+                        </div>
                     </a>
-                </div>
-            @elseif($renewCertificate)
-                <div class="flex items-center gap-2">
-                    <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-800 border border-slate-200 font-bold text-[11px] flex items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                        <span>{{ __('تجديد فحص دوري للشهادة:') }} <strong class="font-mono">{{ $renewCertificate->certificate_number }}</strong></span>
-                    </span>
-                    <a href="{{ route('certificates.create', ['type' => $type]) }}" class="text-[11px] text-rose-600 hover:underline font-bold">
-                        {{ __('إلغاء') }}
-                    </a>
-                </div>
-            @else
-                <span class="text-[11px] text-slate-500">{{ __('اختر قالباً جاهزاً من الاستوديو لتعبئة المواصفات والأدوات تلقائياً') }}</span>
-            @endif
+                </template>
+            </div>
         </div>
     </div>
 
@@ -106,6 +134,9 @@
         <input type="hidden" name="equipment_type" value="{{ $type }}">
         @if($activeTemplate)
             <input type="hidden" name="template_id" value="{{ $activeTemplate->id }}">
+            @foreach($templateHiddenFields ?? [] as $hf)
+                <input type="hidden" name="hidden_fields[]" value="{{ $hf }}">
+            @endforeach
         @endif
 
         <!-- CARD 1: Certificate & Customer Meta (Compact 4-Column Grid) -->
@@ -179,23 +210,29 @@
                            class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
                 </div>
 
-                <div>
-                    <label for="reference_standard" class="block font-bold text-slate-700 mb-1">
-                        {{ __('المواصفة المرجعية') }} <span class="text-red-500">*</span>
-                    </label>
-                    <input type="text" name="reference_standard" id="reference_standard" 
-                           value="{{ old('reference_standard', $activeTemplate?->reference_standard ?? ($renewCertificate?->reference_standard ?? ($type === 'crane' ? 'EN 13000' : ($type === 'accessory' ? 'BS EN 1492-2' : 'ASTM A6')))) }}" required 
-                           class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
-                </div>
+                @php $hiddenFields = $templateHiddenFields ?? []; @endphp
 
-                <div>
-                    <label for="swl" class="block font-bold text-slate-700 mb-1">
-                        {{ __('الحمل الآمن (SWL)') }} <span class="text-red-500">*</span>
-                    </label>
-                    <input type="text" name="swl" id="swl" 
-                           value="{{ old('swl', $activeTemplate?->swl ?? ($renewCertificate?->swl ?? ($type === 'crane' ? '90  Ton' : ($type === 'accessory' ? '30 Ton' : '70  Ton')))) }}" required
-                           class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en font-bold text-[#0E4DA4] outline-none">
-                </div>
+                @if(!in_array('reference_standard', $hiddenFields, true))
+                    <div>
+                        <label for="reference_standard" class="block font-bold text-slate-700 mb-1">
+                            {{ __('المواصفة المرجعية') }} <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" name="reference_standard" id="reference_standard" 
+                               value="{{ old('reference_standard', $activeTemplate ? $activeTemplate->reference_standard : ($renewCertificate?->reference_standard ?? ($type === 'crane' ? 'EN 13000' : ($type === 'accessory' ? 'BS EN 1492-2' : 'ASTM A6')))) }}" required 
+                               class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
+                    </div>
+                @endif
+
+                @if(!in_array('swl', $hiddenFields, true))
+                    <div>
+                        <label for="swl" class="block font-bold text-slate-700 mb-1">
+                            {{ __('الحمل الآمن (SWL)') }} <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" name="swl" id="swl" 
+                               value="{{ old('swl', $activeTemplate ? $activeTemplate->swl : ($renewCertificate?->swl ?? ($type === 'crane' ? '90  Ton' : ($type === 'accessory' ? '30 Ton' : '70  Ton')))) }}" required
+                               class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en font-bold text-[#0E4DA4] outline-none">
+                    </div>
+                @endif
             </div>
         </div>
 
@@ -219,57 +256,65 @@
                                 {{ __('وصف المعدة (Description)') }} <span class="text-red-500">*</span>
                             </label>
                             <input type="text" name="equipment_description" id="equipment_description" 
-                                   value="{{ old('equipment_description', $activeTemplate?->description ?: ($activeTemplate?->name ?? ($renewCertificate?->equipment_description ?? 'Mobile Telescopic Crane'))) }}" required
+                                   value="{{ old('equipment_description', $activeTemplate ? ($activeTemplate->equipment_description ?: $activeTemplate->name) : ($renewCertificate?->equipment_description ?? 'Mobile Telescopic Crane')) }}" required
                                    class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] outline-none font-semibold">
                         </div>
-                        <div>
-                            <label for="manufacturer" class="block font-bold text-slate-700 mb-1">{{ __('الشركة المصنعة (Manufacturer)') }}</label>
-                            <input type="text" name="manufacturer" id="manufacturer" value="{{ old('manufacturer', $activeTemplate?->default_manufacturer ?? ($renewCertificate?->manufacturer ?? 'Liebherr')) }}" placeholder="Liebherr / Grove" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
-                        </div>
+                        @if(!in_array('manufacturer', $hiddenFields, true))
+                            <div>
+                                <label for="manufacturer" class="block font-bold text-slate-700 mb-1">{{ __('الشركة المصنعة (Manufacturer)') }}</label>
+                                <input type="text" name="manufacturer" id="manufacturer" value="{{ old('manufacturer', $activeTemplate ? $activeTemplate->manufacturer : ($renewCertificate?->manufacturer ?? 'Liebherr')) }}" placeholder="Liebherr / Grove" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
+                            </div>
+                        @endif
                     </div>
 
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                        <div>
-                            <label for="model" class="block font-bold text-slate-700 mb-1">{{ __('الموديل (Model)') }}</label>
-                            <input type="text" name="model" id="model" value="{{ old('model', $activeTemplate?->default_model ?? ($renewCertificate?->model ?? 'LTM 1090-4.1')) }}" placeholder="LTM 1090-4.1" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
-                        </div>
-                        <div>
-                            <label for="capacity" class="block font-bold text-slate-700 mb-1">{{ __('السعة (Capacity)') }}</label>
-                            <input type="text" name="capacity" id="capacity" value="{{ old('capacity', $activeTemplate?->swl ?? ($renewCertificate?->capacity ?? '90 Ton')) }}" placeholder="90 Ton" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
-                        </div>
+                        @if(!in_array('model', $hiddenFields, true))
+                            <div>
+                                <label for="model" class="block font-bold text-slate-700 mb-1">{{ __('الموديل (Model)') }}</label>
+                                <input type="text" name="model" id="model" value="{{ old('model', $activeTemplate ? $activeTemplate->model : ($renewCertificate?->model ?? 'LTM 1090-4.1')) }}" placeholder="LTM 1090-4.1" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
+                            </div>
+                        @endif
+                        @if(!in_array('capacity', $hiddenFields, true))
+                            <div>
+                                <label for="capacity" class="block font-bold text-slate-700 mb-1">{{ __('السعة (Capacity)') }}</label>
+                                <input type="text" name="capacity" id="capacity" value="{{ old('capacity', $activeTemplate ? ($activeTemplate->capacity ?: $activeTemplate->swl) : ($renewCertificate?->capacity ?? '90 Ton')) }}" placeholder="90 Ton" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
+                            </div>
+                        @endif
                         <div>
                             <label for="chassis_no" class="block font-bold text-slate-700 mb-1">{{ __('رقم الشاسيه / السيريال') }}</label>
-                            <input type="text" name="chassis_no" id="chassis_no" value="{{ old('chassis_no', $renewCertificate?->chassis_no ?? '071490') }}" placeholder="071490" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en font-bold outline-none">
+                            <input type="text" name="chassis_no" id="chassis_no" value="{{ old('chassis_no', $activeTemplate ? '' : ($renewCertificate?->chassis_no ?? '071490')) }}" placeholder="071490" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en font-bold outline-none">
                         </div>
                         <div>
                             <label for="date_of_manufacture" class="block font-bold text-slate-700 mb-1">{{ __('سنة الصنع (Year)') }}</label>
-                            <input type="text" name="date_of_manufacture" id="date_of_manufacture" value="{{ old('date_of_manufacture', $renewCertificate?->date_of_manufacture ?? '2008') }}" placeholder="2008" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
+                            <input type="text" name="date_of_manufacture" id="date_of_manufacture" value="{{ old('date_of_manufacture', $activeTemplate ? '' : ($renewCertificate?->date_of_manufacture ?? '2008')) }}" placeholder="2008" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                        <div>
-                            <label for="main_wire" class="block font-bold text-slate-700 mb-1">{{ __('قطر الواير الرئيسي') }}</label>
-                            <input type="text" name="main_wire" id="main_wire" value="{{ old('main_wire', '19 mm') }}" placeholder="19 mm" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
+                    @if(!$activeTemplate)
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <div>
+                                <label for="main_wire" class="block font-bold text-slate-700 mb-1">{{ __('قطر الواير الرئيسي') }}</label>
+                                <input type="text" name="main_wire" id="main_wire" value="{{ old('main_wire', '19 mm') }}" placeholder="19 mm" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
+                            </div>
+                            <div>
+                                <label for="hook_block" class="block font-bold text-slate-700 mb-1">{{ __('سعة الهوك الرئيسي') }}</label>
+                                <input type="text" name="hook_block" id="hook_block" value="{{ old('hook_block', '59.2 Ton') }}" placeholder="59.2 Ton" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
+                            </div>
+                            <div>
+                                <label for="load_test_cert_no" class="block font-bold text-slate-700 mb-1">{{ __('رقم شهادة تجربة الحمل') }}</label>
+                                <input type="text" name="load_test_cert_no" id="load_test_cert_no" value="{{ old('load_test_cert_no', 'SAF/RS/2026090101') }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
+                            </div>
+                            <div>
+                                <label for="date_of_load_test" class="block font-bold text-slate-700 mb-1">{{ __('تاريخ تجربة الحمل') }}</label>
+                                <input type="date" name="date_of_load_test" id="date_of_load_test" value="{{ old('date_of_load_test', $today->format('Y-m-d')) }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
+                            </div>
                         </div>
-                        <div>
-                            <label for="hook_block" class="block font-bold text-slate-700 mb-1">{{ __('سعة الهوك الرئيسي') }}</label>
-                            <input type="text" name="hook_block" id="hook_block" value="{{ old('hook_block', '59.2 Ton') }}" placeholder="59.2 Ton" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
-                        </div>
-                        <div>
-                            <label for="load_test_cert_no" class="block font-bold text-slate-700 mb-1">{{ __('رقم شهادة تجربة الحمل') }}</label>
-                            <input type="text" name="load_test_cert_no" id="load_test_cert_no" value="{{ old('load_test_cert_no', 'SAF/RS/2026090101') }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
-                        </div>
-                        <div>
-                            <label for="date_of_load_test" class="block font-bold text-slate-700 mb-1">{{ __('تاريخ تجربة الحمل') }}</label>
-                            <input type="date" name="date_of_load_test" id="date_of_load_test" value="{{ old('date_of_load_test', $today->format('Y-m-d')) }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
-                        </div>
-                    </div>
 
-                    <div>
-                        <label for="test_point" class="block font-bold text-slate-700 mb-1">{{ __('مواصفات ونقطة تجربة الحمل (Test Point Particulars)') }}</label>
-                        <input type="text" name="test_point" id="test_point" value="{{ old('test_point', 'Boom length: 15.5m / Radius: 6.0m / Test Load: 15.5 Ton') }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
-                    </div>
+                        <div>
+                            <label for="test_point" class="block font-bold text-slate-700 mb-1">{{ __('مواصفات ونقطة تجربة الحمل (Test Point Particulars)') }}</label>
+                            <input type="text" name="test_point" id="test_point" value="{{ old('test_point', 'Boom length: 15.5m / Radius: 6.0m / Test Load: 15.5 Ton') }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
+                        </div>
+                    @endif
                 </div>
 
             @elseif($type === 'accessory')
@@ -281,31 +326,37 @@
                                 {{ __('وصف المهمات (Description)') }} <span class="text-red-500">*</span>
                             </label>
                             <input type="text" name="equipment_description" id="equipment_description" 
-                                   value="{{ old('equipment_description', $activeTemplate?->description ?: ($activeTemplate?->name ?? ($renewCertificate?->equipment_description ?? 'Round Sling BS EN 1492-2'))) }}" required
+                                   value="{{ old('equipment_description', $activeTemplate ? ($activeTemplate->equipment_description ?: $activeTemplate->name) : ($renewCertificate?->equipment_description ?? 'Round Sling BS EN 1492-2')) }}" required
                                    class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] outline-none font-semibold">
                         </div>
-                        <div>
-                            <label for="manufacturer" class="block font-bold text-slate-700 mb-1">{{ __('جهة التصنيع (Manufacturer)') }}</label>
-                            <input type="text" name="manufacturer" id="manufacturer" value="{{ old('manufacturer', $activeTemplate?->default_manufacturer ?? ($renewCertificate?->manufacturer ?? 'Lifting safety')) }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
-                        </div>
+                        @if(!in_array('manufacturer', $hiddenFields, true))
+                            <div>
+                                <label for="manufacturer" class="block font-bold text-slate-700 mb-1">{{ __('جهة التصنيع (Manufacturer)') }}</label>
+                                <input type="text" name="manufacturer" id="manufacturer" value="{{ old('manufacturer', $activeTemplate ? $activeTemplate->manufacturer : ($renewCertificate?->manufacturer ?? 'Lifting safety')) }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
+                            </div>
+                        @endif
                     </div>
 
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                        <div>
-                            <label for="safety_factor" class="block font-bold text-slate-700 mb-1">{{ __('معامل الأمان (Safety Factor)') }}</label>
-                            <input type="text" name="safety_factor" id="safety_factor" value="{{ old('safety_factor', $renewCertificate?->safety_factor ?? '7:1') }}" placeholder="7:1 / 5:1 / 4:1" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en font-bold text-emerald-700 outline-none">
-                        </div>
-                        <div>
-                            <label for="length" class="block font-bold text-slate-700 mb-1">{{ __('الطول (Length)') }}</label>
-                            <input type="text" name="length" id="length" value="{{ old('length', $renewCertificate?->length ?? '6.0 M') }}" placeholder="6.0 M" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
-                        </div>
+                        @if(!in_array('safety_factor', $hiddenFields, true))
+                            <div>
+                                <label for="safety_factor" class="block font-bold text-slate-700 mb-1">{{ __('معامل الأمان (Safety Factor)') }}</label>
+                                <input type="text" name="safety_factor" id="safety_factor" value="{{ old('safety_factor', $activeTemplate ? $activeTemplate->safety_factor : ($renewCertificate?->safety_factor ?? '7:1')) }}" placeholder="7:1 / 5:1 / 4:1" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en font-bold text-emerald-700 outline-none">
+                            </div>
+                        @endif
+                        @if(!in_array('length', $hiddenFields, true))
+                            <div>
+                                <label for="length" class="block font-bold text-slate-700 mb-1">{{ __('الطول (Length)') }}</label>
+                                <input type="text" name="length" id="length" value="{{ old('length', $activeTemplate ? $activeTemplate->length : ($renewCertificate?->length ?? '6.0 M')) }}" placeholder="6.0 M" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
+                            </div>
+                        @endif
                         <div>
                             <label for="quantity" class="block font-bold text-slate-700 mb-1">{{ __('الكمية (Quantity)') }}</label>
-                            <input type="number" name="quantity" id="quantity" value="{{ old('quantity', $renewCertificate?->quantity ?? 4) }}" min="1" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
+                            <input type="number" name="quantity" id="quantity" value="{{ old('quantity', $activeTemplate ? 1 : ($renewCertificate?->quantity ?? 4)) }}" min="1" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
                         </div>
                         <div>
                             <label for="equipment_id_range" class="block font-bold text-slate-700 mb-1">{{ __('سيريال / كود المهمات (ID Range)') }}</label>
-                            <input type="text" name="equipment_id_range" id="equipment_id_range" value="{{ old('equipment_id_range', $renewCertificate?->equipment_id_range ?? 'From R00772 To R00775') }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en font-bold text-[#0E4DA4] outline-none">
+                            <input type="text" name="equipment_id_range" id="equipment_id_range" value="{{ old('equipment_id_range', $activeTemplate ? '' : ($renewCertificate?->equipment_id_range ?? 'From R00772 To R00775')) }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en font-bold text-[#0E4DA4] outline-none">
                         </div>
                     </div>
                 </div>
@@ -319,27 +370,29 @@
                                 {{ __('وصف المعدة (Description)') }} <span class="text-red-500">*</span>
                             </label>
                             <input type="text" name="equipment_description" id="equipment_description" 
-                                   value="{{ old('equipment_description', $activeTemplate?->description ?: ($activeTemplate?->name ?? ($renewCertificate?->equipment_description ?? 'Move Pallet'))) }}" required
+                                   value="{{ old('equipment_description', $activeTemplate ? ($activeTemplate->equipment_description ?: $activeTemplate->name) : ($renewCertificate?->equipment_description ?? 'Move Pallet')) }}" required
                                    class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] outline-none font-semibold">
                         </div>
                         <div>
                             <label for="date_of_manufacture" class="block font-bold text-slate-700 mb-1">{{ __('سنة الصنع (Manufacture Date)') }}</label>
-                            <input type="text" name="date_of_manufacture" id="date_of_manufacture" value="{{ old('date_of_manufacture', $renewCertificate?->date_of_manufacture ?? '2009') }}" placeholder="2009" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
+                            <input type="text" name="date_of_manufacture" id="date_of_manufacture" value="{{ old('date_of_manufacture', $activeTemplate ? '' : ($renewCertificate?->date_of_manufacture ?? '2009')) }}" placeholder="2009" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <div>
-                            <label for="dimensions" class="block font-bold text-slate-700 mb-1">{{ __('الأبعاد (Dimensions: L, W, H)') }}</label>
-                            <input type="text" name="dimensions" id="dimensions" value="{{ old('dimensions', $renewCertificate?->dimensions ?? 'Length: 0.48 m Width: 0.22 m Height: 0.19 m') }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
-                        </div>
+                        @if(!in_array('dimensions', $hiddenFields, true))
+                            <div>
+                                <label for="dimensions" class="block font-bold text-slate-700 mb-1">{{ __('الأبعاد (Dimensions: L, W, H)') }}</label>
+                                <input type="text" name="dimensions" id="dimensions" value="{{ old('dimensions', $activeTemplate ? $activeTemplate->dimensions : ($renewCertificate?->dimensions ?? 'Length: 0.48 m Width: 0.22 m Height: 0.19 m')) }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
+                            </div>
+                        @endif
                         <div>
                             <label for="quantity" class="block font-bold text-slate-700 mb-1">{{ __('الكمية (Quantity)') }}</label>
-                            <input type="number" name="quantity" id="quantity" value="{{ old('quantity', $renewCertificate?->quantity ?? 6) }}" min="1" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
+                            <input type="number" name="quantity" id="quantity" value="{{ old('quantity', $activeTemplate ? 1 : ($renewCertificate?->quantity ?? 6)) }}" min="1" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
                         </div>
                         <div>
                             <label for="equipment_id_range" class="block font-bold text-slate-700 mb-1">{{ __('ترقيم المعدات (Equipment ID)') }}</label>
-                            <input type="text" name="equipment_id_range" id="equipment_id_range" value="{{ old('equipment_id_range', $renewCertificate?->equipment_id_range ?? 'From 01 To 06') }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en font-bold text-[#0E4DA4] outline-none">
+                            <input type="text" name="equipment_id_range" id="equipment_id_range" value="{{ old('equipment_id_range', $activeTemplate ? '' : ($renewCertificate?->equipment_id_range ?? 'From 01 To 06')) }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en font-bold text-[#0E4DA4] outline-none">
                         </div>
                     </div>
                 </div>
@@ -347,29 +400,36 @@
         </div>
 
         @if($activeTemplate && !empty($activeTemplate->custom_specifications) && count($activeTemplate->custom_specifications) > 0)
-            <!-- SPECIALIZED CMS TOOLS & TEST EQUIPMENT (From Template) -->
-            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs space-y-2">
+            <!-- SPECIALIZED CUSTOM FIELDS & TABLES FROM TEMPLATE -->
+            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs space-y-3">
                 <div class="flex items-center justify-between pb-2 border-b border-slate-100">
                     <div class="flex items-center gap-2">
                         <span class="w-5 h-5 rounded bg-blue-50 text-[#0E4DA4] text-[11px] font-bold flex items-center justify-center">
                             <svg class="w-3 h-3 text-[#0E4DA4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                         </span>
-                        <h2 class="font-bold text-slate-800 text-xs">أدوات ومعدات الفحص المخصصة (قالب: {{ $activeTemplate->name }})</h2>
+                        <h2 class="font-bold text-slate-800 text-xs">{{ __('الحقول والمواصفات المخصصة (قالب:') }} {{ $activeTemplate->name }})</h2>
                     </div>
-                    <span class="text-[10px] text-slate-500 font-mono">Custom CMS Equipment & Tools</span>
+                    <span class="text-[10px] text-slate-500 font-mono">Template Custom Fields</span>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 text-xs">
-                    @foreach($activeTemplate->custom_specifications as $spec)
-                        <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 shadow-2xs">
-                            <span class="block text-[11px] font-bold text-slate-600">{{ $spec['label'] ?? 'بند' }}</span>
-                            <span class="block text-xs font-mono font-bold text-[#0E4DA4] mt-0.5">{{ $spec['value'] ?? '-' }}</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs">
+                    @foreach($activeTemplate->custom_specifications as $specIdx => $spec)
+                        @php
+                            $specName = $spec['name'] ?? $spec['label'] ?? ('Field ' . ($specIdx + 1));
+                            $specType = $spec['type'] ?? 'spec';
+                            $specVal = old("custom_specifications.{$specIdx}.value", $spec['value'] ?? '');
+                        @endphp
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">{{ $specName }}</label>
+                            <input type="hidden" name="custom_specifications[{{ $specIdx }}][name]" value="{{ $specName }}">
+                            <input type="hidden" name="custom_specifications[{{ $specIdx }}][type]" value="{{ $specType }}">
+                            <input type="text" name="custom_specifications[{{ $specIdx }}][value]" value="{{ $specVal }}"
+                                   class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
                         </div>
                     @endforeach
                 </div>
             </div>
         @endif
-        </div>
 
         <!-- CARD 3: CRANE 28-POINT CHECKLIST (Shown ONLY when type === 'crane', in Ultra-Compact 2-Column Grid with "Mark All Pass" button) -->
         @if($type === 'crane')
