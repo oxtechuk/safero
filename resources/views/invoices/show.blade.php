@@ -70,7 +70,7 @@
                 @endif
 
                 <button type="button" onclick="window.print()" 
-                        class="px-4 py-1.5 rounded-lg bg-[#714B67] hover:bg-[#5b3c53] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs cursor-pointer active:scale-95">
+                        class="px-4 py-1.5 rounded-lg bg-[#0E4DA4] hover:bg-[#0a3a7d] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs cursor-pointer active:scale-95">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
                     </svg>
@@ -86,7 +86,7 @@
         <div class="invoice-sheet bg-white border border-slate-200 print:border-0 rounded-xl print:rounded-none p-6 sm:p-8 shadow-md print:shadow-none w-full max-w-[210mm] relative text-slate-800 box-border flex flex-col justify-between">
             
             <!-- Subtle Odoo Plum Top Accent Line -->
-            <div class="absolute top-0 left-0 right-0 h-1 bg-[#714B67] rounded-t-xl print:rounded-none"></div>
+            <div class="absolute top-0 left-0 right-0 h-1 bg-[#0E4DA4] rounded-t-xl print:rounded-none"></div>
 
             <div>
                 <!-- 1. TOP LETTERHEAD: Company Logo/Details (Right) & Invoice Title/QR (Left) -->
@@ -116,7 +116,7 @@
                     <!-- Invoice Number & QR -->
                     <div class="flex items-start gap-3 shrink-0">
                         <div class="text-left space-y-0.5">
-                            <div class="text-[10px] font-bold uppercase tracking-widest text-[#714B67] font-en">
+                            <div class="text-[10px] font-bold uppercase tracking-widest text-[#0E4DA4] font-en">
                                 TAX INVOICE &bull; فاتورة ضريبية
                             </div>
                             <div class="font-mono text-lg sm:text-xl font-black text-slate-900 tracking-tight">

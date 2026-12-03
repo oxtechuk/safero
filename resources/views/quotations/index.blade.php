@@ -33,7 +33,7 @@
                         {{ __('مقبول (Accepted)') }}
                     </a>
                     <a href="{{ route('quotations.index', array_merge(request()->except(['status', 'page']), ['status' => 'converted'])) }}" 
-                       class="px-2.5 py-1 rounded text-xs font-semibold transition {{ request('status') === 'converted' ? 'bg-purple-600 text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-700' }}">
+                       class="px-2.5 py-1 rounded text-xs font-semibold transition {{ request('status') === 'converted' ? 'bg-blue-600 text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-700' }}">
                         {{ __('تم التحويل لأمر شغل (Converted)') }}
                     </a>
                 </div>
@@ -76,11 +76,11 @@
             </div>
 
             <div class="bg-white rounded-xl border border-slate-200 p-3 shadow-2xs">
-                <span class="text-[11px] font-bold text-purple-600 block">{{ __('تم تحويلها لأوامر شغل') }}</span>
-                <span class="text-base sm:text-xl font-black font-mono text-purple-700 block mt-0.5">
+                <span class="text-[11px] font-bold text-blue-600 block">{{ __('تم تحويلها لأوامر شغل') }}</span>
+                <span class="text-base sm:text-xl font-black font-mono text-blue-700 block mt-0.5">
                     {{ $stats['converted'] }}
                 </span>
-                <span class="text-[10px] text-purple-600 font-bold">{{ __('قيد التنفيذ الميداني') }}</span>
+                <span class="text-[10px] text-blue-600 font-bold">{{ __('قيد التنفيذ الميداني') }}</span>
             </div>
         </div>
 
@@ -104,7 +104,7 @@
                     {{ __('مقبولة') }} ({{ $stats['accepted'] }})
                 </a>
                 <a href="{{ route('quotations.index', ['status' => 'converted']) }}" 
-                   class="px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 transition {{ request('status') === 'converted' ? 'bg-purple-600 text-white' : 'text-slate-600 hover:bg-slate-100' }}">
+                   class="px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 transition {{ request('status') === 'converted' ? 'bg-blue-600 text-white' : 'text-slate-600 hover:bg-slate-100' }}">
                     {{ __('محولة لأمر شغل') }} ({{ $stats['converted'] }})
                 </a>
             </div>
@@ -170,7 +170,7 @@
                                     {{ number_format($quote->total_amount, 2) }} <span class="text-[10px] font-sans font-bold text-slate-500">{{ $quote->currency }}</span>
                                 </td>
                                 <td class="py-3 px-4">
-                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold {{ $quote->status === 'converted' ? 'bg-purple-100 text-purple-800' : ($quote->status === 'accepted' ? 'bg-emerald-100 text-emerald-800' : ($quote->status === 'sent' ? 'bg-blue-100 text-blue-800' : ($quote->status === 'rejected' ? 'bg-red-100 text-red-800' : 'bg-slate-100 text-slate-700'))) }}">
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold {{ $quote->status === 'converted' ? 'bg-blue-100 text-blue-800' : ($quote->status === 'accepted' ? 'bg-emerald-100 text-emerald-800' : ($quote->status === 'sent' ? 'bg-blue-100 text-blue-800' : ($quote->status === 'rejected' ? 'bg-red-100 text-red-800' : 'bg-slate-100 text-slate-700'))) }}">
                                         {{ $quote->status === 'draft' ? 'مسودة' : ($quote->status === 'sent' ? 'مرسل' : ($quote->status === 'accepted' ? 'مقبول' : ($quote->status === 'converted' ? 'تم التحويل' : 'مرفوض'))) }}
                                     </span>
                                 </td>
@@ -187,7 +187,7 @@
                                         @if($quote->status !== 'converted')
                                             <form method="POST" action="{{ route('quotations.convert-to-work-order', $quote) }}" onsubmit="return confirm('{{ __('تحويل هذا العرض إلى أوامر شغل ومهام فحص ميداني؟') }}')">
                                                 @csrf
-                                                <button type="submit" class="p-1 rounded text-purple-700 hover:bg-purple-50" title="{{ __('تحويل إلى أوامر شغل') }}">
+                                                <button type="submit" class="p-1 rounded text-blue-700 hover:bg-blue-50" title="{{ __('تحويل إلى أوامر شغل') }}">
                                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                                                 </button>
                                             </form>

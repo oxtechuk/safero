@@ -75,17 +75,17 @@
         </div>
 
         <!-- Pipeline Guide Banner -->
-        <div class="bg-gradient-to-r from-blue-50/60 via-purple-50/40 to-emerald-50/60 border border-blue-100 rounded-xl p-3 text-xs text-slate-600 flex items-center justify-between gap-3 flex-wrap">
+        <div class="bg-gradient-to-r from-blue-50/60 via-blue-50/40 to-emerald-50/60 border border-blue-100 rounded-xl p-3 text-xs text-slate-600 flex items-center justify-between gap-3 flex-wrap">
             <div class="flex items-center gap-2 font-medium">
                 <span class="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-[11px]">1</span>
                 <span class="font-bold text-slate-800">{{ __('دورة العمل المتكاملة:') }}</span>
                 <span class="text-blue-700 font-bold">{{ __('طلب العميل') }}</span>
                 <span>&rarr;</span>
-                <span class="text-purple-700 font-bold">{{ __('عرض السعر') }}</span>
+                <span class="text-blue-700 font-bold">{{ __('عرض السعر') }}</span>
                 <span>&rarr;</span>
-                <span class="text-indigo-700 font-bold">{{ __('أمر الشغل') }}</span>
+                <span class="text-blue-700 font-bold">{{ __('أمر الشغل') }}</span>
                 <span>&rarr;</span>
-                <span class="text-teal-700 font-bold">{{ __('الشهادة') }}</span>
+                <span class="text-emerald-700 font-bold">{{ __('الشهادة') }}</span>
                 <span>&rarr;</span>
                 <span class="text-emerald-700 font-bold">{{ __('الفاتورة') }}</span>
             </div>
@@ -127,7 +127,7 @@
                                 </td>
                                 <td class="py-3 px-4">
                                     <span class="font-semibold text-slate-800 block truncate max-w-xs">{{ $req->subject }}</span>
-                                    <span class="inline-block mt-0.5 text-[10px] px-1.5 py-0.2 rounded font-bold {{ $req->service_type === 'inspection' ? 'bg-blue-50 text-blue-700' : ($req->service_type === 'training' ? 'bg-emerald-50 text-emerald-700' : 'bg-purple-50 text-purple-700') }}">
+                                    <span class="inline-block mt-0.5 text-[10px] px-1.5 py-0.2 rounded font-bold {{ $req->service_type === 'inspection' ? 'bg-blue-50 text-blue-700' : ($req->service_type === 'training' ? 'bg-emerald-50 text-emerald-700' : 'bg-blue-50 text-blue-700') }}">
                                         {{ $req->service_type === 'inspection' ? 'فحص هندسي' : ($req->service_type === 'training' ? 'تدريب واعتماد' : 'استشارات') }}
                                     </span>
                                 </td>
@@ -148,14 +148,14 @@
                                     @if($req->quotations->count() > 0)
                                         <div class="flex flex-col gap-0.5">
                                             @foreach($req->quotations as $quotation)
-                                                <a href="{{ route('quotations.show', $quotation) }}" class="font-mono text-[11px] font-bold text-purple-700 hover:underline">
+                                                <a href="{{ route('quotations.show', $quotation) }}" class="font-mono text-[11px] font-bold text-blue-700 hover:underline">
                                                     {{ $quotation->quotation_number }}
                                                 </a>
                                             @endforeach
                                         </div>
                                     @else
                                         <a href="{{ route('quotations.create', ['customer_request_id' => $req->id]) }}" 
-                                           class="inline-flex items-center gap-1 px-2 py-1 rounded bg-purple-50 hover:bg-purple-100 text-purple-800 font-bold text-[11px] transition">
+                                           class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold text-[11px] transition">
                                             <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                                             <span>{{ __('إنشاء عرض سعر') }}</span>
                                         </a>

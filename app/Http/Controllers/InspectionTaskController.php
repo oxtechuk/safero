@@ -267,8 +267,10 @@ class InspectionTaskController extends Controller
 
         $task->save();
 
-        // Sync changes with Google Sheets
-        GoogleSheetsSyncService::syncTask($task);
+        // Sync changes with Google Sheets after response
+        dispatch(function () use ($task) {
+            GoogleSheetsSyncService::syncTask($task);
+        })->afterResponse();
 
         // If inspector clicked "Save and Convert to Certificate"
         if ($request->has('convert_to_certificate')) {
@@ -288,7 +290,9 @@ class InspectionTaskController extends Controller
         $task->status = $validated['status'];
         $task->save();
 
-        GoogleSheetsSyncService::syncTask($task);
+        dispatch(function () use ($task) {
+            GoogleSheetsSyncService::syncTask($task);
+        })->afterResponse();
 
         if ($request->expectsJson()) {
             return response()->json([

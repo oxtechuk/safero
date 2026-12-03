@@ -25,7 +25,7 @@
         <div class="flex items-center gap-2 flex-wrap">
             <!-- Pipeline Action: Convert to Quotation -->
             <a href="{{ route('quotations.create', ['customer_request_id' => $customerRequest->id]) }}" 
-               class="px-4 py-2 rounded-lg bg-gradient-to-r from-purple-700 to-indigo-700 hover:from-purple-800 hover:to-indigo-800 text-white font-bold text-xs sm:text-sm shadow-xs transition flex items-center gap-1.5 active:scale-95">
+               class="px-4 py-2 rounded-lg bg-gradient-to-r from-blue-700 to-blue-700 hover:from-blue-800 hover:to-blue-800 text-white font-bold text-xs sm:text-sm shadow-xs transition flex items-center gap-1.5 active:scale-95">
                 <img src="{{ asset('branding/IsoOx-icons/sales.svg') }}" class="w-4 h-4 object-contain brightness-0 invert" alt="">
                 <span>{{ __('+ إنشاء عرض سعر (Create Quotation)') }}</span>
             </a>
@@ -60,13 +60,13 @@
 
             <!-- Step 2: Quotation -->
             @php $quotation = $customerRequest->quotations->first(); @endphp
-            <div class="p-2.5 rounded-lg border {{ $quotation ? 'border-purple-500 bg-purple-50/50' : 'border-dashed border-slate-200 bg-slate-50/50' }} flex flex-col items-center">
-                <span class="w-6 h-6 rounded-full {{ $quotation ? 'bg-purple-600 text-white' : 'bg-slate-200 text-slate-600' }} font-bold text-[11px] flex items-center justify-center mb-1">
+            <div class="p-2.5 rounded-lg border {{ $quotation ? 'border-blue-500 bg-blue-50/50' : 'border-dashed border-slate-200 bg-slate-50/50' }} flex flex-col items-center">
+                <span class="w-6 h-6 rounded-full {{ $quotation ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-600' }} font-bold text-[11px] flex items-center justify-center mb-1">
                     {{ $quotation ? '✓' : '2' }}
                 </span>
-                <span class="font-bold {{ $quotation ? 'text-purple-900' : 'text-slate-500' }}">{{ __('2. عرض السعر') }}</span>
+                <span class="font-bold {{ $quotation ? 'text-blue-900' : 'text-slate-500' }}">{{ __('2. عرض السعر') }}</span>
                 @if($quotation)
-                    <a href="{{ route('quotations.show', $quotation) }}" class="text-[10px] text-purple-700 font-mono font-bold hover:underline">{{ $quotation->quotation_number }}</a>
+                    <a href="{{ route('quotations.show', $quotation) }}" class="text-[10px] text-blue-700 font-mono font-bold hover:underline">{{ $quotation->quotation_number }}</a>
                 @else
                     <span class="text-[10px] text-slate-400">{{ __('معلق') }}</span>
                 @endif
@@ -74,12 +74,12 @@
 
             <!-- Step 3: Work Orders (Tasks) -->
             @php $taskCount = $customerRequest->inspectionTasks->count(); @endphp
-            <div class="p-2.5 rounded-lg border {{ $taskCount > 0 ? 'border-indigo-500 bg-indigo-50/50' : 'border-dashed border-slate-200 bg-slate-50/50' }} flex flex-col items-center">
-                <span class="w-6 h-6 rounded-full {{ $taskCount > 0 ? 'bg-indigo-600 text-white' : 'bg-slate-200 text-slate-600' }} font-bold text-[11px] flex items-center justify-center mb-1">
+            <div class="p-2.5 rounded-lg border {{ $taskCount > 0 ? 'border-blue-500 bg-blue-50/50' : 'border-dashed border-slate-200 bg-slate-50/50' }} flex flex-col items-center">
+                <span class="w-6 h-6 rounded-full {{ $taskCount > 0 ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-600' }} font-bold text-[11px] flex items-center justify-center mb-1">
                     {{ $taskCount > 0 ? '✓' : '3' }}
                 </span>
-                <span class="font-bold {{ $taskCount > 0 ? 'text-indigo-900' : 'text-slate-500' }}">{{ __('3. أوامر الشغل') }}</span>
-                <span class="text-[10px] {{ $taskCount > 0 ? 'text-indigo-700 font-bold' : 'text-slate-400' }}">
+                <span class="font-bold {{ $taskCount > 0 ? 'text-blue-900' : 'text-slate-500' }}">{{ __('3. أوامر الشغل') }}</span>
+                <span class="text-[10px] {{ $taskCount > 0 ? 'text-blue-700 font-bold' : 'text-slate-400' }}">
                     {{ $taskCount > 0 ? "{$taskCount} مهام فحص" : __('معلق') }}
                 </span>
             </div>
@@ -171,7 +171,7 @@
                         <img src="{{ asset('branding/odoo-icons/sale_management - sale.svg') }}" class="w-4 h-4 object-contain" alt="">
                         <span>{{ __('عروض الأسعار الصادرة لهذا الطلب') }}</span>
                     </h3>
-                    <a href="{{ route('quotations.create', ['customer_request_id' => $customerRequest->id]) }}" class="text-xs text-purple-700 hover:underline font-bold">
+                    <a href="{{ route('quotations.create', ['customer_request_id' => $customerRequest->id]) }}" class="text-xs text-blue-700 hover:underline font-bold">
                         {{ __('+ عرض سعر جديد') }}
                     </a>
                 </div>
@@ -179,7 +179,7 @@
                 @forelse($customerRequest->quotations as $quotation)
                     <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex items-center justify-between gap-3 text-xs flex-wrap">
                         <div>
-                            <a href="{{ route('quotations.show', $quotation) }}" class="font-mono font-bold text-purple-700 hover:underline text-sm">
+                            <a href="{{ route('quotations.show', $quotation) }}" class="font-mono font-bold text-blue-700 hover:underline text-sm">
                                 {{ $quotation->quotation_number }}
                             </a>
                             <span class="text-slate-400 block text-[11px]">{{ $quotation->quotation_date ? $quotation->quotation_date->format('Y-m-d') : '' }}</span>
@@ -199,7 +199,7 @@
                 @empty
                     <div class="py-6 text-center text-slate-400 text-xs">
                         <p>{{ __('لم يتم إصدار عرض سعر لهذا الطلب حتى الآن.') }}</p>
-                        <a href="{{ route('quotations.create', ['customer_request_id' => $customerRequest->id]) }}" class="inline-block mt-2 px-3 py-1.5 rounded-lg bg-purple-700 text-white font-bold text-xs shadow-xs hover:bg-purple-800">
+                        <a href="{{ route('quotations.create', ['customer_request_id' => $customerRequest->id]) }}" class="inline-block mt-2 px-3 py-1.5 rounded-lg bg-blue-700 text-white font-bold text-xs shadow-xs hover:bg-blue-800">
                             {{ __('إنشاء عرض سعر الآن') }}
                         </a>
                     </div>
@@ -210,14 +210,14 @@
             @if($customerRequest->inspectionTasks->count() > 0)
                 <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs space-y-3">
                     <h3 class="font-bold text-sm text-slate-800 border-b border-slate-100 pb-2 flex items-center gap-2">
-                        <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                        <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                         <span>{{ __('أوامر الشغل ومهام الفحص الميداني') }}</span>
                     </h3>
                     <div class="space-y-2">
                         @foreach($customerRequest->inspectionTasks as $task)
                             <div class="p-2.5 bg-slate-50 rounded-lg border border-slate-200 flex items-center justify-between text-xs">
                                 <div>
-                                    <span class="font-mono font-bold text-indigo-700">{{ $task->task_number }}</span>
+                                    <span class="font-mono font-bold text-blue-700">{{ $task->task_number }}</span>
                                     <span class="text-slate-600 font-semibold ms-2">{{ $task->equipment_name }}</span>
                                 </div>
                                 <span class="px-2 py-0.5 rounded text-[10px] font-bold {{ $task->status === 'completed' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800' }}">

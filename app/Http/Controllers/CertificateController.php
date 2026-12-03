@@ -9,6 +9,7 @@ use App\Models\InspectionTask;
 use App\Models\User;
 use App\Services\CertificateImportService;
 use App\Services\GoogleSheetsSyncService;
+use App\Services\ImageOptimizationService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -608,18 +609,12 @@ class CertificateController extends Controller
         if ($includePhotos) {
             foreach ($certificate->equipment_photos as $photoPath) {
                 $cleanPhotoPath = public_path(ltrim((string) $photoPath, '/\\'));
-                if (file_exists($cleanPhotoPath) && strtolower(pathinfo($cleanPhotoPath, PATHINFO_EXTENSION)) === 'webp' && function_exists('imagecreatefromwebp')) {
-                    $img = @imagecreatefromwebp($cleanPhotoPath);
-                    if ($img) {
-                        ob_start();
-                        imagejpeg($img, null, 85);
-                        $jpegBytes = ob_get_clean();
-                        imagedestroy($img);
-                        if ($jpegBytes) {
-                            $equipmentPhotosDataUris[] = 'data:image/jpeg;base64,'.base64_encode($jpegBytes);
+                if (file_exists($cleanPhotoPath)) {
+                    $optimizedPhoto = ImageOptimizationService::toPdfDataUri($cleanPhotoPath, 1000, 1100, 76);
+                    if ($optimizedPhoto && ! empty($optimizedPhoto['uri'])) {
+                        $equipmentPhotosDataUris[] = $optimizedPhoto['uri'];
 
-                            continue;
-                        }
+                        continue;
                     }
                 }
 
@@ -640,7 +635,7 @@ class CertificateController extends Controller
             @mkdir($cacheDir, 0755, true);
         }
 
-        $cacheKey = 'cert_v5_'.$certificate->id.'_'.$certificate->updated_at?->timestamp.'_'.($includeChecklist ? '1' : '0').'_'.($includePhotos ? '1' : '0').'_'.substr(md5($verifyUrl), 0, 8).'.pdf';
+        $cacheKey = 'cert_v6_'.$certificate->id.'_'.$certificate->updated_at?->timestamp.'_'.($includeChecklist ? '1' : '0').'_'.($includePhotos ? '1' : '0').'_'.substr(md5($verifyUrl), 0, 8).'.pdf';
         $cachedFilePath = $cacheDir.'/'.$cacheKey;
 
         if (! $forceRefresh && file_exists($cachedFilePath) && filesize($cachedFilePath) > 1000) {
@@ -676,6 +671,8 @@ class CertificateController extends Controller
             'dirSignMime' => $dirSignInfo['mime'],
         ])->setPaper('a4', 'portrait')
             ->setOption('defaultFont', 'DejaVu Sans')
+            ->setOption('isFontSubsettingEnabled', true)
+            ->setOption('dpi', 96)
             ->setOption('isRemoteEnabled', true)
             ->setOption('isHtml5ParserEnabled', true);
 
@@ -822,9 +819,14 @@ class CertificateController extends Controller
                     continue;
                 }
 
-                $ext = strtolower($file->getClientOriginalExtension() ?: 'jpg');
-                $filename = 'equip_'.Str::uuid().'.'.$ext;
-                $file->move($uploadDir, $filename);
+                $filename = ImageOptimizationService::saveOptimizedUpload(
+                    $file,
+                    $uploadDir,
+                    'equip_'.Str::uuid(),
+                    1200,
+                    1200,
+                    78
+                );
                 $photos[] = '/uploads/certificates/'.$filename;
             }
         }

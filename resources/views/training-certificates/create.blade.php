@@ -102,7 +102,7 @@
         <div x-show="mode === 'single'" class="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-sm space-y-4">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                 <h2 class="text-base font-black text-slate-900 flex items-center gap-2">
-                    <span class="w-2 h-5 bg-[#22A447] rounded-full inline-block"></span>
+                    <span class="w-2 h-5 bg-[#006837] rounded-full inline-block"></span>
                     {{ __('بيانات المتدرب (Certificate Holder)') }}
                 </h2>
                 <a href="{{ route('trainees.create') }}" target="_blank" class="text-xs text-[#0E4DA4] hover:underline font-bold flex items-center gap-1">
@@ -418,7 +418,7 @@
                 {{ __('إلغاء') }}
             </a>
             <button type="submit" 
-                    class="px-8 py-3 rounded-xl bg-[#22A447] hover:bg-[#1b8539] text-white font-black text-sm shadow-lg shadow-[#22A447]/30 transition duration-200 flex items-center gap-2 cursor-pointer">
+                    class="px-8 py-3 rounded-xl bg-[#006837] hover:bg-[#00522c] text-white font-black text-sm shadow-lg shadow-[#006837]/30 transition duration-200 flex items-center gap-2 cursor-pointer">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                 <span x-show="mode === 'single'">{{ __('إصدار الشهادة وحفظها') }}</span>
                 <span x-show="mode === 'batch'">{{ __('توليد وإصدار الشهادات الجماعية دفعة واحدة') }}</span>

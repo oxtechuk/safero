@@ -25,10 +25,10 @@
     <!-- Top Action Bar for WordPress Iframe -->
     <div class="max-w-4xl mx-auto mb-4 p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between gap-3 text-xs">
         <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full {{ $certificate->is_safe_to_operate ? 'bg-[#22A447]' : 'bg-red-500' }}"></span>
+            <span class="w-2.5 h-2.5 rounded-full {{ $certificate->is_safe_to_operate ? 'bg-[#006837]' : 'bg-red-500' }}"></span>
             <span class="font-bold text-[#0E4DA4] font-en">{{ $certificate->certificate_number }}</span>
             @if($certificate->is_safe_to_operate)
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E8F7EC] text-[#22A447]">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#ECFDF5] text-[#006837]">
                     Officially Verified &amp; Safe to Operate
                 </span>
             @endif
@@ -59,7 +59,7 @@
                 <img src="{{ asset('branding/safero_logo.jpg') }}" alt="Safero Logo" class="h-14 w-auto object-contain">
                 <div>
                     <h2 class="text-xl font-black text-[#0E4DA4] tracking-wider leading-none">SAFERO</h2>
-                    <p class="text-xs font-semibold text-[#22A447]">Services &amp; Consultations</p>
+                    <p class="text-xs font-semibold text-[#006837]">Services &amp; Consultations</p>
                     <p class="text-[9.5px] text-slate-500 mt-0.5">Inspection, Calibration &amp; ISO Solutions</p>
                 </div>
             </div>
@@ -138,14 +138,14 @@
                 </div>
                 <div class="p-2 flex justify-between items-center">
                     <span>Was the examination carried out within 6 months?</span>
-                    <span class="font-bold px-2 text-[#22A447]">{{ $certificate->was_examination_within_6_months ? 'Yes' : 'No' }}</span>
+                    <span class="font-bold px-2 text-[#006837]">{{ $certificate->was_examination_within_6_months ? 'Yes' : 'No' }}</span>
                 </div>
             </div>
 
             <div class="grid grid-cols-2 border-b border-slate-400">
                 <div class="p-2 border-r border-slate-400 flex justify-between items-center">
                     <span>Has the Equipment been installed correctly?</span>
-                    <span class="font-bold px-2 text-[#22A447]">{{ $certificate->has_equipment_installed_correctly ? 'Yes' : 'No' }}</span>
+                    <span class="font-bold px-2 text-[#006837]">{{ $certificate->has_equipment_installed_correctly ? 'Yes' : 'No' }}</span>
                 </div>
                 <div class="p-2 flex justify-between items-center">
                     <span>Was the examination carried out within 12 months?</span>
@@ -193,7 +193,7 @@
                 <div class="col-span-3 font-bold text-sm text-slate-900">
                     Is the Equipment Safe to Operate
                 </div>
-                <div class="font-black text-sm text-center {{ $certificate->is_safe_to_operate ? 'text-[#22A447]' : 'text-red-600' }}">
+                <div class="font-black text-sm text-center {{ $certificate->is_safe_to_operate ? 'text-[#006837]' : 'text-red-600' }}">
                     {{ $certificate->is_safe_to_operate ? 'YES' : 'NO' }}
                 </div>
             </div>

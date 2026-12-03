@@ -18,7 +18,7 @@
                     <span class="text-xs sm:text-sm font-extrabold text-[#0E4DA4] font-mono tracking-tight">
                         {{ $task->task_number }}
                     </span>
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full {{ $task->status === 'completed' ? 'bg-[#E8F7EC] text-[#22A447]' : 'bg-blue-50 text-[#0E4DA4]' }}">
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full {{ $task->status === 'completed' ? 'bg-[#ECFDF5] text-[#006837]' : 'bg-blue-50 text-[#0E4DA4]' }}">
                         {{ $task->statusLabel('ar') }}
                     </span>
                 </div>
@@ -32,14 +32,14 @@
 
                     @if(!$task->certificate_id)
                         <a href="{{ route('tasks.convert', $task) }}" 
-                           class="px-3.5 py-1.5 rounded-lg bg-[#714B67] hover:bg-[#5b3c53] text-white font-bold text-xs shadow-xs transition flex items-center gap-1.5" 
+                           class="px-3.5 py-1.5 rounded-lg bg-[#0E4DA4] hover:bg-[#0a3a7d] text-white font-bold text-xs shadow-xs transition flex items-center gap-1.5" 
                            title="{{ __('إصدار الشهادة الرسمية المعتمده من هذا الفحص') }}">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                             <span>{{ __('إصدار الشهادة الرسمية') }}</span>
                         </a>
                     @else
                         <a href="{{ route('certificates.show', $task->certificate_id) }}" 
-                           class="px-3.5 py-1.5 rounded-lg bg-purple-50 text-purple-700 hover:bg-purple-100 border border-purple-200 font-bold text-xs transition">
+                           class="px-3.5 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 font-bold text-xs transition">
                             عرض الشهادة: {{ $task->certificate?->certificate_number }}
                         </a>
                     @endif
@@ -115,7 +115,7 @@
                         <div class="flex items-center gap-2">
                             @if($task->synced_to_sheets_at)
                                 <span class="text-xs font-bold text-emerald-700 flex items-center gap-1">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-[#22A447]"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#006837]"></span>
                                     <span>متزامن ومحدث ({{ $task->synced_to_sheets_at->diffForHumans() }})</span>
                                 </span>
                             @else
@@ -192,7 +192,7 @@
                         </div>
 
                         <span class="px-2 py-0.5 rounded text-[10px] font-bold font-en uppercase
-                            @if(in_array($itemStatus, ['pass', 'yes', 's'])) bg-[#E8F7EC] text-[#22A447]
+                            @if(in_array($itemStatus, ['pass', 'yes', 's'])) bg-[#ECFDF5] text-[#006837]
                             @elseif(in_array($itemStatus, ['fail', 'no', 'u'])) bg-red-100 text-red-700
                             @else bg-slate-100 text-slate-500 @endif">
                             {{ $itemStatus }}

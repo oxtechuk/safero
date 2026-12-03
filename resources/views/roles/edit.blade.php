@@ -26,15 +26,15 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                     <label for="label_ar" class="block text-xs font-bold text-slate-700 mb-1">{{ __('اسم الدور بالعربية') }} <span class="text-red-500">*</span></label>
-                    <input type="text" name="label_ar" id="label_ar" value="{{ old('label_ar', $role->label_ar) }}" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#714B67] outline-hidden">
+                    <input type="text" name="label_ar" id="label_ar" value="{{ old('label_ar', $role->label_ar) }}" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#0E4DA4] outline-hidden">
                 </div>
                 <div>
                     <label for="label_en" class="block text-xs font-bold text-slate-700 mb-1">{{ __('اسم الدور بالإنجليزية') }} <span class="text-red-500">*</span></label>
-                    <input type="text" name="label_en" id="label_en" value="{{ old('label_en', $role->label_en) }}" dir="ltr" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#714B67] outline-hidden font-en text-left">
+                    <input type="text" name="label_en" id="label_en" value="{{ old('label_en', $role->label_en) }}" dir="ltr" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#0E4DA4] outline-hidden font-en text-left">
                 </div>
                 <div class="md:col-span-2">
                     <label for="description_ar" class="block text-xs font-bold text-slate-700 mb-1">{{ __('الوصف التفصيلي للدور') }}</label>
-                    <textarea name="description_ar" id="description_ar" rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#714B67] outline-hidden">{{ old('description_ar', $role->description_ar) }}</textarea>
+                    <textarea name="description_ar" id="description_ar" rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#0E4DA4] outline-hidden">{{ old('description_ar', $role->description_ar) }}</textarea>
                 </div>
             </div>
         </div>
@@ -46,7 +46,7 @@
                     <h3 class="text-sm font-extrabold text-slate-900">{{ __('مصفوفة الصلاحيات الممنوحة للدور (Assigned Permissions)') }}</h3>
                     <p class="text-xs text-slate-500">{{ __('حدد الصلاحيات التي يرثها كل مستخدم ينضم لهذا الدور.') }}</p>
                 </div>
-                <span class="text-xs font-bold text-[#714B67] font-en">{{ $role->permissions->count() }} Active Permissions</span>
+                <span class="text-xs font-bold text-[#0E4DA4] font-en">{{ $role->permissions->count() }} Active Permissions</span>
             </div>
 
             <div class="space-y-6">
@@ -84,7 +84,7 @@
                                            name="permissions[]" 
                                            value="{{ $perm->id }}" 
                                            {{ in_array($perm->id, old('permissions', $rolePermissionIds)) ? 'checked' : '' }}
-                                           class="perm-module-{{ $moduleKey }} mt-0.5 rounded border-slate-300 text-[#714B67] focus:ring-[#714B67] w-4 h-4 cursor-pointer">
+                                           class="perm-module-{{ $moduleKey }} mt-0.5 rounded border-slate-300 text-[#0E4DA4] focus:ring-[#0E4DA4] w-4 h-4 cursor-pointer">
                                     <div>
                                         <span class="block text-xs font-bold text-slate-800 leading-tight">{{ $perm->label_ar }}</span>
                                         <span class="block text-[10px] text-slate-400 font-en mt-0.5">{{ $perm->label_en }}</span>

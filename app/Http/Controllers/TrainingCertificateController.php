@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Trainee;
 use App\Models\TrainingCertificate;
 use App\Models\User;
+use App\Services\ImageOptimizationService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -319,22 +320,7 @@ class TrainingCertificateController extends Controller
         if (! empty($configuredTrainingBg)) {
             $bgCandidate = public_path(ltrim((string) $configuredTrainingBg, '/\\'));
             if (file_exists($bgCandidate)) {
-                if (strtolower(pathinfo($bgCandidate, PATHINFO_EXTENSION)) === 'webp' && function_exists('imagecreatefromwebp')) {
-                    $img = @imagecreatefromwebp($bgCandidate);
-                    if ($img) {
-                        ob_start();
-                        imagejpeg($img, null, 88);
-                        $jpegBytes = ob_get_clean();
-                        imagedestroy($img);
-                        if ($jpegBytes) {
-                            $b64 = base64_encode($jpegBytes);
-                            $trainingBgInfo = ['uri' => 'data:image/jpeg;base64,'.$b64, 'base64' => $b64, 'mime' => 'image/jpeg'];
-                        }
-                    }
-                }
-                if (empty($trainingBgInfo['uri'])) {
-                    $trainingBgInfo = $resolveDataUri('training_bg_path', ltrim((string) $configuredTrainingBg, '/\\'));
-                }
+                $trainingBgInfo = ImageOptimizationService::toPdfDataUri($bgCandidate, 1400, 1000, 78) ?? $trainingBgInfo;
             }
         }
 
@@ -358,6 +344,8 @@ class TrainingCertificateController extends Controller
             'dirSignMime' => $dirSignInfo['mime'],
         ])->setPaper('a4', 'landscape')
             ->setOption('defaultFont', 'DejaVu Sans')
+            ->setOption('isFontSubsettingEnabled', true)
+            ->setOption('dpi', 96)
             ->setOption('isRemoteEnabled', true)
             ->setOption('isHtml5ParserEnabled', true);
 

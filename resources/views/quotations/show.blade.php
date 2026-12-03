@@ -14,7 +14,7 @@
             <div>
                 <div class="flex items-center gap-2">
                     <h1 class="text-base sm:text-xl font-black text-slate-900 font-mono">{{ $quotation->quotation_number }}</h1>
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold {{ $quotation->status === 'converted' ? 'bg-purple-100 text-purple-800' : ($quotation->status === 'accepted' ? 'bg-emerald-100 text-emerald-800' : ($quotation->status === 'sent' ? 'bg-blue-100 text-blue-800' : 'bg-slate-100 text-slate-700')) }}">
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold {{ $quotation->status === 'converted' ? 'bg-blue-100 text-blue-800' : ($quotation->status === 'accepted' ? 'bg-emerald-100 text-emerald-800' : ($quotation->status === 'sent' ? 'bg-blue-100 text-blue-800' : 'bg-slate-100 text-slate-700')) }}">
                         {{ $quotation->status === 'draft' ? 'مسودة' : ($quotation->status === 'sent' ? 'مرسل' : ($quotation->status === 'accepted' ? 'مقبول' : ($quotation->status === 'converted' ? 'تم التحويل لأمر شغل' : 'مرفوض'))) }}
                     </span>
                 </div>
@@ -47,7 +47,7 @@
             @if($quotation->status !== 'converted')
                 <form method="POST" action="{{ route('quotations.convert-to-work-order', $quotation) }}" onsubmit="return confirm('{{ __('هل تريد تحويل هذا العرض إلى أوامر شغل لفرق الفحص الميداني؟') }}')">
                     @csrf
-                    <button type="submit" class="px-3.5 py-2 rounded-lg bg-gradient-to-r from-purple-700 to-indigo-700 hover:from-purple-800 hover:to-indigo-800 text-white font-bold text-xs shadow-xs transition flex items-center gap-1.5 active:scale-95 cursor-pointer">
+                    <button type="submit" class="px-3.5 py-2 rounded-lg bg-gradient-to-r from-blue-700 to-blue-700 hover:from-blue-800 hover:to-blue-800 text-white font-bold text-xs shadow-xs transition flex items-center gap-1.5 active:scale-95 cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                         <span>{{ __('تحويل إلى أمر شغل (Work Order)') }}</span>
                     </button>
@@ -93,32 +93,32 @@
             </div>
 
             <!-- Step 2: Quotation -->
-            <div class="p-2.5 rounded-lg border-2 border-purple-500 bg-purple-50/50 flex flex-col items-center">
-                <span class="w-6 h-6 rounded-full bg-purple-600 text-white font-bold text-[11px] flex items-center justify-center mb-1">✓</span>
-                <span class="font-bold text-purple-900">{{ __('2. عرض السعر') }}</span>
-                <span class="text-[10px] text-purple-700 font-mono font-bold">{{ $quotation->quotation_number }}</span>
+            <div class="p-2.5 rounded-lg border-2 border-blue-500 bg-blue-50/50 flex flex-col items-center">
+                <span class="w-6 h-6 rounded-full bg-blue-600 text-white font-bold text-[11px] flex items-center justify-center mb-1">✓</span>
+                <span class="font-bold text-blue-900">{{ __('2. عرض السعر') }}</span>
+                <span class="text-[10px] text-blue-700 font-mono font-bold">{{ $quotation->quotation_number }}</span>
             </div>
 
             <!-- Step 3: Work Orders (Tasks) -->
             @php $taskCount = $quotation->inspectionTasks->count(); @endphp
-            <div class="p-2.5 rounded-lg border {{ $taskCount > 0 ? 'border-indigo-500 bg-indigo-50/50' : 'border-dashed border-slate-200 bg-slate-50/50' }} flex flex-col items-center">
-                <span class="w-6 h-6 rounded-full {{ $taskCount > 0 ? 'bg-indigo-600 text-white' : 'bg-slate-200 text-slate-600' }} font-bold text-[11px] flex items-center justify-center mb-1">
+            <div class="p-2.5 rounded-lg border {{ $taskCount > 0 ? 'border-blue-500 bg-blue-50/50' : 'border-dashed border-slate-200 bg-slate-50/50' }} flex flex-col items-center">
+                <span class="w-6 h-6 rounded-full {{ $taskCount > 0 ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-600' }} font-bold text-[11px] flex items-center justify-center mb-1">
                     {{ $taskCount > 0 ? '✓' : '3' }}
                 </span>
-                <span class="font-bold {{ $taskCount > 0 ? 'text-indigo-900' : 'text-slate-500' }}">{{ __('3. أمر الشغل') }}</span>
-                <span class="text-[10px] {{ $taskCount > 0 ? 'text-indigo-700 font-bold' : 'text-slate-400' }}">
+                <span class="font-bold {{ $taskCount > 0 ? 'text-blue-900' : 'text-slate-500' }}">{{ __('3. أمر الشغل') }}</span>
+                <span class="text-[10px] {{ $taskCount > 0 ? 'text-blue-700 font-bold' : 'text-slate-400' }}">
                     {{ $taskCount > 0 ? "{$taskCount} مهام فحص" : __('معلق') }}
                 </span>
             </div>
 
             <!-- Step 4: Certificates -->
             @php $certCount = $quotation->certificates->count(); @endphp
-            <div class="p-2.5 rounded-lg border {{ $certCount > 0 ? 'border-teal-500 bg-teal-50/50' : 'border-dashed border-slate-200 bg-slate-50/50' }} flex flex-col items-center">
-                <span class="w-6 h-6 rounded-full {{ $certCount > 0 ? 'bg-teal-600 text-white' : 'bg-slate-200 text-slate-600' }} font-bold text-[11px] flex items-center justify-center mb-1">
+            <div class="p-2.5 rounded-lg border {{ $certCount > 0 ? 'border-emerald-500 bg-emerald-50/50' : 'border-dashed border-slate-200 bg-slate-50/50' }} flex flex-col items-center">
+                <span class="w-6 h-6 rounded-full {{ $certCount > 0 ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600' }} font-bold text-[11px] flex items-center justify-center mb-1">
                     {{ $certCount > 0 ? '✓' : '4' }}
                 </span>
-                <span class="font-bold {{ $certCount > 0 ? 'text-teal-900' : 'text-slate-500' }}">{{ __('4. الشهادات') }}</span>
-                <span class="text-[10px] {{ $certCount > 0 ? 'text-teal-700 font-bold' : 'text-slate-400' }}">
+                <span class="font-bold {{ $certCount > 0 ? 'text-emerald-900' : 'text-slate-500' }}">{{ __('4. الشهادات') }}</span>
+                <span class="text-[10px] {{ $certCount > 0 ? 'text-emerald-700 font-bold' : 'text-slate-400' }}">
                     {{ $certCount > 0 ? "{$certCount} شهادة صادرة" : __('بعد الفحص') }}
                 </span>
             </div>
@@ -321,14 +321,14 @@
             @if($quotation->inspectionTasks->count() > 0)
                 <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-xs space-y-3">
                     <h3 class="font-bold text-sm text-slate-800 flex items-center gap-2">
-                        <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                        <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                         <span>{{ __('أوامر الشغل ومهام الفحص الناتجة عن هذا العرض:') }}</span>
                     </h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                         @foreach($quotation->inspectionTasks as $task)
                             <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex items-center justify-between">
                                 <div>
-                                    <span class="font-mono font-bold text-indigo-700 block">{{ $task->task_number }}</span>
+                                    <span class="font-mono font-bold text-blue-700 block">{{ $task->task_number }}</span>
                                     <span class="text-slate-800 font-semibold">{{ $task->equipment_name }}</span>
                                 </div>
                                 <span class="px-2 py-0.5 rounded text-[10px] font-bold {{ $task->status === 'completed' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800' }}">

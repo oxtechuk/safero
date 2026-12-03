@@ -185,7 +185,7 @@
                             <!-- Instructor (Avatar Pill + Name) -->
                             <td class="px-3 py-2.5 whitespace-nowrap">
                                 <div class="flex items-center gap-1.5">
-                                    <div class="w-5 h-5 rounded-full bg-[#714B67] text-white flex items-center justify-center font-bold font-en text-[10px] uppercase shrink-0">
+                                    <div class="w-5 h-5 rounded-full bg-[#0E4DA4] text-white flex items-center justify-center font-bold font-en text-[10px] uppercase shrink-0">
                                         {{ mb_substr($cert->instructor_name ?? 'A', 0, 1) }}
                                     </div>
                                     <span class="text-slate-700 text-xs">{{ $cert->instructor_name ?? 'Hany Nabil' }}</span>
@@ -288,7 +288,7 @@
                             {{ $cert->certificate_serial }}
                         </span>
                         @if($cert->status === 'issued')
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#E8F7EC] text-[#15803D]">
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#ECFDF5] text-[#15803D]">
                                 In Progress
                             </span>
                         @elseif($cert->status === 'draft')
@@ -322,7 +322,7 @@
                 <!-- Card Footer -->
                 <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
                     <div class="flex items-center gap-1.5">
-                        <div class="w-5 h-5 rounded-full bg-[#714B67] text-white flex items-center justify-center font-bold font-en text-[10px] uppercase">
+                        <div class="w-5 h-5 rounded-full bg-[#0E4DA4] text-white flex items-center justify-center font-bold font-en text-[10px] uppercase">
                             {{ mb_substr($cert->instructor_name ?? 'A', 0, 1) }}
                         </div>
                         <span class="font-en text-[11px]">{{ $cert->hours }} hrs</span>

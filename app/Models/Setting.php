@@ -29,6 +29,13 @@ class Setting extends Model
     public const CACHE_KEY = 'safero_system_settings';
 
     /**
+     * Per-request in-memory cache to avoid repeated Cache/DB reads.
+     *
+     * @var array<string, array<string, mixed>>|null
+     */
+    protected static ?array $runtimeCache = null;
+
+    /**
      * Retrieve a setting value by key with optional default.
      */
     public static function get(string $key, mixed $default = null): mixed
@@ -96,7 +103,11 @@ class Setting extends Model
      */
     public static function allCached(): array
     {
-        return Cache::rememberForever(self::CACHE_KEY, function () {
+        if (static::$runtimeCache !== null) {
+            return static::$runtimeCache;
+        }
+
+        return static::$runtimeCache = Cache::rememberForever(self::CACHE_KEY, function () {
             return static::query()
                 ->get(['key', 'value', 'type', 'group'])
                 ->keyBy('key')
@@ -109,6 +120,7 @@ class Setting extends Model
      */
     public static function clearCache(): void
     {
+        static::$runtimeCache = null;
         Cache::forget(self::CACHE_KEY);
     }
 

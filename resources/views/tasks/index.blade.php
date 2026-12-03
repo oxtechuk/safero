@@ -70,7 +70,7 @@
                 <div class="flex flex-wrap gap-1.5">
                     @foreach(['crane' => 'أوناش وروافع', 'accessory' => 'مهمات رفع', 'general' => 'معدات عامة', 'environmental' => 'بيئي'] as $typeKey => $typeLabel)
                         <a href="{{ route('tasks.index', array_merge(request()->except(['equipment_type', 'page']), ['equipment_type' => $typeKey])) }}" 
-                           class="px-2.5 py-1 rounded text-xs font-semibold transition {{ request('equipment_type') === $typeKey ? 'bg-purple-700 text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-700' }}">
+                           class="px-2.5 py-1 rounded text-xs font-semibold transition {{ request('equipment_type') === $typeKey ? 'bg-blue-700 text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-700' }}">
                             {{ __($typeLabel) }}
                         </a>
                     @endforeach
@@ -108,14 +108,14 @@
                     <span class="font-extrabold text-amber-700 font-en">{{ $stats['in_progress'] }}</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-[#22A447]"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#006837]"></span>
                     <span class="text-slate-500">{{ __('فحص مكتمل:') }}</span>
-                    <span class="font-extrabold text-[#22A447] font-en">{{ $stats['completed'] }}</span>
+                    <span class="font-extrabold text-[#006837] font-en">{{ $stats['completed'] }}</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
                     <span class="text-slate-500">{{ __('تم إصدار الشهادة:') }}</span>
-                    <span class="font-extrabold text-purple-700 font-en">{{ $stats['certified'] }}</span>
+                    <span class="font-extrabold text-blue-700 font-en">{{ $stats['certified'] }}</span>
                 </div>
             </div>
 
@@ -245,21 +245,21 @@
             <div @dragover.prevent="dragOverCol = 'in_progress'"
                  @dragleave="if (dragOverCol === 'in_progress') dragOverCol = null"
                  @drop.prevent="onDrop('in_progress')"
-                 :class="dragOverCol === 'in_progress' ? 'ring-2 ring-amber-400 bg-amber-100/60' : ''"
-                 class="bg-amber-50/50 rounded-xl p-3 border border-amber-200/80 space-y-3 transition">
-                <div class="flex items-center justify-between pb-2 border-b border-amber-200">
+                 :class="dragOverCol === 'in_progress' ? 'ring-2 ring-[#0E4DA4] bg-blue-50/60' : ''"
+                 class="bg-slate-100/75 rounded-xl p-3 border border-slate-200/90 space-y-3 transition">
+                <div class="flex items-center justify-between pb-2 border-b border-slate-200">
                     <div class="flex items-center gap-2">
                         <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>
-                        <h3 class="text-xs font-extrabold text-amber-950">{{ __('قيد الفحص (In Progress)') }}</h3>
+                        <h3 class="text-xs font-extrabold text-slate-800">{{ __('قيد الفحص (In Progress)') }}</h3>
                     </div>
-                    <span class="text-xs font-bold text-amber-800 font-en">{{ $tasks->where('status', 'in_progress')->whereNull('certificate_id')->count() }}</span>
+                    <span class="text-xs font-bold text-slate-500 font-en">{{ $tasks->where('status', 'in_progress')->whereNull('certificate_id')->count() }}</span>
                 </div>
 
                 <div class="space-y-3 min-h-[160px]">
                     @forelse($tasks->where('status', 'in_progress')->whereNull('certificate_id') as $task)
                         @include('tasks.partials.kanban-card', ['task' => $task])
                     @empty
-                        <div class="p-4 text-center text-slate-400 text-xs border border-dashed border-amber-200 rounded-lg">
+                        <div class="p-4 text-center text-slate-400 text-xs border border-dashed border-slate-200 rounded-lg">
                             لا توجد مهام قيد الفحص الميداني
                         </div>
                     @endforelse
@@ -270,21 +270,21 @@
             <div @dragover.prevent="dragOverCol = 'completed'"
                  @dragleave="if (dragOverCol === 'completed') dragOverCol = null"
                  @drop.prevent="onDrop('completed')"
-                 :class="dragOverCol === 'completed' ? 'ring-2 ring-emerald-400 bg-emerald-100/60' : ''"
-                 class="bg-emerald-50/50 rounded-xl p-3 border border-emerald-200/80 space-y-3 transition">
-                <div class="flex items-center justify-between pb-2 border-b border-emerald-200">
+                 :class="dragOverCol === 'completed' ? 'ring-2 ring-[#0E4DA4] bg-blue-50/60' : ''"
+                 class="bg-slate-100/75 rounded-xl p-3 border border-slate-200/90 space-y-3 transition">
+                <div class="flex items-center justify-between pb-2 border-b border-slate-200">
                     <div class="flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-[#22A447]"></span>
-                        <h3 class="text-xs font-extrabold text-emerald-950">{{ __('فحص مكتمل (Completed)') }}</h3>
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#006837]"></span>
+                        <h3 class="text-xs font-extrabold text-slate-800">{{ __('فحص مكتمل (Completed)') }}</h3>
                     </div>
-                    <span class="text-xs font-bold text-emerald-800 font-en">{{ $tasks->where('status', 'completed')->whereNull('certificate_id')->count() }}</span>
+                    <span class="text-xs font-bold text-slate-500 font-en">{{ $tasks->where('status', 'completed')->whereNull('certificate_id')->count() }}</span>
                 </div>
 
                 <div class="space-y-3 min-h-[160px]">
                     @forelse($tasks->where('status', 'completed')->whereNull('certificate_id') as $task)
                         @include('tasks.partials.kanban-card', ['task' => $task])
                     @empty
-                        <div class="p-4 text-center text-slate-400 text-xs border border-dashed border-emerald-200 rounded-lg">
+                        <div class="p-4 text-center text-slate-400 text-xs border border-dashed border-slate-200 rounded-lg">
                             لا توجد مهام مكتملة بانتظار الاعتماد
                         </div>
                     @endforelse
@@ -298,21 +298,21 @@
             <div @dragover.prevent="dragOverCol = 'certified'"
                  @dragleave="if (dragOverCol === 'certified') dragOverCol = null"
                  @drop.prevent="onDrop('certified')"
-                 :class="dragOverCol === 'certified' ? 'ring-2 ring-purple-400 bg-purple-100/60' : ''"
-                 class="bg-purple-50/50 rounded-xl p-3 border border-purple-200/80 space-y-3 transition">
-                <div class="flex items-center justify-between pb-2 border-b border-purple-200">
+                 :class="dragOverCol === 'certified' ? 'ring-2 ring-[#0E4DA4] bg-blue-50/60' : ''"
+                 class="bg-slate-100/75 rounded-xl p-3 border border-slate-200/90 space-y-3 transition">
+                <div class="flex items-center justify-between pb-2 border-b border-slate-200">
                     <div class="flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
-                        <h3 class="text-xs font-extrabold text-purple-950">{{ __('معتمدة بشهادة (Certified)') }}</h3>
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#0E4DA4]"></span>
+                        <h3 class="text-xs font-extrabold text-slate-800">{{ __('معتمدة بشهادة (Certified)') }}</h3>
                     </div>
-                    <span class="text-xs font-bold text-purple-800 font-en">{{ $certifiedTasks->count() }}</span>
+                    <span class="text-xs font-bold text-slate-500 font-en">{{ $certifiedTasks->count() }}</span>
                 </div>
 
                 <div class="space-y-3 min-h-[160px]">
                     @forelse($certifiedTasks as $task)
                         @include('tasks.partials.kanban-card', ['task' => $task])
                     @empty
-                        <div class="p-4 text-center text-slate-400 text-xs border border-dashed border-purple-200 rounded-lg">
+                        <div class="p-4 text-center text-slate-400 text-xs border border-dashed border-slate-200 rounded-lg">
                             لا توجد مهام معتمدة بشهادات بعد
                         </div>
                     @endforelse
@@ -370,7 +370,7 @@
                                 <!-- Inspector -->
                                 <td class="px-3 py-2.5">
                                     <div class="flex items-center gap-1.5">
-                                        <div class="w-6 h-6 rounded bg-purple-100 text-[#714B67] flex items-center justify-center font-bold text-[10px] uppercase font-en">
+                                        <div class="w-6 h-6 rounded bg-blue-100 text-[#0E4DA4] flex items-center justify-center font-bold text-[10px] uppercase font-en">
                                             {{ mb_substr($task->inspector?->name ?? '—', 0, 1) }}
                                         </div>
                                         <span class="font-medium text-slate-800">{{ $task->inspector?->name ?? 'غير مكلف' }}</span>
@@ -390,7 +390,7 @@
                                             <span class="text-slate-500">{{ $summary['percent'] }}%</span>
                                         </div>
                                         <div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
-                                            <div class="bg-[#22A447] h-1.5 rounded-full" style="width: {{ $summary['percent'] }}%"></div>
+                                            <div class="bg-[#006837] h-1.5 rounded-full" style="width: {{ $summary['percent'] }}%"></div>
                                         </div>
                                     </div>
                                 </td>
@@ -402,8 +402,8 @@
                                         @method('PATCH')
                                         <select name="status" onchange="this.form.submit()"
                                                 class="px-2 py-0.5 rounded-full text-[10px] font-bold border cursor-pointer outline-none
-                                                    @if($task->status === 'certified' || $task->certificate_id) bg-purple-50 text-purple-700 border-purple-200
-                                                    @elseif($task->status === 'completed') bg-[#E8F7EC] text-[#22A447] border-emerald-200
+                                                    @if($task->status === 'certified' || $task->certificate_id) bg-blue-50 text-blue-700 border-blue-200
+                                                    @elseif($task->status === 'completed') bg-[#ECFDF5] text-[#006837] border-emerald-200
                                                     @elseif($task->status === 'in_progress') bg-amber-50 text-amber-700 border-amber-200
                                                     @else bg-blue-50 text-[#0E4DA4] border-blue-200 @endif">
                                             <option value="scheduled" @selected($task->status === 'scheduled')>{{ __('مجدولة') }}</option>
@@ -418,7 +418,7 @@
                                 <td class="px-3 py-2.5 text-center">
                                     @if($task->synced_to_sheets_at)
                                         <span class="inline-flex items-center gap-1 text-[10px] text-emerald-700 font-bold" title="تمت المزامنة: {{ $task->synced_to_sheets_at->format('d/m H:i') }}">
-                                            <svg class="w-3 h-3 text-[#22A447]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                            <svg class="w-3 h-3 text-[#006837]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                                             <span>{{ __('متزامن') }}</span>
                                         </span>
                                     @else
@@ -434,7 +434,7 @@
                                         </a>
 
                                         @if(!$task->certificate_id)
-                                            <a href="{{ route('tasks.convert', $task) }}" class="p-1 rounded text-slate-400 hover:text-purple-600 hover:bg-purple-50" title="{{ __('إصدار شهادة الفحص') }}">
+                                            <a href="{{ route('tasks.convert', $task) }}" class="p-1 rounded text-slate-400 hover:text-blue-600 hover:bg-blue-50" title="{{ __('إصدار شهادة الفحص') }}">
                                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                                             </a>
                                         @endif

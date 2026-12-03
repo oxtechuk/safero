@@ -106,7 +106,7 @@
                             <!-- Certificates Count -->
                             <td class="px-3 py-2.5 text-center whitespace-nowrap">
                                 @if($trainee->certificates_count > 0)
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E8F7EC] text-[#15803D] border border-emerald-200">
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#ECFDF5] text-[#15803D] border border-emerald-200">
                                         {{ $trainee->certificates_count }} {{ __('شهادة') }}
                                     </span>
                                 @else
@@ -120,7 +120,7 @@
                             <td class="px-3 py-2.5 text-center whitespace-nowrap">
                                 <div class="flex items-center justify-center gap-1.5 opacity-80 group-hover:opacity-100 transition">
                                     <a href="{{ route('training-certificates.create', ['trainee_id' => $trainee->id]) }}" 
-                                       class="px-2 py-1 rounded bg-[#E8F7EC] hover:bg-[#006837] text-[#006837] hover:text-white font-bold transition text-[11px] flex items-center gap-1"
+                                       class="px-2 py-1 rounded bg-[#ECFDF5] hover:bg-[#006837] text-[#006837] hover:text-white font-bold transition text-[11px] flex items-center gap-1"
                                        title="{{ __('إصدار شهادة جديدة لهذا المتدرب') }}">
                                         <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                                         <span>{{ __('إصدار شهادة') }}</span>

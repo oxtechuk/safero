@@ -220,7 +220,7 @@
             <div class="bg-white border border-slate-200 rounded-2xl shadow-xs overflow-hidden">
                 <div class="px-5 py-4 border-b border-slate-100 bg-slate-50/70 flex items-center justify-between">
                     <div class="flex items-center gap-2.5">
-                        <div class="w-7 h-7 rounded-lg bg-purple-600 text-white flex items-center justify-center font-bold text-xs shadow-xs">3</div>
+                        <div class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-xs shadow-xs">3</div>
                         <div>
                             <h2 class="text-sm font-extrabold text-slate-900">{{ __('المفتش وتاريخ الفحص (Inspector & Examination Date)') }}</h2>
                             <p class="text-[11px] text-slate-500">{{ __('بيانات الفاحص المعتمد وتاريخ المعاينة الميدانية') }}</p>

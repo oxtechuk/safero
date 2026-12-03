@@ -7,6 +7,7 @@ use App\Models\InspectionTask;
 use App\Models\Setting;
 use App\Models\User;
 use App\Services\GoogleSheetsSyncService;
+use App\Services\ImageOptimizationService;
 use App\Services\SystemBackupService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -268,9 +269,8 @@ class SettingController extends Controller
         // Certificate Letterhead Background
         if ($request->hasFile('letterhead_bg_file') && $request->file('letterhead_bg_file')->isValid()) {
             $file = $request->file('letterhead_bg_file');
-            $filename = 'cert_inspect_bg.jpg';
-            $file->move($brandingDir, $filename);
-            Setting::set('letterhead_bg_path', '/branding/cert_inspect_bg.jpg', 'branding', 'image');
+            $filename = ImageOptimizationService::saveOptimizedUpload($file, $brandingDir, 'cert_inspect_bg', 1240, 1754, 76);
+            Setting::set('letterhead_bg_path', '/branding/'.$filename, 'branding', 'image');
         }
 
         // Training Certificate Background
@@ -278,9 +278,7 @@ class SettingController extends Controller
             Setting::set('training_bg_path', '', 'branding', 'image');
         } elseif ($request->hasFile('training_bg_file') && $request->file('training_bg_file')->isValid()) {
             $file = $request->file('training_bg_file');
-            $ext = $file->getClientOriginalExtension() ?: 'jpg';
-            $filename = 'cert_training_bg_'.time().'.'.$ext;
-            $file->move($brandingDir, $filename);
+            $filename = ImageOptimizationService::saveOptimizedUpload($file, $brandingDir, 'cert_training_bg_'.time(), 1400, 1000, 78);
             Setting::set('training_bg_path', '/branding/'.$filename, 'branding', 'image');
         }
 
@@ -288,8 +286,12 @@ class SettingController extends Controller
         if ($request->hasFile('sticker_template_file') && $request->file('sticker_template_file')->isValid()) {
             $file = $request->file('sticker_template_file');
             $ext = strtolower($file->getClientOriginalExtension() ?: 'png');
-            $filename = 'sticker_template_'.time().'.'.$ext;
-            $file->move($brandingDir, $filename);
+            if ($ext === 'pdf') {
+                $filename = 'sticker_template_'.time().'.pdf';
+                $file->move($brandingDir, $filename);
+            } else {
+                $filename = ImageOptimizationService::saveOptimizedUpload($file, $brandingDir, 'sticker_template_'.time(), 1200, 1200, 78, true);
+            }
             Setting::set('sticker_template_path', '/branding/'.$filename, 'branding', 'image');
         }
 

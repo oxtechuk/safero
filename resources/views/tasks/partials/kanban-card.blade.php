@@ -39,12 +39,12 @@
     <div class="space-y-1">
         <div class="flex justify-between text-[10px] font-mono font-bold">
             <span class="text-slate-500">{{ __('الشيك ليست (Checklist):') }}</span>
-            <span class="{{ $summary['percent'] == 100 ? 'text-[#22A447]' : 'text-slate-700' }}">
+            <span class="{{ $summary['percent'] == 100 ? 'text-[#006837]' : 'text-slate-700' }}">
                 {{ $summary['pass'] }}/{{ $summary['total'] }} ({{ $summary['percent'] }}%)
             </span>
         </div>
         <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
-            <div class="bg-[#22A447] h-1.5 rounded-full" style="width: {{ $summary['percent'] }}%"></div>
+            <div class="bg-[#006837] h-1.5 rounded-full" style="width: {{ $summary['percent'] }}%"></div>
         </div>
     </div>
 
@@ -52,7 +52,7 @@
     <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
         <!-- Inspector Avatar -->
         <div class="flex items-center gap-1.5" title="{{ $task->inspector?->name ?? 'غير مكلف' }}">
-            <div class="w-5 h-5 rounded-full bg-purple-100 text-[#714B67] flex items-center justify-center font-bold text-[9px] uppercase font-en">
+            <div class="w-5 h-5 rounded-full bg-blue-100 text-[#0E4DA4] flex items-center justify-center font-bold text-[9px] uppercase font-en">
                 {{ mb_substr($task->inspector?->name ?? '—', 0, 1) }}
             </div>
             <span class="text-[11px] text-slate-700 font-medium truncate max-w-[80px]">
@@ -77,7 +77,7 @@
 
             @if($task->certificate_id)
                 <a href="{{ route('certificates.show', $task->certificate_id) }}" 
-                   class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200" 
+                   class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200" 
                    title="{{ __('عرض الشهادة الرسمية المعتمدة') }}">
                     الشهادة الرسمية
                 </a>

@@ -62,7 +62,7 @@
                                 {{ $tcert->expiry_date ? $tcert->expiry_date->format('Y-m-d') : '—' }}
                             </td>
                             <td class="py-3.5 px-4 text-center">
-                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#E8F7EC] text-[#22A447]">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#ECFDF5] text-[#006837]">
                                     {{ $tcert->status }}
                                 </span>
                             </td>

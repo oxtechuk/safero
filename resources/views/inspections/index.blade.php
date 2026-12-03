@@ -90,7 +90,7 @@
             </div>
             <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-2xs">
                 <span class="text-[11px] font-bold text-slate-500 block">{{ __('تم تحويلها لشهادات معتمدة') }}</span>
-                <span class="text-xl font-black text-purple-600 font-mono">{{ $stats['certified'] }}</span>
+                <span class="text-xl font-black text-blue-600 font-mono">{{ $stats['certified'] }}</span>
             </div>
         </div>
 
@@ -166,7 +166,7 @@
                                     <td class="py-3 px-4 text-center">
                                         @if($insp->status === 'certified' && $insp->certificate)
                                             <a href="{{ route('certificates.show', $insp->certificate) }}" 
-                                               class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100 transition">
+                                               class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition">
                                                 <span>{{ __('شهادة:') }} {{ $insp->certificate->certificate_number }}</span>
                                             </a>
                                         @elseif($insp->status === 'completed')
@@ -208,7 +208,7 @@
                                                 </form>
                                             @else
                                                 <a href="{{ route('certificates.show', $insp->certificate_id) }}" 
-                                                   class="p-1.5 rounded-lg text-purple-600 hover:bg-purple-50 transition" title="{{ __('عرض الشهادة') }}">
+                                                   class="p-1.5 rounded-lg text-blue-600 hover:bg-blue-50 transition" title="{{ __('عرض الشهادة') }}">
                                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                                                 </a>
                                             @endif

@@ -15,13 +15,13 @@
     <!-- Top IsoOx Enterprise Control Panel for Settings (Image 1 Exact Match) -->
     <div class="bg-white rounded-xl border border-slate-200 px-3 sm:px-6 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-3 shadow-xs lg:sticky lg:top-14 z-30">
         <div class="flex items-center gap-2.5 sm:gap-3">
-            <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#714B67]/10 flex items-center justify-center p-1.5 border border-[#714B67]/20 text-[#714B67] shrink-0">
+            <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#0E4DA4]/10 flex items-center justify-center p-1.5 border border-[#0E4DA4]/20 text-[#0E4DA4] shrink-0">
                 <img src="{{ asset('branding/IsoOx-icons/settings.svg') }}" class="w-5 h-5 sm:w-6 sm:h-6 object-contain" alt="Settings">
             </div>
             <div>
                 <div class="flex items-center gap-2">
                     <h1 class="text-sm sm:text-lg font-black text-slate-900 tracking-tight leading-tight">{{ __('الإعدادات (Settings)') }}</h1>
-                    <span class="text-[10px] font-bold bg-purple-50 text-[#714B67] border border-purple-200 px-2 py-0.5 rounded-full font-mono">IsoOx v .1</span>
+                    <span class="text-[10px] font-bold bg-blue-50 text-[#0E4DA4] border border-blue-200 px-2 py-0.5 rounded-full font-mono">IsoOx v .1</span>
                 </div>
                 <p class="text-[11px] sm:text-xs text-slate-500 font-en hidden sm:block">Company Profile, Users, Branding, Localization &amp; SaaS Configuration</p>
             </div>
@@ -31,7 +31,7 @@
         <div class="flex items-center gap-2 ms-auto sm:ms-0">
             <button type="submit" 
                     form="settingsForm"
-                    class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg bg-[#714B67] hover:bg-[#5b3c53] text-white font-bold text-xs sm:text-sm shadow-xs transition flex items-center gap-1.5 active:scale-95 cursor-pointer">
+                    class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg bg-[#0E4DA4] hover:bg-[#0a3a7d] text-white font-bold text-xs sm:text-sm shadow-xs transition flex items-center gap-1.5 active:scale-95 cursor-pointer">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                 <span>{{ __('حفظ (Save)') }}</span>
             </button>
@@ -46,7 +46,7 @@
                 <input type="text" 
                        x-model="searchQuery" 
                        placeholder="{{ __('بحث في الإعدادات...') }}" 
-                       class="w-full pr-7 pl-2 py-1.5 rounded-lg border border-slate-200 text-xs focus:border-[#714B67] focus:ring-1 focus:ring-[#714B67] outline-none">
+                       class="w-full pr-7 pl-2 py-1.5 rounded-lg border border-slate-200 text-xs focus:border-[#0E4DA4] focus:ring-1 focus:ring-[#0E4DA4] outline-none">
                 <svg class="w-3.5 h-3.5 text-slate-400 absolute right-2 top-2.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                 </svg>
@@ -57,43 +57,43 @@
     <!-- Mobile Horizontal Tabs Bar (Compact scrolling pills instead of giant vertical block) -->
     <div class="lg:hidden flex items-center gap-1.5 overflow-x-auto py-1 px-1 bg-white rounded-xl border border-slate-200 shadow-2xs scrollbar-none text-xs whitespace-nowrap">
         <button type="button" @click="activeTab = 'general'"
-                :class="activeTab === 'general' ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 bg-slate-50 hover:bg-slate-100 font-medium'"
+                :class="activeTab === 'general' ? 'bg-[#0E4DA4] text-white font-bold shadow-xs' : 'text-slate-700 bg-slate-50 hover:bg-slate-100 font-medium'"
                 class="px-3 py-1.5 rounded-lg flex items-center gap-1.5 shrink-0 transition">
             <img src="{{ asset('branding/IsoOx-icons/settings.svg') }}" class="w-3.5 h-3.5 object-contain">
             <span>{{ __('العامة') }}</span>
         </button>
         <button type="button" @click="activeTab = 'company'"
-                :class="activeTab === 'company' ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 bg-slate-50 hover:bg-slate-100 font-medium'"
+                :class="activeTab === 'company' ? 'bg-[#0E4DA4] text-white font-bold shadow-xs' : 'text-slate-700 bg-slate-50 hover:bg-slate-100 font-medium'"
                 class="px-3 py-1.5 rounded-lg flex items-center gap-1.5 shrink-0 transition">
             <img src="{{ asset('branding/IsoOx-icons/crm.svg') }}" class="w-3.5 h-3.5 object-contain">
             <span>{{ __('بيانات الشركة') }}</span>
         </button>
         <button type="button" @click="activeTab = 'branding'"
-                :class="activeTab === 'branding' ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 bg-slate-50 hover:bg-slate-100 font-medium'"
+                :class="activeTab === 'branding' ? 'bg-[#0E4DA4] text-white font-bold shadow-xs' : 'text-slate-700 bg-slate-50 hover:bg-slate-100 font-medium'"
                 class="px-3 py-1.5 rounded-lg flex items-center gap-1.5 shrink-0 transition">
             <img src="{{ asset('branding/IsoOx-icons/sign.svg') }}" class="w-3.5 h-3.5 object-contain">
             <span>{{ __('الهوية والأختام') }}</span>
         </button>
         <button type="button" @click="activeTab = 'certificates'"
-                :class="activeTab === 'certificates' ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 bg-slate-50 hover:bg-slate-100 font-medium'"
+                :class="activeTab === 'certificates' ? 'bg-[#0E4DA4] text-white font-bold shadow-xs' : 'text-slate-700 bg-slate-50 hover:bg-slate-100 font-medium'"
                 class="px-3 py-1.5 rounded-lg flex items-center gap-1.5 shrink-0 transition">
             <img src="{{ asset('branding/IsoOx-icons/quality_control.svg') }}" class="w-3.5 h-3.5 object-contain">
             <span>{{ __('معايير الفحص') }}</span>
         </button>
         <button type="button" @click="activeTab = 'training'"
-                :class="activeTab === 'training' ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 bg-slate-50 hover:bg-slate-100 font-medium'"
+                :class="activeTab === 'training' ? 'bg-[#0E4DA4] text-white font-bold shadow-xs' : 'text-slate-700 bg-slate-50 hover:bg-slate-100 font-medium'"
                 class="px-3 py-1.5 rounded-lg flex items-center gap-1.5 shrink-0 transition">
             <img src="{{ asset('branding/IsoOx-icons/industry_certification.svg') }}" class="w-3.5 h-3.5 object-contain">
             <span>{{ __('شهادات التدريب') }}</span>
         </button>
         <button type="button" @click="activeTab = 'saas'"
-                :class="activeTab === 'saas' ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 bg-slate-50 hover:bg-slate-100 font-medium'"
+                :class="activeTab === 'saas' ? 'bg-[#0E4DA4] text-white font-bold shadow-xs' : 'text-slate-700 bg-slate-50 hover:bg-slate-100 font-medium'"
                 class="px-3 py-1.5 rounded-lg flex items-center gap-1.5 shrink-0 transition">
             <img src="{{ asset('branding/IsoOx-icons/apps.svg') }}" class="w-3.5 h-3.5 object-contain">
             <span>{{ __('المديولات') }}</span>
         </button>
         <button type="button" @click="activeTab = 'technical'"
-                :class="activeTab === 'technical' ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 bg-slate-50 hover:bg-slate-100 font-medium'"
+                :class="activeTab === 'technical' ? 'bg-[#0E4DA4] text-white font-bold shadow-xs' : 'text-slate-700 bg-slate-50 hover:bg-slate-100 font-medium'"
                 class="px-3 py-1.5 rounded-lg flex items-center gap-1.5 shrink-0 transition">
             <img src="{{ asset('branding/IsoOx-icons/board.svg') }}" class="w-3.5 h-3.5 object-contain">
             <span>{{ __('عناصر القوائم') }}</span>
@@ -124,7 +124,7 @@
             <!-- Tab 1: General Settings (Image 1 Top Tab) -->
             <button type="button" 
                     @click="activeTab = 'general'"
-                    :class="activeTab === 'general' ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 hover:bg-slate-100 font-medium'"
+                    :class="activeTab === 'general' ? 'bg-[#0E4DA4] text-white font-bold shadow-xs' : 'text-slate-700 hover:bg-slate-100 font-medium'"
                     class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs text-start transition">
                 <img src="{{ asset('branding/IsoOx-icons/settings.svg') }}" class="w-4 h-4 object-contain">
                 <span>{{ __('الإعدادات العامة (General Settings)') }}</span>
@@ -133,7 +133,7 @@
             <!-- Tab 2: Company Profile -->
             <button type="button" 
                     @click="activeTab = 'company'"
-                    :class="activeTab === 'company' ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 hover:bg-slate-100 font-medium'"
+                    :class="activeTab === 'company' ? 'bg-[#0E4DA4] text-white font-bold shadow-xs' : 'text-slate-700 hover:bg-slate-100 font-medium'"
                     class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs text-start transition">
                 <img src="{{ asset('branding/IsoOx-icons/crm.svg') }}" class="w-4 h-4 object-contain">
                 <span>{{ __('بيانات وهوية الشركة (Company)') }}</span>
@@ -142,7 +142,7 @@
             <!-- Tab 3: Branding & Assets (Logo, Stamp, BG Image 5) -->
             <button type="button" 
                     @click="activeTab = 'branding'"
-                    :class="activeTab === 'branding' ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 hover:bg-slate-100 font-medium'"
+                    :class="activeTab === 'branding' ? 'bg-[#0E4DA4] text-white font-bold shadow-xs' : 'text-slate-700 hover:bg-slate-100 font-medium'"
                     class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs text-start transition">
                 <img src="{{ asset('branding/IsoOx-icons/sign.svg') }}" class="w-4 h-4 object-contain">
                 <span>{{ __('الشعار والأختام والقوالب (Branding)') }}</span>
@@ -151,7 +151,7 @@
             <!-- Tab 4: Inspection & Certificates (Quality) -->
             <button type="button" 
                     @click="activeTab = 'certificates'"
-                    :class="activeTab === 'certificates' ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 hover:bg-slate-100 font-medium'"
+                    :class="activeTab === 'certificates' ? 'bg-[#0E4DA4] text-white font-bold shadow-xs' : 'text-slate-700 hover:bg-slate-100 font-medium'"
                     class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs text-start transition">
                 <img src="{{ asset('branding/IsoOx-icons/quality_control.svg') }}" class="w-4 h-4 object-contain">
                 <span>{{ __('الفحص ومعايير الاعتماد (Inspection)') }}</span>
@@ -160,7 +160,7 @@
             <!-- Tab 5: Training & Accreditations -->
             <button type="button" 
                     @click="activeTab = 'training'"
-                    :class="activeTab === 'training' ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 hover:bg-slate-100 font-medium'"
+                    :class="activeTab === 'training' ? 'bg-[#0E4DA4] text-white font-bold shadow-xs' : 'text-slate-700 hover:bg-slate-100 font-medium'"
                     class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs text-start transition">
                 <img src="{{ asset('branding/IsoOx-icons/industry_certification.svg') }}" class="w-4 h-4 object-contain">
                 <span>{{ __('شهادات التدريب (Training)') }}</span>
@@ -169,7 +169,7 @@
             <!-- Tab 6: SaaS & Extensibility -->
             <button type="button" 
                     @click="activeTab = 'saas'"
-                    :class="activeTab === 'saas' ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-700 hover:bg-slate-100 font-medium'"
+                    :class="activeTab === 'saas' ? 'bg-[#0E4DA4] text-white font-bold shadow-xs' : 'text-slate-700 hover:bg-slate-100 font-medium'"
                     class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs text-start transition">
                 <img src="{{ asset('branding/IsoOx-icons/apps.svg') }}" class="w-4 h-4 object-contain">
                 <span>{{ __('منصة SaaS والمديولات (Architecture)') }}</span>
@@ -178,7 +178,7 @@
             <!-- Tab 7: Menu Items (Image 1 Red Highlight: Technical -> Menu Items) -->
             <button type="button" 
                     @click="activeTab = 'technical'"
-                    :class="activeTab === 'technical' ? 'bg-[#714B67] text-white font-bold shadow-xs ring-2 ring-red-400' : 'text-slate-700 hover:bg-slate-100 font-medium'"
+                    :class="activeTab === 'technical' ? 'bg-[#0E4DA4] text-white font-bold shadow-xs ring-2 ring-red-400' : 'text-slate-700 hover:bg-slate-100 font-medium'"
                     class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs text-start transition">
                 <div class="flex items-center gap-2.5">
                     <img src="{{ asset('branding/IsoOx-icons/board.svg') }}" class="w-4 h-4 object-contain">
@@ -265,12 +265,12 @@
                                 <!-- Manage Users & Roles Action Buttons -->
                                 <div class="pt-2 border-t border-slate-200/60 flex items-center justify-between gap-2">
                                     <a href="{{ route('users.index') }}" 
-                                       class="text-xs font-bold text-[#714B67] hover:underline flex items-center gap-1">
+                                       class="text-xs font-bold text-[#0E4DA4] hover:underline flex items-center gap-1">
                                         <span>{{ __('إدارة المستخدمين (Manage Users)') }}</span>
                                         <span>&rarr;</span>
                                     </a>
                                     <a href="{{ route('users.create') }}" 
-                                       class="px-2.5 py-1 rounded-md bg-[#714B67] text-white font-bold text-[11px] hover:bg-[#5b3c53] transition">
+                                       class="px-2.5 py-1 rounded-md bg-[#0E4DA4] text-white font-bold text-[11px] hover:bg-[#0a3a7d] transition">
                                         + مستخدم جديد
                                     </a>
                                 </div>
@@ -286,11 +286,11 @@
                                                id="inviteEmailInput"
                                                name="invite_email"
                                                placeholder="{{ __('Enter e-mail address (أدخل البريد الإلكتروني)') }}" 
-                                               class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-xs font-en focus:border-[#714B67] outline-none bg-white">
+                                               class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-xs font-en focus:border-[#0E4DA4] outline-none bg-white">
                                         
                                         <button type="button" 
                                                 onclick="submitInviteUser()"
-                                                class="px-4 py-2 rounded-lg bg-[#714B67] hover:bg-[#5b3c53] text-white font-bold text-xs transition shrink-0 active:scale-95">
+                                                class="px-4 py-2 rounded-lg bg-[#0E4DA4] hover:bg-[#0a3a7d] text-white font-bold text-xs transition shrink-0 active:scale-95">
                                             دعوة (Invite)
                                         </button>
                                     </div>
@@ -338,7 +338,7 @@
                                 <div class="pt-2 border-t border-slate-200/60">
                                     <button type="button" 
                                             @click="activeTab = 'company'"
-                                            class="text-xs font-bold text-[#714B67] hover:underline flex items-center gap-1">
+                                            class="text-xs font-bold text-[#0E4DA4] hover:underline flex items-center gap-1">
                                         <span>{{ __('تحديث بيانات الشركة (Update Info)') }}</span>
                                         <span>&rarr;</span>
                                     </button>
@@ -358,7 +358,7 @@
 
                                 <div class="p-3 rounded-lg bg-white border border-slate-200 flex items-center justify-between">
                                     <div class="flex items-center gap-2">
-                                        <div class="w-7 h-7 rounded bg-[#714B67] text-white flex items-center justify-center font-bold text-xs">S</div>
+                                        <div class="w-7 h-7 rounded bg-[#0E4DA4] text-white flex items-center justify-center font-bold text-xs">S</div>
                                         <div>
                                             <span class="text-xs font-bold text-slate-800 block">{{ __('المقر الرئيسي - الإسكندرية') }}</span>
                                             <span class="text-[10px] text-slate-400">Headquarters - Alex Branch</span>
@@ -411,7 +411,7 @@
                             <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3">
                                 <div>
                                     <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('اللغة الافتراضية للنظام') }}</label>
-                                    <select name="app_locale" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:border-[#714B67] outline-none bg-white">
+                                    <select name="app_locale" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:border-[#0E4DA4] outline-none bg-white">
                                         <option value="ar" {{ setting('app_locale', 'ar') === 'ar' ? 'selected' : '' }}>{{ __('العربية (Arabic - RTL)') }}</option>
                                         <option value="en" {{ setting('app_locale', 'ar') === 'en' ? 'selected' : '' }}>{{ __('English (الإنجليزية - LTR)') }}</option>
                                     </select>
@@ -419,7 +419,7 @@
 
                                 <div>
                                     <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('المنطقة الزمنية (Timezone)') }}</label>
-                                    <select name="app_timezone" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono focus:border-[#714B67] outline-none bg-white">
+                                    <select name="app_timezone" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono focus:border-[#0E4DA4] outline-none bg-white">
                                         <option value="Africa/Cairo" {{ setting('app_timezone', 'Africa/Cairo') === 'Africa/Cairo' ? 'selected' : '' }}>{{ __('Africa/Cairo (توقيت القاهرة GMT+2)') }}</option>
                                         <option value="Asia/Riyadh" {{ setting('app_timezone') === 'Asia/Riyadh' ? 'selected' : '' }}>{{ __('Asia/Riyadh (توقيت الرياض GMT+3)') }}</option>
                                         <option value="Asia/Dubai" {{ setting('app_timezone') === 'Asia/Dubai' ? 'selected' : '' }}>{{ __('Asia/Dubai (توقيت دبي GMT+4)') }}</option>
@@ -429,7 +429,7 @@
 
                                 <div>
                                     <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('العملة الافتراضية') }}</label>
-                                    <select name="app_currency" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono focus:border-[#714B67] outline-none bg-white">
+                                    <select name="app_currency" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono focus:border-[#0E4DA4] outline-none bg-white">
                                         <option value="EGP" {{ setting('app_currency', 'EGP') === 'EGP' ? 'selected' : '' }}>{{ __('EGP - جنيه مصري') }}</option>
                                         <option value="USD" {{ setting('app_currency') === 'USD' ? 'selected' : '' }}>USD - US Dollar</option>
                                         <option value="SAR" {{ setting('app_currency') === 'SAR' ? 'selected' : '' }}>{{ __('SAR - ريال سعودي') }}</option>
@@ -443,7 +443,7 @@
                                            name="default_tax_rate"
                                            value="{{ setting('default_tax_rate', 0) }}"
                                            placeholder="14"
-                                           class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono font-bold focus:border-[#714B67] outline-none bg-white" dir="ltr">
+                                           class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono font-bold focus:border-[#0E4DA4] outline-none bg-white" dir="ltr">
                                 </div>
                             </div>
                         </div>
@@ -517,7 +517,7 @@
                                    name="company_name_ar" 
                                    value="{{ setting('company_name_ar', 'شركة سافيرو للخدمات والاستشارات الهندسية') }}" 
                                    required
-                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:border-[#714B67] focus:ring-1 focus:ring-[#714B67] outline-none">
+                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:border-[#0E4DA4] focus:ring-1 focus:ring-[#0E4DA4] outline-none">
                         </div>
 
                         <!-- English Name -->
@@ -527,7 +527,7 @@
                                    name="company_name_en" 
                                    value="{{ setting('company_name_en', 'SAFERO Services & Consultations') }}" 
                                    required
-                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-en focus:border-[#714B67] focus:ring-1 focus:ring-[#714B67] outline-none">
+                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-en focus:border-[#0E4DA4] focus:ring-1 focus:ring-[#0E4DA4] outline-none">
                         </div>
 
                         <!-- Tagline -->
@@ -536,7 +536,7 @@
                             <input type="text" 
                                    name="company_tagline" 
                                    value="{{ setting('company_tagline', 'Accredited Inspection Body (ISO/IEC 17020) & Lifting Equipment Certification') }}" 
-                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-en focus:border-[#714B67] focus:ring-1 focus:ring-[#714B67] outline-none">
+                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-en focus:border-[#0E4DA4] focus:ring-1 focus:ring-[#0E4DA4] outline-none">
                         </div>
 
                         <!-- Address -->
@@ -546,7 +546,7 @@
                                    name="company_address" 
                                    value="{{ setting('company_address', '215- Sporting - Port Said Main Street - Sidi Gaber - Alexandria-Egypt') }}" 
                                    required
-                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-en focus:border-[#714B67] focus:ring-1 focus:ring-[#714B67] outline-none">
+                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-en focus:border-[#0E4DA4] focus:ring-1 focus:ring-[#0E4DA4] outline-none">
                         </div>
 
                         <!-- Phone -->
@@ -556,7 +556,7 @@
                                    name="company_phone" 
                                    value="{{ setting('company_phone', '+2-01508367666') }}" 
                                    required
-                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono focus:border-[#714B67] focus:ring-1 focus:ring-[#714B67] outline-none" dir="ltr">
+                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono focus:border-[#0E4DA4] focus:ring-1 focus:ring-[#0E4DA4] outline-none" dir="ltr">
                         </div>
 
                         <!-- Email -->
@@ -566,7 +566,7 @@
                                    name="company_email" 
                                    value="{{ setting('company_email', 'info@safero-eg.com') }}" 
                                    required
-                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-en focus:border-[#714B67] focus:ring-1 focus:ring-[#714B67] outline-none" dir="ltr">
+                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-en focus:border-[#0E4DA4] focus:ring-1 focus:ring-[#0E4DA4] outline-none" dir="ltr">
                         </div>
 
                         <!-- Website -->
@@ -575,7 +575,7 @@
                             <input type="url" 
                                    name="company_website" 
                                    value="{{ setting('company_website', 'https://safero-eg.com') }}" 
-                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-en focus:border-[#714B67] focus:ring-1 focus:ring-[#714B67] outline-none" dir="ltr">
+                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-en focus:border-[#0E4DA4] focus:ring-1 focus:ring-[#0E4DA4] outline-none" dir="ltr">
                         </div>
 
                         <!-- WordPress Certificate Verification URL -->
@@ -585,7 +585,7 @@
                                    name="wordpress_verify_url" 
                                    value="{{ setting('wordpress_verify_url', config('app.wordpress_verify_url', 'https://safero-eg.com/verification/')) }}" 
                                    placeholder="https://safero-eg.com/verification/"
-                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-en focus:border-[#714B67] focus:ring-1 focus:ring-[#714B67] outline-none" dir="ltr">
+                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-en focus:border-[#0E4DA4] focus:ring-1 focus:ring-[#0E4DA4] outline-none" dir="ltr">
                         </div>
 
                         <!-- Commercial Registration -->
@@ -594,7 +594,7 @@
                             <input type="text" 
                                    name="company_cr" 
                                    value="{{ setting('company_cr', '145892') }}" 
-                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono focus:border-[#714B67] focus:ring-1 focus:ring-[#714B67] outline-none">
+                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono focus:border-[#0E4DA4] focus:ring-1 focus:ring-[#0E4DA4] outline-none">
                         </div>
 
                         <!-- Tax ID -->
@@ -603,7 +603,7 @@
                             <input type="text" 
                                    name="company_tax_id" 
                                    value="{{ setting('company_tax_id', '741-982-310') }}" 
-                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono focus:border-[#714B67] focus:ring-1 focus:ring-[#714B67] outline-none">
+                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono focus:border-[#0E4DA4] focus:ring-1 focus:ring-[#0E4DA4] outline-none">
                         </div>
                     </div>
                 </div>
@@ -637,7 +637,7 @@
                                     <input type="file" 
                                            name="logo_file" 
                                            accept="image/*"
-                                           class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-bold file:bg-[#714B67] file:text-white hover:file:bg-[#5b3c53] cursor-pointer">
+                                           class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-bold file:bg-[#0E4DA4] file:text-white hover:file:bg-[#0a3a7d] cursor-pointer">
                                     <span class="text-[10px] text-slate-400 block">{{ __('يظهر في الهيدر، الفواتير، وبوابة التحقق QR.') }}</span>
                                 </div>
                             </div>
@@ -658,7 +658,7 @@
                                     <input type="file" 
                                            name="stamp_file" 
                                            accept="image/*"
-                                           class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-bold file:bg-[#714B67] file:text-white hover:file:bg-[#5b3c53] cursor-pointer">
+                                           class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-bold file:bg-[#0E4DA4] file:text-white hover:file:bg-[#0a3a7d] cursor-pointer">
                                     <span class="text-[10px] text-slate-400 block">{{ __('يُطبع رسمياً في شهادات الفحص وتقارير الـ PDF.') }}</span>
                                 </div>
                             </div>
@@ -682,7 +682,7 @@
                                     <input type="file" 
                                            name="letterhead_bg_file" 
                                            accept="image/jpeg,image/png,image/webp"
-                                           class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-bold file:bg-[#714B67] file:text-white hover:file:bg-[#5b3c53] cursor-pointer">
+                                           class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-bold file:bg-[#0E4DA4] file:text-white hover:file:bg-[#0a3a7d] cursor-pointer">
                                     <p class="text-[11px] text-slate-500">
                                         تستخدم تلقائياً كخلفية لورقة الشهادة عند العرض والطباعة وتصدير PDF المعتمد.
                                     </p>
@@ -768,7 +768,7 @@
                                     <input type="file" 
                                            name="favicon_file" 
                                            accept="image/*,.ico"
-                                           class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-bold file:bg-[#714B67] file:text-white hover:file:bg-[#5b3c53] cursor-pointer">
+                                           class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-bold file:bg-[#0E4DA4] file:text-white hover:file:bg-[#0a3a7d] cursor-pointer">
                                     <span class="text-[10px] text-slate-400 block">{{ __('تظهر في علامات تبويب المتصفح وشريط العناوين.') }}</span>
                                 </div>
                             </div>
@@ -788,7 +788,7 @@
                                     <input type="file" 
                                            name="app_icon_file" 
                                            accept="image/png,image/jpeg,image/webp"
-                                           class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-bold file:bg-[#714B67] file:text-white hover:file:bg-[#5b3c53] cursor-pointer">
+                                           class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-bold file:bg-[#0E4DA4] file:text-white hover:file:bg-[#0a3a7d] cursor-pointer">
                                     <span class="text-[10px] text-slate-400 block">{{ __('الأيقونة التي تظهر على شاشة الهاتف عند التثبيت كـ App.') }}</span>
                                 </div>
                             </div>
@@ -851,7 +851,7 @@
                     </div>
 
                     <!-- ================= PWA Mobile App Card & Install Button ================= -->
-                    <div class="mt-6 pt-6 border-t border-slate-200 bg-gradient-to-br from-blue-50/60 to-purple-50/60 p-5 rounded-2xl border border-blue-200/80 space-y-4">
+                    <div class="mt-6 pt-6 border-t border-slate-200 bg-gradient-to-br from-blue-50/60 to-blue-50/60 p-5 rounded-2xl border border-blue-200/80 space-y-4">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div class="flex items-start gap-3">
                                 <div class="w-10 h-10 rounded-xl bg-[#0E4DA4] text-white flex items-center justify-center shrink-0 shadow-sm">
@@ -946,7 +946,7 @@
                             <input type="text" 
                                    name="accreditation_body" 
                                    value="{{ setting('accreditation_body', 'EGAC & ilac-MRA') }}" 
-                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-en focus:border-[#714B67] outline-none">
+                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-en focus:border-[#0E4DA4] outline-none">
                         </div>
 
                         <!-- Accreditation Number -->
@@ -955,7 +955,7 @@
                             <input type="text" 
                                    name="accreditation_number" 
                                    value="{{ setting('accreditation_number', 'CAB # 0326001') }}" 
-                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono focus:border-[#714B67] outline-none">
+                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono focus:border-[#0E4DA4] outline-none">
                         </div>
 
                         <!-- Certificate Prefix -->
@@ -964,14 +964,14 @@
                             <input type="text" 
                                    name="certificate_prefix" 
                                    value="{{ setting('certificate_prefix', 'SAF') }}" 
-                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono font-bold focus:border-[#714B67] outline-none">
+                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono font-bold focus:border-[#0E4DA4] outline-none">
                             <span class="text-[10px] text-slate-400 block mt-0.5">{{ __('مثال: SAF/2026/001') }}</span>
                         </div>
 
                         <!-- Validity Months -->
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('صلاحية الفحص الدوري الافتراضية (بالشهور)') }}</label>
-                            <select name="certificate_validity_months" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:border-[#714B67] outline-none bg-white">
+                            <select name="certificate_validity_months" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:border-[#0E4DA4] outline-none bg-white">
                                 <option value="6" {{ setting('certificate_validity_months', 12) == 6 ? 'selected' : '' }}>{{ __('6 شهور (فحص نصف سنوي - معدات الرفع للأشخاص)') }}</option>
                                 <option value="12" {{ setting('certificate_validity_months', 12) == 12 ? 'selected' : '' }}>{{ __('12 شهر (فحص سنوي قياسي - LOLER 1998)') }}</option>
                                 <option value="24" {{ setting('certificate_validity_months', 12) == 24 ? 'selected' : '' }}>{{ __('24 شهر (سنتين)') }}</option>
@@ -984,7 +984,7 @@
                             <input type="text" 
                                    name="default_inspector_name" 
                                    value="{{ setting('default_inspector_name', 'Eng. Mohamed Fathy') }}" 
-                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-en focus:border-[#714B67] outline-none">
+                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-en focus:border-[#0E4DA4] outline-none">
                         </div>
 
                         <!-- Default Authenticator -->
@@ -993,7 +993,7 @@
                             <input type="text" 
                                    name="default_authenticator_name" 
                                    value="{{ setting('default_authenticator_name', 'Dr. Hany Taher') }}" 
-                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-en focus:border-[#714B67] outline-none">
+                                   class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-en focus:border-[#0E4DA4] outline-none">
                         </div>
                     </div>
                 </div>
@@ -1025,11 +1025,11 @@
                             <a href="{{ route('trainees.index') }}" class="text-xs font-bold text-[#0E4DA4] hover:underline block pt-1">{{ __('دليل المتدربين &rarr;') }}</a>
                         </div>
 
-                        <div class="p-4 rounded-xl border border-purple-200 bg-purple-50/50 space-y-2">
-                            <span class="text-xs font-bold text-purple-900 block">{{ __('فحص الشهادات بالـ QR') }}</span>
-                            <span class="text-2xl font-black text-purple-700 font-mono">Instant</span>
-                            <p class="text-[11px] text-purple-800">{{ __('التحقق اللحظي عبر مسح الباركود على بطاقة المتدرب.') }}</p>
-                            <a href="{{ route('certificates.verify.lookup') }}" class="text-xs font-bold text-purple-700 hover:underline block pt-1">{{ __('أداة الفحص &rarr;') }}</a>
+                        <div class="p-4 rounded-xl border border-blue-200 bg-blue-50/50 space-y-2">
+                            <span class="text-xs font-bold text-blue-900 block">{{ __('فحص الشهادات بالـ QR') }}</span>
+                            <span class="text-2xl font-black text-blue-700 font-mono">Instant</span>
+                            <p class="text-[11px] text-blue-800">{{ __('التحقق اللحظي عبر مسح الباركود على بطاقة المتدرب.') }}</p>
+                            <a href="{{ route('certificates.verify.lookup') }}" class="text-xs font-bold text-blue-700 hover:underline block pt-1">{{ __('أداة الفحص &rarr;') }}</a>
                         </div>
                     </div>
                 </div>
@@ -1058,7 +1058,7 @@
                             </div>
                             <label class="relative inline-flex items-center cursor-pointer">
                                 <input type="checkbox" name="saas_enabled" value="1" {{ setting('saas_enabled') ? 'checked' : '' }} class="sr-only peer">
-                                <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#22A447]"></div>
+                                <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#006837]"></div>
                             </label>
                         </div>
 
@@ -1069,7 +1069,7 @@
                             </div>
                             <label class="relative inline-flex items-center cursor-pointer">
                                 <input type="checkbox" name="saas_allow_registration" value="1" {{ setting('saas_allow_registration') ? 'checked' : '' }} class="sr-only peer">
-                                <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#22A447]"></div>
+                                <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#006837]"></div>
                             </label>
                         </div>
                     </div>
@@ -1173,7 +1173,7 @@
                                     <tr class="hover:bg-slate-50/80 transition">
                                         <td class="py-2 px-3 font-mono text-slate-400 font-bold">{{ $m['id'] }}</td>
                                         <td class="py-2 px-3 font-bold text-slate-800">
-                                            <a href="{{ $m['url'] }}" class="hover:text-[#714B67] hover:underline flex items-center gap-2">
+                                            <a href="{{ $m['url'] }}" class="hover:text-[#0E4DA4] hover:underline flex items-center gap-2">
                                                 <span>{{ $m['name_ar'] }}</span>
                                             </a>
                                         </td>
@@ -1238,7 +1238,7 @@
                                        value="{{ setting('google_sheets_webhook_url') }}" 
                                        dir="ltr"
                                        placeholder="https://script.google.com/macros/s/.../exec" 
-                                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono focus:border-[#714B67] outline-hidden text-left bg-white">
+                                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono focus:border-[#0E4DA4] outline-hidden text-left bg-white">
                                 <span class="text-[10px] text-slate-400 mt-1 block">{{ __('رابط Webhook لتحديث الصفوف في Google Sheet فورياً وبشكل مجدول يومياً.') }}</span>
                             </div>
 
@@ -1252,7 +1252,7 @@
                                        value="{{ setting('google_sheet_id') }}" 
                                        dir="ltr"
                                        placeholder="1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms" 
-                                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono focus:border-[#714B67] outline-hidden text-left bg-white">
+                                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono focus:border-[#0E4DA4] outline-hidden text-left bg-white">
                                 <span class="text-[10px] text-slate-400 mt-1 block">{{ __('معرف جدول البيانات المستخرج من الرابط العام.') }}</span>
                             </div>
                         </div>

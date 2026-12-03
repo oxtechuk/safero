@@ -26,7 +26,7 @@
                     <h3 class="text-sm font-extrabold text-slate-900">{{ __('البيانات الأساسية للحساب (General Information)') }}</h3>
                     <p class="text-xs text-slate-500">{{ __('معلومات تسجيل الدخول والتواصل الخاصة بالمستخدم أو المهندس الفاحص.') }}</p>
                 </div>
-                <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-purple-50 text-[#714B67] border border-purple-200 font-en">
+                <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-blue-50 text-[#0E4DA4] border border-blue-200 font-en">
                     Profile Sheet
                 </span>
             </div>
@@ -44,7 +44,7 @@
                            value="{{ old('name') }}" 
                            required 
                            placeholder="{{ __('مثال: م. أحمد عبد العزيز') }}" 
-                           class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#714B67] focus:border-[#714B67] outline-hidden transition">
+                           class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#0E4DA4] focus:border-[#0E4DA4] outline-hidden transition">
                     @error('name')
                         <p class="text-red-600 text-[11px] mt-1">{{ $message }}</p>
                     @enderror
@@ -62,7 +62,7 @@
                            required 
                            dir="ltr"
                            placeholder="inspector@safero-eg.com" 
-                           class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#714B67] focus:border-[#714B67] outline-hidden font-en transition text-left">
+                           class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#0E4DA4] focus:border-[#0E4DA4] outline-hidden font-en transition text-left">
                     @error('email')
                         <p class="text-red-600 text-[11px] mt-1">{{ $message }}</p>
                     @enderror
@@ -79,7 +79,7 @@
                            required 
                            dir="ltr"
                            placeholder="••••••••" 
-                           class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#714B67] focus:border-[#714B67] outline-hidden transition text-left">
+                           class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#0E4DA4] focus:border-[#0E4DA4] outline-hidden transition text-left">
                     <span class="text-[10px] text-slate-400 mt-1 block">{{ __('8 أحرف على الأقل، تتضمن أحرفاً وأرقاماً.') }}</span>
                     @error('password')
                         <p class="text-red-600 text-[11px] mt-1">{{ $message }}</p>
@@ -97,7 +97,7 @@
                            required 
                            dir="ltr"
                            placeholder="••••••••" 
-                           class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#714B67] focus:border-[#714B67] outline-hidden transition text-left">
+                           class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#0E4DA4] focus:border-[#0E4DA4] outline-hidden transition text-left">
                 </div>
 
                 <!-- Phone Number -->
@@ -111,7 +111,7 @@
                            value="{{ old('phone') }}" 
                            dir="ltr"
                            placeholder="+20 100 000 0000" 
-                           class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#714B67] focus:border-[#714B67] outline-hidden font-en transition text-left">
+                           class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#0E4DA4] focus:border-[#0E4DA4] outline-hidden font-en transition text-left">
                 </div>
 
                 <!-- Account Active Status -->
@@ -121,7 +121,7 @@
                                name="is_active" 
                                value="1" 
                                {{ old('is_active', '1') == '1' ? 'checked' : '' }}
-                               class="rounded border-slate-300 text-[#714B67] focus:ring-[#714B67] w-4 h-4 cursor-pointer">
+                               class="rounded border-slate-300 text-[#0E4DA4] focus:ring-[#0E4DA4] w-4 h-4 cursor-pointer">
                         <span class="text-xs font-bold text-slate-800">{{ __('الحساب مفعل وجاهز للتشغيل والولوج الفوري (Active Account)') }}</span>
                     </label>
                 </div>
@@ -136,7 +136,7 @@
                            id="job_title_ar" 
                            value="{{ old('job_title_ar') }}" 
                            placeholder="{{ __('مثال: فاحص معتمد للأوناش والروافع') }}" 
-                           class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#714B67] focus:border-[#714B67] outline-hidden transition">
+                           class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#0E4DA4] focus:border-[#0E4DA4] outline-hidden transition">
                 </div>
 
                 <!-- Job Title English -->
@@ -150,7 +150,7 @@
                            value="{{ old('job_title_en') }}" 
                            dir="ltr"
                            placeholder="e.g. Certified LOLER Lifting Inspector" 
-                           class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#714B67] focus:border-[#714B67] outline-hidden font-en transition text-left">
+                           class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-[#0E4DA4] focus:border-[#0E4DA4] outline-hidden font-en transition text-left">
                 </div>
 
                 <!-- Inspector Digital Signature Upload -->
@@ -163,7 +163,7 @@
                     </p>
                     <div class="flex flex-wrap items-center gap-4">
                         <label class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 transition">
-                            <svg class="w-4 h-4 text-[#714B67]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                            <svg class="w-4 h-4 text-[#0E4DA4]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
                             <span>{{ __('رفع صورة التوقيع...') }}</span>
                             <input type="file" 
                                    name="signature" 
@@ -193,7 +193,7 @@
                     <h3 class="text-sm font-extrabold text-slate-900">{{ __('الدور الوظيفي الرئيسي (Predefined System Role)') }}</h3>
                     <p class="text-xs text-slate-500">{{ __('اختر دوراً قياسياً لتطبيق حزمة الصلاحيات القياسية تلقائياً، مع إمكانية التخصيص الإضافي أدناه.') }}</p>
                 </div>
-                <a href="{{ route('roles.index') }}" target="_blank" class="text-xs font-bold text-[#714B67] hover:underline flex items-center gap-1">
+                <a href="{{ route('roles.index') }}" target="_blank" class="text-xs font-bold text-[#0E4DA4] hover:underline flex items-center gap-1">
                     <span>{{ __('إدارة حزم الأدوار') }}</span>
                     <svg class="w-3 h-3 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                 </a>
@@ -202,14 +202,14 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 @foreach($roles as $role)
                     <label class="relative flex flex-col p-4 rounded-xl border-2 cursor-pointer transition select-none"
-                           :class="selectedRole == '{{ $role->id }}' ? 'border-[#714B67] bg-purple-50/50 shadow-xs' : 'border-slate-200 hover:border-slate-300 bg-white'">
+                           :class="selectedRole == '{{ $role->id }}' ? 'border-[#0E4DA4] bg-blue-50/50 shadow-xs' : 'border-slate-200 hover:border-slate-300 bg-white'">
                         
                         <div class="flex items-center justify-between mb-1.5">
                             <input type="radio" 
                                    name="role_id" 
                                    value="{{ $role->id }}" 
                                    x-model="selectedRole" 
-                                   class="text-[#714B67] focus:ring-[#714B67]">
+                                   class="text-[#0E4DA4] focus:ring-[#0E4DA4]">
                             <span class="text-[10px] font-mono font-bold text-slate-400 uppercase">{{ $role->name }}</span>
                         </div>
 
@@ -272,7 +272,7 @@
                                            name="permissions[]" 
                                            value="{{ $perm['id'] }}" 
                                            {{ in_array($perm['id'], old('permissions', [])) ? 'checked' : '' }}
-                                           class="perm-module-{{ $moduleKey }} mt-0.5 rounded border-slate-300 text-[#714B67] focus:ring-[#714B67] w-4 h-4 cursor-pointer">
+                                           class="perm-module-{{ $moduleKey }} mt-0.5 rounded border-slate-300 text-[#0E4DA4] focus:ring-[#0E4DA4] w-4 h-4 cursor-pointer">
                                     <div>
                                         <span class="block text-xs font-bold text-slate-800 leading-tight">{{ $perm['label_ar'] }}</span>
                                         <span class="block text-[10px] text-slate-400 font-en mt-0.5">{{ $perm['label_en'] }}</span>

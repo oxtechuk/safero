@@ -62,7 +62,7 @@
                 <span class="px-2.5 py-1 {{ $trainingCertificate->status === 'draft' ? 'bg-sky-50 text-sky-700 font-extrabold border-r border-slate-200' : 'text-slate-400 border-r border-slate-200' }}">
                     Draft
                 </span>
-                <span class="px-2.5 py-1 {{ $trainingCertificate->status === 'issued' ? 'bg-[#E8F7EC] text-[#006837] font-extrabold' : 'text-slate-400' }}">
+                <span class="px-2.5 py-1 {{ $trainingCertificate->status === 'issued' ? 'bg-[#ECFDF5] text-[#006837] font-extrabold' : 'text-slate-400' }}">
                     ✓ In Progress
                 </span>
                 @if($trainingCertificate->status === 'revoked')
@@ -75,7 +75,7 @@
     </div>
 
     <!-- WordPress Integration & Shortcode Box -->
-    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-2xl p-4 sm:p-5">
+    <div class="bg-gradient-to-r from-blue-50 to-blue-50 border border-blue-200 rounded-2xl p-4 sm:p-5">
         <div class="flex items-start justify-between gap-4">
             <div class="space-y-1">
                 <div class="flex items-center gap-2">

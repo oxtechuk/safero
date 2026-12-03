@@ -7,7 +7,7 @@
 
     <!-- Header -->
     <div class="text-center space-y-2">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E8F7EC] text-[#22A447] text-xs font-bold">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ECFDF5] text-[#006837] text-xs font-bold">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
             <span>{{ __('أداة الاستعلام الرقمي الفوري') }}</span>
         </div>
@@ -52,7 +52,7 @@
     @if($searched)
         @if($certificate)
             <div class="bg-white rounded-3xl border border-emerald-200 shadow-xl overflow-hidden animate-fade-in">
-                <div class="p-6 bg-gradient-to-r from-[#22A447] to-[#1b8539] text-white flex items-center justify-between">
+                <div class="p-6 bg-gradient-to-r from-[#006837] to-[#00522c] text-white flex items-center justify-between">
                     <div class="flex items-center gap-3">
                         <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center">
                             <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
@@ -62,7 +62,7 @@
                             <h3 class="text-lg font-black">{{ __('شهادة معتمدة ومطابقة للسجلات') }}</h3>
                         </div>
                     </div>
-                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-white text-[#22A447]">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-white text-[#006837]">
                         {{ __('سارية') }}
                     </span>
                 </div>

@@ -274,7 +274,7 @@
                             <div class="flex items-center gap-1 shrink-0 font-en text-[10px]">
                                 <label class="cursor-pointer">
                                     <input type="radio" name="checklist_items[{{ $idx }}][status]" value="Pass" {{ in_array(strtolower($st), ['pass', 'in order']) ? 'checked' : '' }} class="sr-only peer checklist-radio-pass">
-                                    <span class="px-2 py-0.5 rounded border border-slate-200 text-slate-600 peer-checked:bg-[#22A447] peer-checked:text-white peer-checked:border-[#22A447] font-bold block transition">Pass</span>
+                                    <span class="px-2 py-0.5 rounded border border-slate-200 text-slate-600 peer-checked:bg-[#006837] peer-checked:text-white peer-checked:border-[#006837] font-bold block transition">Pass</span>
                                 </label>
                                 <label class="cursor-pointer">
                                     <input type="radio" name="checklist_items[{{ $idx }}][status]" value="Fail" {{ in_array(strtolower($st), ['fail', 'defect']) ? 'checked' : '' }} class="sr-only peer">
@@ -313,7 +313,7 @@
 
                 <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-200/80">
                     <span class="text-slate-700">{{ __('الفحص خلال 6 أشهر؟') }}</span>
-                    <div class="flex items-center gap-2 font-en font-bold text-[#22A447]">
+                    <div class="flex items-center gap-2 font-en font-bold text-[#006837]">
                         <label class="cursor-pointer"><input type="radio" name="was_examination_within_6_months" value="1" {{ old('was_examination_within_6_months', $certificate->was_examination_within_6_months) ? 'checked' : '' }}> Yes</label>
                         <label class="cursor-pointer text-slate-600"><input type="radio" name="was_examination_within_6_months" value="0" {{ !old('was_examination_within_6_months', $certificate->was_examination_within_6_months) ? 'checked' : '' }}> No</label>
                     </div>
@@ -321,7 +321,7 @@
 
                 <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-200/80">
                     <span class="text-slate-700">{{ __('تم التركيب بشكل سليم؟') }}</span>
-                    <div class="flex items-center gap-2 font-en font-bold text-[#22A447]">
+                    <div class="flex items-center gap-2 font-en font-bold text-[#006837]">
                         <label class="cursor-pointer"><input type="radio" name="has_equipment_installed_correctly" value="1" {{ old('has_equipment_installed_correctly', $certificate->has_equipment_installed_correctly) ? 'checked' : '' }}> Yes</label>
                         <label class="cursor-pointer text-slate-600"><input type="radio" name="has_equipment_installed_correctly" value="0" {{ !old('has_equipment_installed_correctly', $certificate->has_equipment_installed_correctly) ? 'checked' : '' }}> No</label>
                     </div>
@@ -337,7 +337,7 @@
 
                 <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-200/80">
                     <span class="text-slate-700">{{ __('وفق مخطط الفحص؟') }}</span>
-                    <div class="flex items-center gap-2 font-en font-bold text-[#22A447]">
+                    <div class="flex items-center gap-2 font-en font-bold text-[#006837]">
                         <label class="cursor-pointer"><input type="radio" name="in_accordance_with_scheme" value="1" {{ old('in_accordance_with_scheme', $certificate->in_accordance_with_scheme) ? 'checked' : '' }}> Yes</label>
                         <label class="cursor-pointer text-slate-600"><input type="radio" name="in_accordance_with_scheme" value="0" {{ !old('in_accordance_with_scheme', $certificate->in_accordance_with_scheme) ? 'checked' : '' }}> No</label>
                     </div>
@@ -367,7 +367,7 @@
                     <label class="block font-bold text-slate-700 mb-1">{{ __('هل العيب يشكل خطورة على العمليات؟') }}</label>
                     <div class="flex items-center gap-3 h-8 px-2 rounded-lg bg-slate-50 border border-slate-200 font-en text-[11px] font-bold">
                         <label class="cursor-pointer text-red-600"><input type="radio" name="is_defect_danger_to_process" value="1" {{ old('is_defect_danger_to_process', $certificate->is_defect_danger_to_process) ? 'checked' : '' }}> Yes</label>
-                        <label class="cursor-pointer text-[#22A447]"><input type="radio" name="is_defect_danger_to_process" value="0" {{ !old('is_defect_danger_to_process', $certificate->is_defect_danger_to_process) ? 'checked' : '' }}> No</label>
+                        <label class="cursor-pointer text-[#006837]"><input type="radio" name="is_defect_danger_to_process" value="0" {{ !old('is_defect_danger_to_process', $certificate->is_defect_danger_to_process) ? 'checked' : '' }}> No</label>
                     </div>
                 </div>
             </div>
@@ -382,7 +382,7 @@
                     <span class="block font-bold text-slate-900 text-xs">{{ __('هل المعدة آمنة تماماً للتشغيل؟ (Safe to Operate)') }}</span>
                 </div>
                 <div class="flex items-center gap-2 font-en text-xs font-bold">
-                    <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-white border border-emerald-300 text-[#22A447] shadow-2xs">
+                    <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-white border border-emerald-300 text-[#006837] shadow-2xs">
                         <input type="radio" name="is_safe_to_operate" value="1" {{ old('is_safe_to_operate', $certificate->is_safe_to_operate) ? 'checked' : '' }}>
                         <span>{{ __('YES (آمنة)') }}</span>
                     </label>

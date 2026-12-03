@@ -16,14 +16,14 @@
         <!-- User Summary Card -->
         <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div class="flex items-center gap-4">
-                <div class="w-16 h-16 rounded-2xl bg-[#714B67] text-white flex items-center justify-center font-bold text-2xl shadow-md font-en uppercase">
+                <div class="w-16 h-16 rounded-2xl bg-[#0E4DA4] text-white flex items-center justify-center font-bold text-2xl shadow-md font-en uppercase">
                     {{ mb_substr($user->name, 0, 1) }}
                 </div>
                 <div class="space-y-1">
                     <div class="flex items-center gap-2">
                         <h2 class="text-lg font-black text-slate-900">{{ $user->name }}</h2>
                         @if($user->isAdmin())
-                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-[#714B67] border border-purple-200 font-en">
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-[#0E4DA4] border border-blue-200 font-en">
                                 Super Administrator
                             </span>
                         @endif
@@ -53,7 +53,7 @@
                     <h3 class="text-sm font-extrabold text-slate-900">{{ __('مصفوفة الصلاحيات المفعلة للمستخدم') }}</h3>
                     <p class="text-xs text-slate-500">{{ __('استعراض الصلاحيات الممنوحة من خلال الدور الوظيفي أو الصلاحيات المباشرة الاستثنائية.') }}</p>
                 </div>
-                <span class="text-xs font-bold font-en text-[#714B67]">{{ $user->allPermissions()->count() }} Permissions Active</span>
+                <span class="text-xs font-bold font-en text-[#0E4DA4]">{{ $user->allPermissions()->count() }} Permissions Active</span>
             </div>
 
             <div class="space-y-5">
@@ -74,7 +74,7 @@
                                         <span class="text-xs font-bold block">{{ $perm['label_ar'] }}</span>
                                         <span class="text-[10px] font-en block opacity-75">{{ $perm['label_en'] }}</span>
                                     </div>
-                                    <span class="text-[10px] font-bold font-en px-1.5 py-0.5 rounded {{ $perm['is_granted'] ? 'bg-emerald-100 text-[#22A447]' : 'bg-slate-100 text-slate-400' }}">
+                                    <span class="text-[10px] font-bold font-en px-1.5 py-0.5 rounded {{ $perm['is_granted'] ? 'bg-emerald-100 text-[#006837]' : 'bg-slate-100 text-slate-400' }}">
                                         {{ $perm['is_granted'] ? 'Granted' : 'Denied' }}
                                     </span>
                                 </div>

@@ -361,7 +361,7 @@ function inspectionInspectorApp() {
 
                     <!-- Stage 2: 1-Click Generate Official Certificate Button -->
                     <button type="submit" name="convert_to_certificate" value="1"
-                            class="w-full sm:w-auto flex-1 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#006837] to-[#22A447] hover:from-[#00522c] hover:to-[#1b8439] text-white text-xs sm:text-sm font-extrabold shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 active:scale-98 cursor-pointer">
+                            class="w-full sm:w-auto flex-1 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#006837] to-[#006837] hover:from-[#00522c] hover:to-[#1b8439] text-white text-xs sm:text-sm font-extrabold shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 active:scale-98 cursor-pointer">
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         <span>{{ __('المرحلة 2: إنشاء شهادة الفحص المعتمدة فوراً') }}</span>
                     </button>

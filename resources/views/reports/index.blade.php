@@ -128,7 +128,7 @@
             </div>
 
             <!-- 4. REAL NET PROFIT (صافي الأرباح الحقيقية) -->
-            <div class="rounded-2xl p-4 shadow-sm flex items-center justify-between border {{ $realNetProfit >= 0 ? 'bg-gradient-to-br from-emerald-600 to-teal-700 text-white border-emerald-500' : 'bg-gradient-to-br from-rose-600 to-red-700 text-white border-rose-500' }}">
+            <div class="rounded-2xl p-4 shadow-sm flex items-center justify-between border {{ $realNetProfit >= 0 ? 'bg-gradient-to-br from-emerald-600 to-emerald-700 text-white border-emerald-500' : 'bg-gradient-to-br from-rose-600 to-red-700 text-white border-rose-500' }}">
                 <div>
                     <span class="text-xs font-bold block {{ $realNetProfit >= 0 ? 'text-emerald-100' : 'text-rose-100' }}">{{ __('صافي الأرباح الحقيقية') }}</span>
                     <span class="text-xl sm:text-2xl font-black font-mono mt-0.5 block">
@@ -213,12 +213,12 @@
             <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-2xs flex items-center justify-between">
                 <div>
                     <span class="text-xs font-bold text-slate-500 block">{{ __('إجمالي شهادات الفحص الصادرة') }}</span>
-                    <span class="text-2xl font-black text-purple-700 font-mono mt-0.5 block">
+                    <span class="text-2xl font-black text-blue-700 font-mono mt-0.5 block">
                         {{ $totalCertificates }} <span class="text-xs font-bold text-slate-400">{{ __('شهادة') }}</span>
                     </span>
-                    <span class="text-[11px] text-purple-600 font-bold mt-1 block">{{ __('متوسط الفحص:') }} {{ number_format($avgCertPrice, 2) }} {{ __('ج.م') }}</span>
+                    <span class="text-[11px] text-blue-600 font-bold mt-1 block">{{ __('متوسط الفحص:') }} {{ number_format($avgCertPrice, 2) }} {{ __('ج.م') }}</span>
                 </div>
-                <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center font-bold">
+                <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center font-bold">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                 </div>
             </div>

@@ -267,9 +267,10 @@ class CertificateEquipmentPhotosTest extends TestCase
         $showRes->assertDontSee('Model:');
         $showRes->assertDontSee('Capacity:');
 
-        // PDF renders without error
+        // PDF renders without error and stays compact (< 450 KB)
         $pdfRes = $this->get(route('certificates.pdf', $cert));
         $pdfRes->assertOk();
         $this->assertEquals('application/pdf', $pdfRes->headers->get('content-type'));
+        $this->assertLessThan(450 * 1024, strlen((string) $pdfRes->getContent()));
     }
 }

@@ -99,7 +99,7 @@
     <!-- Top Action Toolbar -->
     <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 no-print">
         <div class="flex items-center gap-3">
-            <span class="w-3 h-3 rounded-full {{ $certificate->is_safe_to_operate ? 'bg-[#22A447]' : 'bg-red-500' }}"></span>
+            <span class="w-3 h-3 rounded-full {{ $certificate->is_safe_to_operate ? 'bg-[#006837]' : 'bg-red-500' }}"></span>
             <div>
                 <span class="text-xs text-slate-400 block font-en uppercase tracking-wider">{{ __('رقم الشهادة') }}</span>
                 <span class="text-lg font-black text-[#0E4DA4] font-en">{{ $certificate->certificate_number }}</span>
@@ -145,7 +145,7 @@
             <!-- Public Verification Link -->
             <a href="{{ route('certificates.verify', $certificate->uuid) }}" 
                target="_blank"
-               class="px-3.5 py-2.5 rounded-xl border border-[#22A447]/30 bg-[#E8F7EC] hover:bg-[#22A447] text-[#22A447] hover:text-white font-bold text-xs sm:text-sm transition flex items-center gap-1.5"
+               class="px-3.5 py-2.5 rounded-xl border border-[#006837]/30 bg-[#ECFDF5] hover:bg-[#006837] text-[#006837] hover:text-white font-bold text-xs sm:text-sm transition flex items-center gap-1.5"
                title="{{ __('رابط التحقق العام عبر الـ QR') }}">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
                 <span>{{ __('صفحة التحقق (QR)') }}</span>
@@ -335,14 +335,14 @@
                 </div>
                 <div class="p-1.5 flex justify-between items-center bg-white">
                     <span>Was the examination carried out within 6 months?</span>
-                    <span class="font-bold px-2 text-[#22A447]">{{ $certificate->was_examination_within_6_months ? 'Yes' : 'No' }}</span>
+                    <span class="font-bold px-2 text-[#006837]">{{ $certificate->was_examination_within_6_months ? 'Yes' : 'No' }}</span>
                 </div>
             </div>
 
             <div class="grid grid-cols-2 border-b border-slate-700">
                 <div class="p-1.5 border-r border-slate-700 flex justify-between items-center bg-white">
                     <span>Has the Equipment been installed correctly?</span>
-                    <span class="font-bold px-2 text-[#22A447]">{{ $certificate->has_equipment_installed_correctly ? 'Yes' : 'No' }}</span>
+                    <span class="font-bold px-2 text-[#006837]">{{ $certificate->has_equipment_installed_correctly ? 'Yes' : 'No' }}</span>
                 </div>
                 <div class="p-1.5 flex justify-between items-center bg-white">
                     <span>Was the examination carried out within 12 months?</span>
@@ -353,7 +353,7 @@
             <div class="grid grid-cols-2 border-b border-slate-700">
                 <div class="p-1.5 border-r border-slate-700 flex justify-between items-center bg-white">
                     <span>In Accordance with examination scheme?</span>
-                    <span class="font-bold px-2 text-[#22A447]">{{ $certificate->in_accordance_with_scheme ? 'Yes' : 'No' }}</span>
+                    <span class="font-bold px-2 text-[#006837]">{{ $certificate->in_accordance_with_scheme ? 'Yes' : 'No' }}</span>
                 </div>
                 <div class="p-1.5 flex justify-between items-center bg-white">
                     <span>After the occurrence of exceptional circumstances?</span>
@@ -370,7 +370,7 @@
                 <div class="col-span-3 p-1.5 border-r border-slate-700">
                     {{ $certificate->defect_identification ?? 'None observed at time of inspection.' }}
                 </div>
-                <div class="p-1.5 text-center font-bold {{ $certificate->is_defect_danger_to_process ? 'text-red-600' : 'text-[#22A447]' }}">
+                <div class="p-1.5 text-center font-bold {{ $certificate->is_defect_danger_to_process ? 'text-red-600' : 'text-[#006837]' }}">
                     {{ $certificate->is_defect_danger_to_process ? 'YES' : 'NO' }}
                 </div>
             </div>
@@ -398,7 +398,7 @@
                 <div class="col-span-3 font-bold text-xs text-slate-900">
                     Is the Equipment Safe to Operate
                 </div>
-                <div class="font-black text-xs text-center {{ $certificate->is_safe_to_operate ? 'text-[#22A447]' : 'text-red-600' }}">
+                <div class="font-black text-xs text-center {{ $certificate->is_safe_to_operate ? 'text-[#006837]' : 'text-red-600' }}">
                     {{ $certificate->is_safe_to_operate ? 'YES' : 'NO' }}
                 </div>
             </div>
@@ -549,7 +549,7 @@
                                         $st = $chk['status'] ?? $chk['check'] ?? 'Pass'; 
                                     @endphp
                                     @if(in_array(strtolower($st), ['pass', 'in order', 'accepted', 'good']))
-                                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#E8F7EC] text-[#22A447]">PASS</span>
+                                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#ECFDF5] text-[#006837]">PASS</span>
                                     @elseif(in_array(strtolower($st), ['fail', 'defect', 'rejected']))
                                         <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-red-100 text-red-700">FAIL</span>
                                     @else

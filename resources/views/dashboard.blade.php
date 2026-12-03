@@ -208,7 +208,7 @@
             </div>
             <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1 border-t border-slate-100">
                 <span>{{ __('عروض أسعار:') }} <strong class="text-slate-800 font-en">{{ $kpis['quotations_count'] }}</strong></span>
-                <span>{{ __('طلبات معلقة:') }} <strong class="text-purple-700 font-en">{{ $kpis['pending_requests'] }}</strong></span>
+                <span>{{ __('طلبات معلقة:') }} <strong class="text-blue-700 font-en">{{ $kpis['pending_requests'] }}</strong></span>
             </div>
         </div>
     </div>
@@ -440,8 +440,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 datasets: [
                     { label: payload.i18n.certificates, data: payload.operations.certificates, backgroundColor: '#0E4DA4', borderRadius: 6 },
                     { label: payload.i18n.training, data: payload.operations.training, backgroundColor: '#006837', borderRadius: 6 },
-                    { label: payload.i18n.tasks, data: payload.operations.tasks, backgroundColor: '#F59E0B', borderRadius: 6 },
-                    { label: payload.i18n.quotations, data: payload.operations.quotations, backgroundColor: '#7C3AED', borderRadius: 6 }
+                    { label: payload.i18n.tasks, data: payload.operations.tasks, backgroundColor: '#D97706', borderRadius: 6 },
+                    { label: payload.i18n.quotations, data: payload.operations.quotations, backgroundColor: '#475569', borderRadius: 6 }
                 ]
             },
             options: {
@@ -510,7 +510,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 labels: payload.taskStatus.labels,
                 datasets: [{
                     data: payload.taskStatus.data,
-                    backgroundColor: ['#3B82F6', '#F59E0B', '#10B981', '#7C3AED'],
+                    backgroundColor: ['#0E4DA4', '#D97706', '#006837', '#475569'],
                     borderRadius: 6
                 }]
             },

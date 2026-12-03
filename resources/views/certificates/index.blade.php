@@ -383,7 +383,7 @@
                             {{ $cert->certificate_number }}
                         </span>
                         @if($cert->status === 'issued')
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#E8F7EC] text-[#15803D]">
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#ECFDF5] text-[#15803D]">
                                 In Progress
                             </span>
                         @elseif($cert->status === 'draft')

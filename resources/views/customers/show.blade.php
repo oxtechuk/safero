@@ -41,7 +41,7 @@
                 {{ __('+ طلب عميل') }}
             </a>
             <a href="{{ route('quotations.create', ['customer_id' => $customer->id]) }}"
-               class="px-3 py-1.5 rounded-lg bg-[#714B67] hover:bg-[#5b3c53] text-white font-bold text-xs shadow-xs transition">
+               class="px-3 py-1.5 rounded-lg bg-[#0E4DA4] hover:bg-[#0a3a7d] text-white font-bold text-xs shadow-xs transition">
                 {{ __('+ عرض سعر') }}
             </a>
             <a href="{{ route('inspections.start', ['customer_id' => $customer->id]) }}"
@@ -92,9 +92,9 @@
         </button>
 
         <!-- Active Projects / Work Orders -->
-        <button type="button" @click="tab = 'projects'" class="text-start bg-white rounded-xl border border-slate-200 p-3.5 hover:border-indigo-500 transition shadow-2xs cursor-pointer">
-            <span class="text-[11px] font-bold text-indigo-600 block">{{ __('المشاريع وأوامر الشغل') }}</span>
-            <span class="text-base sm:text-lg font-black font-mono text-indigo-700 block mt-0.5">{{ $summary['active_projects'] }} / {{ $summary['total_projects'] }}</span>
+        <button type="button" @click="tab = 'projects'" class="text-start bg-white rounded-xl border border-slate-200 p-3.5 hover:border-blue-500 transition shadow-2xs cursor-pointer">
+            <span class="text-[11px] font-bold text-blue-600 block">{{ __('المشاريع وأوامر الشغل') }}</span>
+            <span class="text-base sm:text-lg font-black font-mono text-blue-700 block mt-0.5">{{ $summary['active_projects'] }} / {{ $summary['total_projects'] }}</span>
             <span class="text-[10px] text-slate-500">{{ __('شغال حالياً / إجمالي') }}</span>
         </button>
 
@@ -106,9 +106,9 @@
         </button>
 
         <!-- Requests & Quotations -->
-        <button type="button" @click="tab = 'sales'" class="text-start bg-white rounded-xl border border-slate-200 p-3.5 hover:border-[#714B67] transition shadow-2xs cursor-pointer">
-            <span class="text-[11px] font-bold text-[#714B67] block">{{ __('الطلبات وعروض السعر') }}</span>
-            <span class="text-base sm:text-lg font-black font-mono text-[#714B67] block mt-0.5">{{ $summary['quotations_count'] }}</span>
+        <button type="button" @click="tab = 'sales'" class="text-start bg-white rounded-xl border border-slate-200 p-3.5 hover:border-[#0E4DA4] transition shadow-2xs cursor-pointer">
+            <span class="text-[11px] font-bold text-[#0E4DA4] block">{{ __('الطلبات وعروض السعر') }}</span>
+            <span class="text-base sm:text-lg font-black font-mono text-[#0E4DA4] block mt-0.5">{{ $summary['quotations_count'] }}</span>
             <span class="text-[10px] text-slate-500">{{ $summary['requests_count'] }} {{ __('طلب وارد') }}</span>
         </button>
     </div>
@@ -121,7 +121,7 @@
             {{ __('نظرة عامة والخط الزمني') }} ({{ $timeline->count() }})
         </button>
         <button type="button" @click="tab = 'projects'"
-                :class="tab === 'projects' ? 'bg-indigo-700 text-white font-bold shadow-xs' : 'text-slate-600 hover:bg-slate-100 font-semibold'"
+                :class="tab === 'projects' ? 'bg-blue-700 text-white font-bold shadow-xs' : 'text-slate-600 hover:bg-slate-100 font-semibold'"
                 class="px-3.5 py-2 rounded-lg shrink-0 whitespace-nowrap transition cursor-pointer">
             {{ __('المشاريع الشغالة وأوامر الشغل') }} ({{ $summary['total_projects'] }})
         </button>
@@ -136,7 +136,7 @@
             {{ __('الفواتير والحسابات') }} ({{ $summary['invoices_count'] }})
         </button>
         <button type="button" @click="tab = 'sales'"
-                :class="tab === 'sales' ? 'bg-[#714B67] text-white font-bold shadow-xs' : 'text-slate-600 hover:bg-slate-100 font-semibold'"
+                :class="tab === 'sales' ? 'bg-[#0E4DA4] text-white font-bold shadow-xs' : 'text-slate-600 hover:bg-slate-100 font-semibold'"
                 class="px-3.5 py-2 rounded-lg shrink-0 whitespace-nowrap transition cursor-pointer">
             {{ __('الطلبات وعروض الأسعار') }} ({{ $summary['requests_count'] + $summary['quotations_count'] }})
         </button>
@@ -237,7 +237,7 @@
                 <h3 class="font-bold text-slate-900 text-sm">{{ __('المشاريع الشغالة وأوامر الشغل (Projects & Work Orders)') }}</h3>
                 <p class="text-[11px] text-slate-500">{{ __('متابعة مهام الفحص الميداني المجدولة وقيد التنفيذ والمكتملة') }}</p>
             </div>
-            <a href="{{ route('tasks.create') }}" class="px-3 py-1.5 rounded-lg bg-indigo-700 text-white font-bold text-xs">{{ __('+ أمر شغل جديد') }}</a>
+            <a href="{{ route('tasks.create') }}" class="px-3 py-1.5 rounded-lg bg-blue-700 text-white font-bold text-xs">{{ __('+ أمر شغل جديد') }}</a>
         </div>
         <div class="overflow-x-auto">
             <table class="w-full text-right text-xs">
@@ -254,7 +254,7 @@
                 <tbody class="divide-y divide-slate-100">
                     @forelse($customer->tasks as $task)
                         <tr class="hover:bg-slate-50">
-                            <td class="py-2.5 px-4 font-mono font-bold text-indigo-700">{{ $task->task_number ?? ('TASK-' . $task->id) }}</td>
+                            <td class="py-2.5 px-4 font-mono font-bold text-blue-700">{{ $task->task_number ?? ('TASK-' . $task->id) }}</td>
                             <td class="py-2.5 px-4 font-bold text-slate-800">{{ $task->equipment_name ?? $task->title ?? '-' }}</td>
                             <td class="py-2.5 px-4 text-slate-600">{{ $task->location ?? '-' }}</td>
                             <td class="py-2.5 px-4 font-mono text-slate-700">{{ $task->scheduled_date ? \Carbon\Carbon::parse($task->scheduled_date)->format('Y-m-d') : '-' }}</td>
@@ -296,7 +296,7 @@
                     <tbody class="divide-y divide-slate-100">
                         @forelse($customer->inspections as $insp)
                             <tr class="hover:bg-slate-50">
-                                <td class="py-2.5 px-4 font-mono font-bold text-teal-700">{{ $insp->inspection_number ?? ('INSP-' . $insp->id) }}</td>
+                                <td class="py-2.5 px-4 font-mono font-bold text-emerald-700">{{ $insp->inspection_number ?? ('INSP-' . $insp->id) }}</td>
                                 <td class="py-2.5 px-4 font-bold text-slate-800">{{ $insp->equipment_description ?? $insp->equipment_type }}</td>
                                 <td class="py-2.5 px-4 font-mono text-slate-700">{{ $insp->inspection_date ? \Carbon\Carbon::parse($insp->inspection_date)->format('Y-m-d') : $insp->created_at?->format('Y-m-d') }}</td>
                                 <td class="py-2.5 px-4 text-slate-600">{{ $insp->inspector?->name ?? '-' }}</td>
@@ -448,7 +448,7 @@
         <div class="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden">
             <div class="p-4 border-b border-slate-100 flex items-center justify-between">
                 <h3 class="font-bold text-slate-900 text-sm">{{ __('عروض الأسعار الصادرة (Quotations)') }}</h3>
-                <a href="{{ route('quotations.create', ['customer_id' => $customer->id]) }}" class="px-3 py-1.5 rounded-lg bg-[#714B67] text-white font-bold text-xs">{{ __('+ عرض سعر') }}</a>
+                <a href="{{ route('quotations.create', ['customer_id' => $customer->id]) }}" class="px-3 py-1.5 rounded-lg bg-[#0E4DA4] text-white font-bold text-xs">{{ __('+ عرض سعر') }}</a>
             </div>
             <div class="overflow-x-auto">
                 <table class="w-full text-right text-xs">
@@ -465,7 +465,7 @@
                     <tbody class="divide-y divide-slate-100">
                         @forelse($customer->quotations as $quote)
                             <tr class="hover:bg-slate-50">
-                                <td class="py-2.5 px-4 font-mono font-bold text-[#714B67]">{{ $quote->quotation_number }}</td>
+                                <td class="py-2.5 px-4 font-mono font-bold text-[#0E4DA4]">{{ $quote->quotation_number }}</td>
                                 <td class="py-2.5 px-4 font-mono text-slate-700">{{ $quote->quotation_date?->format('Y-m-d') ?? '-' }}</td>
                                 <td class="py-2.5 px-4 font-mono text-slate-600">{{ $quote->valid_until?->format('Y-m-d') ?? '-' }}</td>
                                 <td class="py-2.5 px-4 font-mono font-bold text-slate-900">{{ number_format((float) $quote->total_amount, 2) }} {{ $quote->currency }}</td>

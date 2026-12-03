@@ -25,10 +25,10 @@
     <!-- Top Action Bar for WordPress Iframe -->
     <div class="max-w-4xl mx-auto mb-3 p-2.5 bg-white border border-slate-200 rounded-xl flex items-center justify-between gap-3 text-xs shadow-sm">
         <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full {{ $certificate->status === 'issued' ? 'bg-[#22A447]' : 'bg-amber-500' }}"></span>
+            <span class="w-2.5 h-2.5 rounded-full {{ $certificate->status === 'issued' ? 'bg-[#006837]' : 'bg-amber-500' }}"></span>
             <span class="font-bold text-[#006837] font-mono">Certificate #{{ $certificate->certificate_serial }}</span>
             @if($certificate->status === 'issued')
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#E8F7EC] text-[#22A447]">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#ECFDF5] text-[#006837]">
                     Officially Verified &amp; Accredited
                 </span>
             @endif

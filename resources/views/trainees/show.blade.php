@@ -19,7 +19,7 @@
         </div>
         <div class="flex items-center gap-2">
             <a href="{{ route('training-certificates.create', ['trainee_id' => $trainee->id]) }}" 
-               class="px-4 py-2 rounded-xl bg-[#22A447] hover:bg-[#1b8539] text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
+               class="px-4 py-2 rounded-xl bg-[#006837] hover:bg-[#00522c] text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                 <span>{{ __('إصدار شهادة جديدة للمتدرب') }}</span>
             </a>
@@ -107,7 +107,7 @@
                                 {{ $cert->expiry_date ? $cert->expiry_date->format('d/m/Y') : '-' }}
                             </td>
                             <td class="p-3.5 text-center">
-                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#E8F7EC] text-[#22A447]">
+                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#ECFDF5] text-[#006837]">
                                     {{ $cert->status }}
                                 </span>
                             </td>

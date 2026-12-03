@@ -2,7 +2,7 @@
     'title' => '',
     'newUrl' => null,
     'newText' => 'New',
-    'newColor' => 'bg-[#714B67]', // Authentic IsoOx Plum from Image 1
+    'newColor' => 'bg-[#0E4DA4]', // Authentic IsoOx Plum from Image 1
     'searchAction' => '',
     'searchValue' => '',
     'searchPlaceholder' => 'البحث...',

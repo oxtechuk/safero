@@ -99,7 +99,7 @@
                 <a href="{{ route('customers.index') }}" class="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs sm:text-sm font-semibold">
                     {{ __('إلغاء') }}
                 </a>
-                <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#22A447] hover:bg-[#1b8539] text-white font-bold text-xs sm:text-sm shadow-sm transition">
+                <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#006837] hover:bg-[#00522c] text-white font-bold text-xs sm:text-sm shadow-sm transition">
                     {{ __('حفظ العميل') }}
                 </button>
             </div>

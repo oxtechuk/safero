@@ -39,7 +39,7 @@
             
             <!-- Card Top Status Banner -->
             @if($certificate->status === 'issued' && $certificate->is_safe_to_operate && !$certificate->next_examination_due_date->isPast())
-                <div class="bg-gradient-to-r from-[#22A447] to-[#1b8539] p-6 text-white text-center">
+                <div class="bg-gradient-to-r from-[#006837] to-[#00522c] p-6 text-white text-center">
                     <div class="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-3 shadow-inner">
                         <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
@@ -140,7 +140,7 @@
 
                     <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/60">
                         <span class="text-slate-400 block mb-1">{{ __('القرار الفني للسلامة') }}</span>
-                        <span class="font-bold {{ $certificate->is_safe_to_operate ? 'text-[#22A447]' : 'text-red-600' }} text-sm block">
+                        <span class="font-bold {{ $certificate->is_safe_to_operate ? 'text-[#006837]' : 'text-red-600' }} text-sm block">
                             {{ $certificate->is_safe_to_operate ? 'آمنة للتشغيل (Safe to Operate)' : 'غير آمنة للتشغيل' }}
                         </span>
                     </div>

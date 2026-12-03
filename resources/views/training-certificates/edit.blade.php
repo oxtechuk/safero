@@ -61,7 +61,7 @@
         <!-- 1. Trainee Selection & Data -->
         <div class="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-sm space-y-4">
             <h2 class="text-base font-black text-slate-900 flex items-center gap-2 pb-3 border-b border-slate-100">
-                <span class="w-2 h-5 bg-[#22A447] rounded-full inline-block"></span>
+                <span class="w-2 h-5 bg-[#006837] rounded-full inline-block"></span>
                 بيانات المتدرب (Certificate Holder)
             </h2>
 

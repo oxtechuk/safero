@@ -7,13 +7,46 @@
 @theme {
     --color-safero-blue: #0E4DA4;
     --color-safero-blue-dark: #0a3a7d;
-    --color-safero-blue-light: #E6F2FF;
-    --color-safero-green: #22A447;
-    --color-safero-green-dark: #1b8539;
-    --color-safero-green-light: #E8F7EC;
-    --color-safero-bg: #F4F6F8;
+    --color-safero-blue-light: #EFF6FF;
+    --color-safero-green: #006837;
+    --color-safero-green-dark: #00522c;
+    --color-safero-green-light: #ECFDF5;
+    --color-safero-bg: #F8FAFC;
     --font-cairo: 'Cairo', system-ui, sans-serif;
     --font-poppins: 'Poppins', system-ui, sans-serif;
+}
+
+@layer components {
+    .erp-card {
+        @apply bg-white rounded-xl border border-slate-200 shadow-2xs;
+    }
+    .erp-btn-primary {
+        @apply bg-[#0E4DA4] hover:bg-[#0a3a7d] text-white font-bold transition shadow-2xs;
+    }
+    .erp-btn-success {
+        @apply bg-[#006837] hover:bg-[#00522c] text-white font-bold transition shadow-2xs;
+    }
+    .erp-btn-secondary {
+        @apply bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-bold transition;
+    }
+    .erp-btn-danger {
+        @apply bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 font-bold transition;
+    }
+    .erp-badge-info {
+        @apply bg-blue-50 text-[#0E4DA4] border border-blue-200 font-bold;
+    }
+    .erp-badge-success {
+        @apply bg-emerald-50 text-[#006837] border border-emerald-200 font-bold;
+    }
+    .erp-badge-warning {
+        @apply bg-amber-50 text-amber-800 border border-amber-200 font-bold;
+    }
+    .erp-badge-danger {
+        @apply bg-red-50 text-red-700 border border-red-200 font-bold;
+    }
+    .erp-badge-neutral {
+        @apply bg-slate-100 text-slate-700 border border-slate-200 font-bold;
+    }
 }
 
 /* Custom Utilities for Touch & Scrolling */
