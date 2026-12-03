@@ -226,7 +226,7 @@
                 <div class="p-1.5 border-r border-slate-700">{{ $certificate->examination_address ?: 'Owner Yard' }}</div>
                 <div class="p-1.5 border-r border-slate-700">
                     @if($certificate->equipment_type === 'accessory')
-                        {{ $certificate->manufacturer ?: 'Lifting safety' }}
+                        {{ $certificate->isFieldVisible('manufacturer') ? ($certificate->manufacturer ?: 'Lifting safety') : '—' }}
                     @else
                         {{ $certificate->date_of_manufacture ?? '—' }}
                     @endif

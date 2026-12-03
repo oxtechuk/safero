@@ -246,7 +246,67 @@
                 <span class="text-[11px] text-slate-400 font-en">Equipment Specifications</span>
             </div>
 
-            @if($type === 'crane')
+            @if($activeTemplate)
+                <!-- DYNAMIC TEMPLATE SPECS (Mirrors only active fields configured in Studio Template) -->
+                <div class="space-y-3 text-xs">
+                    <div>
+                        <label for="equipment_description" class="block font-bold text-slate-700 mb-1">
+                            {{ __('وصف المعدة (Description)') }} <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" name="equipment_description" id="equipment_description"
+                               value="{{ old('equipment_description', $activeTemplate->equipment_description ?: $activeTemplate->name) }}" required
+                               class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] outline-none font-semibold">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        @if(!in_array('manufacturer', $hiddenFields, true))
+                            <div>
+                                <label for="manufacturer" class="block font-bold text-slate-700 mb-1">{{ __('الشركة المصنعة (Manufacturer)') }}</label>
+                                <input type="text" name="manufacturer" id="manufacturer" value="{{ old('manufacturer', $activeTemplate->manufacturer) }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
+                            </div>
+                        @endif
+                        @if(!in_array('model', $hiddenFields, true))
+                            <div>
+                                <label for="model" class="block font-bold text-slate-700 mb-1">{{ __('الموديل (Model)') }}</label>
+                                <input type="text" name="model" id="model" value="{{ old('model', $activeTemplate->model) }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
+                            </div>
+                        @endif
+                        @if(!in_array('capacity', $hiddenFields, true))
+                            <div>
+                                <label for="capacity" class="block font-bold text-slate-700 mb-1">{{ __('السعة / القدرة (Capacity)') }}</label>
+                                <input type="text" name="capacity" id="capacity" value="{{ old('capacity', $activeTemplate->capacity) }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
+                            </div>
+                        @endif
+                        @if(!in_array('safety_factor', $hiddenFields, true))
+                            <div>
+                                <label for="safety_factor" class="block font-bold text-slate-700 mb-1">{{ __('معامل الأمان (Safety Factor)') }}</label>
+                                <input type="text" name="safety_factor" id="safety_factor" value="{{ old('safety_factor', $activeTemplate->safety_factor) }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
+                            </div>
+                        @endif
+                        @if(!in_array('dimensions', $hiddenFields, true))
+                            <div>
+                                <label for="dimensions" class="block font-bold text-slate-700 mb-1">{{ __('الأبعاد / القطر (Dimensions)') }}</label>
+                                <input type="text" name="dimensions" id="dimensions" value="{{ old('dimensions', $activeTemplate->dimensions) }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
+                            </div>
+                        @endif
+                        @if(!in_array('length', $hiddenFields, true))
+                            <div>
+                                <label for="length" class="block font-bold text-slate-700 mb-1">{{ __('الطول الفعال (Length)') }}</label>
+                                <input type="text" name="length" id="length" value="{{ old('length', $activeTemplate->length) }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
+                            </div>
+                        @endif
+                        <div>
+                            <label for="quantity" class="block font-bold text-slate-700 mb-1">{{ __('الكمية (Quantity)') }}</label>
+                            <input type="number" name="quantity" id="quantity" value="{{ old('quantity', 1) }}" min="1" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en outline-none">
+                        </div>
+                        <div>
+                            <label for="equipment_id_range" class="block font-bold text-slate-700 mb-1">{{ __('ترقيم / كود المعدة (Equipment ID)') }}</label>
+                            <input type="text" name="equipment_id_range" id="equipment_id_range" value="{{ old('equipment_id_range') }}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 focus:border-[#0E4DA4] font-en font-bold text-[#0E4DA4] outline-none">
+                        </div>
+                    </div>
+                </div>
+
+            @elseif($type === 'crane')
                 <!-- CRANE SPECIALIZED SPECS (Compact 3x3 Grid) -->
                 <input type="hidden" name="quantity" value="{{ old('quantity', 1) }}">
                 <div class="space-y-3 text-xs">

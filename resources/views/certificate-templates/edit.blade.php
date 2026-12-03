@@ -7,7 +7,8 @@
      x-data="certificateStudio({
         type: '{{ old('equipment_type', $certificateTemplate->equipment_type) }}',
         specs: {{ json_encode(old('custom_specifications', $certificateTemplate->custom_specifications ?: [])) }},
-        checklist: {{ json_encode(old('checklist_items', $certificateTemplate->checklist_items ?: [])) }}
+        checklist: {{ json_encode(old('checklist_items', $certificateTemplate->checklist_items ?: [])) }},
+        hiddenFields: {{ json_encode(old('hidden_fields', $certificateTemplate->hidden_fields)) }}
      })">
 
     <!-- Top Breadcrumb & Actions Bar -->
@@ -64,6 +65,11 @@
 
             <!-- Hidden input for equipment_type to preserve compatibility without displaying the bulky category cards -->
             <input type="hidden" name="equipment_type" :value="type">
+            <template x-for="(visible, key) in fields" :key="key">
+                <template x-if="!visible">
+                    <input type="hidden" name="hidden_fields[]" :value="key">
+                </template>
+            </template>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                 <div class="sm:col-span-2">
@@ -440,20 +446,23 @@ function certificateStudio(config) {
         }
     });
 
+    const hiddenArr = Array.isArray(config.hiddenFields) ? config.hiddenFields : null;
+    const isVisible = (k, hasVal) => hiddenArr !== null ? !hiddenArr.includes(k) : hasVal;
+
     return {
         type: config.type || 'crane',
         specs: tools,
         customFields: customSpecs,
         showAllFields: false,
         fields: {
-            swl: {{ !empty($certificateTemplate->swl) ? 'true' : 'false' }},
-            reference_standard: {{ !empty($certificateTemplate->reference_standard) ? 'true' : 'false' }},
-            safety_factor: {{ !empty($certificateTemplate->safety_factor) ? 'true' : 'false' }},
-            capacity: {{ !empty($certificateTemplate->capacity) ? 'true' : 'false' }},
-            manufacturer: {{ !empty($certificateTemplate->manufacturer) ? 'true' : 'false' }},
-            model: {{ !empty($certificateTemplate->model) ? 'true' : 'false' }},
-            dimensions: {{ !empty($certificateTemplate->dimensions) ? 'true' : 'false' }},
-            length: {{ !empty($certificateTemplate->length) ? 'true' : 'false' }},
+            swl: isVisible('swl', {{ !empty($certificateTemplate->swl) ? 'true' : 'false' }}),
+            reference_standard: isVisible('reference_standard', {{ !empty($certificateTemplate->reference_standard) ? 'true' : 'false' }}),
+            safety_factor: isVisible('safety_factor', {{ !empty($certificateTemplate->safety_factor) ? 'true' : 'false' }}),
+            capacity: isVisible('capacity', {{ !empty($certificateTemplate->capacity) ? 'true' : 'false' }}),
+            manufacturer: isVisible('manufacturer', {{ !empty($certificateTemplate->manufacturer) ? 'true' : 'false' }}),
+            model: isVisible('model', {{ !empty($certificateTemplate->model) ? 'true' : 'false' }}),
+            dimensions: isVisible('dimensions', {{ !empty($certificateTemplate->dimensions) ? 'true' : 'false' }}),
+            length: isVisible('length', {{ !empty($certificateTemplate->length) ? 'true' : 'false' }}),
         },
         checklist: config.checklist || [],
 

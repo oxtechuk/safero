@@ -7,6 +7,8 @@ use App\Models\CertificateTemplate;
 use App\Models\Customer;
 use App\Models\Inspection;
 use App\Models\Invoice;
+use App\Models\InvoiceItem;
+use App\Models\Setting;
 use App\Models\User;
 use Carbon\Carbon;
 use Database\Seeders\AllInspectionTemplatesSeeder;
@@ -328,5 +330,45 @@ class InspectionAndInvoiceFeatureTest extends TestCase
         $batchResponse->assertStatus(200);
         $batchResponse->assertSee('CR-OVERHEAD-20');
         $batchResponse->assertSee('4 استيكرات في ورقة A4');
+    }
+
+    public function test_invoice_edit_renders_without_parse_error_and_default_vat_applies(): void
+    {
+        $this->actingAs($this->user);
+        Setting::set('default_tax_rate', '14', 'localization', 'integer');
+
+        $createRes = $this->get(route('invoices.create'));
+        $createRes->assertStatus(200);
+        $createRes->assertSee('taxRate: 14', false);
+
+        $invoice = Invoice::create([
+            'invoice_number' => 'INV-VAT-EDIT-001',
+            'customer_id' => $this->customer->id,
+            'invoice_date' => '2026-12-03',
+            'subtotal' => 1000,
+            'discount_type' => 'percentage',
+            'discount_value' => 0,
+            'discount_amount' => 0,
+            'tax_rate' => 14,
+            'tax_amount' => 140,
+            'total_amount' => 1140,
+            'paid_amount' => 0,
+            'remaining_balance' => 1140,
+            'payment_status' => 'unpaid',
+            'created_by' => $this->user->id,
+        ]);
+
+        InvoiceItem::create([
+            'invoice_id' => $invoice->id,
+            'description' => 'Crane Inspection',
+            'quantity' => 1,
+            'unit_price' => 1000,
+            'total_price' => 1000,
+        ]);
+
+        $editRes = $this->get(route('invoices.edit', $invoice));
+        $editRes->assertStatus(200);
+        $editRes->assertSee('INV-VAT-EDIT-001');
+        $editRes->assertSee('taxRate: 14', false);
     }
 }

@@ -208,7 +208,7 @@
                     <td class="th-cell">Examination Address</td>
                     <td class="th-cell">
                         @if($certificate->equipment_type === 'accessory')
-                            Manufacture
+                            Manufacturer
                         @else
                             Date of Manufacture
                         @endif
@@ -225,7 +225,7 @@
                     <td>{{ arabic_pdf($certificate->examination_address ?: 'Owner Yard') }}</td>
                     <td>
                         @if($certificate->equipment_type === 'accessory')
-                            {{ arabic_pdf($certificate->manufacturer ?: 'Lifting safety') }}
+                            {{ $certificate->isFieldVisible('manufacturer') ? arabic_pdf($certificate->manufacturer ?: 'Lifting safety') : '—' }}
                         @else
                             {{ $certificate->date_of_manufacture ?: '—' }}
                         @endif
@@ -291,7 +291,11 @@
                         @elseif($certificate->equipment_type === 'accessory')
                             <!-- Lifting Accessories / Slings Specifications -->
                             <div style="font-size: 9.5px; line-height: 1.45;">
-                                <div><strong>Quantity:</strong> {{ $certificate->quantity }}</div>
+                                @if($certificate->isFieldVisible('swl') && $certificate->swl)
+                                    <div><strong>SWL:</strong> <span style="color: #0E4DA4; font-weight: bold;">{{ $certificate->swl }}</span> &nbsp;&nbsp; <strong>Quantity:</strong> {{ $certificate->quantity }}</div>
+                                @else
+                                    <div><strong>Quantity:</strong> {{ $certificate->quantity }}</div>
+                                @endif
                                 @if($certificate->isFieldVisible('length') && $certificate->length)
                                     <div><strong>Length:</strong> {{ $certificate->length }}</div>
                                 @endif
@@ -555,46 +559,62 @@
 
     @if(!empty($equipmentPhotosDataUris) && count($equipmentPhotosDataUris) > 0)
         <!-- ======================================================= -->
-        <!-- EQUIPMENT FIELD PHOTOS PAGE (When Enabled)              -->
+        <!-- EQUIPMENT FIELD PHOTOS PAGES (Auto-scaled per page)     -->
         <!-- ======================================================= -->
-        <div class="page-container">
-            @if(!empty($bgDataUri))
-                <img src="{{ $bgDataUri }}" class="letterhead-bg" alt="Background">
-            @elseif(!empty($bgBase64))
-                <img src="data:image/jpeg;base64,{{ $bgBase64 }}" class="letterhead-bg" alt="Background">
-            @endif
+        @foreach(array_chunk($equipmentPhotosDataUris, 4) as $pageIdx => $pagePhotos)
+            @php
+                $pageCount = count($pagePhotos);
+                $imgStyle = match (true) {
+                    $pageCount === 1 => 'max-width: 680px; max-height: 490px; width: auto; height: auto;',
+                    $pageCount === 2 => 'max-width: 330px; max-height: 480px; width: auto; height: auto;',
+                    default => 'max-width: 330px; max-height: 235px; width: auto; height: auto;',
+                };
+                $cellHeight = match (true) {
+                    $pageCount === 1 => '505px',
+                    $pageCount === 2 => '495px',
+                    default => '245px',
+                };
+                $chunkSize = $pageCount === 1 ? 1 : 2;
+            @endphp
+            <div class="page-container">
+                @if(!empty($bgDataUri))
+                    <img src="{{ $bgDataUri }}" class="letterhead-bg" alt="Background">
+                @elseif(!empty($bgBase64))
+                    <img src="data:image/jpeg;base64,{{ $bgBase64 }}" class="letterhead-bg" alt="Background">
+                @endif
 
-            <div class="content-area">
-                <div style="margin-bottom: 10px;">
-                    <div style="font-size: 13px; font-weight: bold; color: #0A3778; border-bottom: 1.5px solid #0A3778; padding-bottom: 4px; margin-bottom: 6px;">
-                        EQUIPMENT INSPECTION PHOTOS
+                <div class="content-area">
+                    <div style="margin-bottom: 10px;">
+                        <div style="font-size: 13px; font-weight: bold; color: #0A3778; border-bottom: 1.5px solid #0A3778; padding-bottom: 4px; margin-bottom: 6px;">
+                            EQUIPMENT INSPECTION PHOTOS
+                        </div>
+                        <table style="width: 100%; border-collapse: collapse; font-size: 9px; margin-bottom: 8px;">
+                            <tr>
+                                <td style="padding: 4px 7px; background: #F1F5F9; border: 1px solid #CBD5E1; width: 18%; font-weight: bold;">Certificate No.:</td>
+                                <td style="padding: 4px 7px; border: 1px solid #CBD5E1; width: 32%; font-weight: bold; color: #0E4DA4;">{{ $certificate->certificate_number }}</td>
+                                <td style="padding: 4px 7px; background: #F1F5F9; border: 1px solid #CBD5E1; width: 18%; font-weight: bold;">Customer:</td>
+                                <td style="padding: 4px 7px; border: 1px solid #CBD5E1; width: 32%; font-weight: bold;">{{ arabic_pdf($certificate->customer?->name ?? $certificate->customer?->name_en ?? $certificate->customer?->name_ar ?? '—') }}</td>
+                            </tr>
+                        </table>
                     </div>
-                    <table style="width: 100%; border-collapse: collapse; font-size: 8.5px; margin-bottom: 8px;">
-                        <tr>
-                            <td style="padding: 3px 6px; background: #F1F5F9; border: 1px solid #CBD5E1; width: 18%; font-weight: bold;">Certificate No.:</td>
-                            <td style="padding: 3px 6px; border: 1px solid #CBD5E1; width: 32%;">{{ $certificate->certificate_number }}</td>
-                            <td style="padding: 3px 6px; background: #F1F5F9; border: 1px solid #CBD5E1; width: 18%; font-weight: bold;">Customer:</td>
-                            <td style="padding: 3px 6px; border: 1px solid #CBD5E1; width: 32%;">{{ arabic_pdf($certificate->customer->name_en ?? $certificate->customer->name_ar ?? '') }}</td>
-                        </tr>
+
+                    <table style="width: 100%; border-collapse: separate; border-spacing: 8px;">
+                        @foreach(array_chunk($pagePhotos, $chunkSize) as $photoRow)
+                            <tr>
+                                @foreach($photoRow as $photoUri)
+                                    <td style="width: {{ $chunkSize === 1 ? '100%' : '50%' }}; height: {{ $cellHeight }}; border: 1px solid #CBD5E1; background: #FFFFFF; padding: 6px; text-align: center; vertical-align: middle;">
+                                        <img src="{{ $photoUri }}" style="{{ $imgStyle }}" alt="Equipment Photo">
+                                    </td>
+                                @endforeach
+                                @if($chunkSize === 2 && count($photoRow) === 1)
+                                    <td style="width: 50%; height: {{ $cellHeight }};"></td>
+                                @endif
+                            </tr>
+                        @endforeach
                     </table>
                 </div>
-
-                <table style="width: 100%; border-collapse: separate; border-spacing: 8px;">
-                    @foreach(array_chunk($equipmentPhotosDataUris, 2) as $photoRow)
-                        <tr>
-                            @foreach($photoRow as $photoUri)
-                                <td style="width: 50%; border: 1px solid #CBD5E1; background: #FFFFFF; padding: 6px; text-align: center; vertical-align: middle;">
-                                    <img src="{{ $photoUri }}" style="max-width: 230px; max-height: 185px; width: auto; height: auto;" alt="Equipment Photo">
-                                </td>
-                            @endforeach
-                            @if(count($photoRow) === 1)
-                                <td style="width: 50%;"></td>
-                            @endif
-                        </tr>
-                    @endforeach
-                </table>
             </div>
-        </div>
+        @endforeach
     @endif
 
 </body>

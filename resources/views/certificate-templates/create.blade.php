@@ -59,6 +59,11 @@
 
             <!-- Hidden input for equipment_type to preserve compatibility without displaying bulky category cards -->
             <input type="hidden" name="equipment_type" :value="type">
+            <template x-for="(visible, key) in fields" :key="key">
+                <template x-if="!visible">
+                    <input type="hidden" name="hidden_fields[]" :value="key">
+                </template>
+            </template>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                 <div class="sm:col-span-2">

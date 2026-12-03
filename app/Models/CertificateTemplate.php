@@ -29,6 +29,7 @@ class CertificateTemplate extends Model
         'repair_particulars',
         'checklist_items',
         'custom_specifications',
+        'hidden_fields',
         'notes',
         'is_active',
         'is_default',
@@ -44,6 +45,7 @@ class CertificateTemplate extends Model
         return [
             'checklist_items' => 'array',
             'custom_specifications' => 'array',
+            'hidden_fields' => 'array',
             'is_active' => 'boolean',
             'is_default' => 'boolean',
             'validity_months' => 'integer',

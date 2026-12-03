@@ -314,11 +314,37 @@ class TrainingCertificateController extends Controller
         $stampInfo = $resolveDataUri('stamp_path', 'branding/stamp.svg');
         $engSignInfo = $resolveDataUri('engineer_signature_path', 'branding/eng_signature.svg');
         $dirSignInfo = $resolveDataUri('director_signature_path', 'branding/director_signature.svg');
+        $trainingBgInfo = ['uri' => '', 'base64' => '', 'mime' => ''];
+        $configuredTrainingBg = setting('training_bg_path');
+        if (! empty($configuredTrainingBg)) {
+            $bgCandidate = public_path(ltrim((string) $configuredTrainingBg, '/\\'));
+            if (file_exists($bgCandidate)) {
+                if (strtolower(pathinfo($bgCandidate, PATHINFO_EXTENSION)) === 'webp' && function_exists('imagecreatefromwebp')) {
+                    $img = @imagecreatefromwebp($bgCandidate);
+                    if ($img) {
+                        ob_start();
+                        imagejpeg($img, null, 88);
+                        $jpegBytes = ob_get_clean();
+                        imagedestroy($img);
+                        if ($jpegBytes) {
+                            $b64 = base64_encode($jpegBytes);
+                            $trainingBgInfo = ['uri' => 'data:image/jpeg;base64,'.$b64, 'base64' => $b64, 'mime' => 'image/jpeg'];
+                        }
+                    }
+                }
+                if (empty($trainingBgInfo['uri'])) {
+                    $trainingBgInfo = $resolveDataUri('training_bg_path', ltrim((string) $configuredTrainingBg, '/\\'));
+                }
+            }
+        }
 
         $pdf = Pdf::loadView('training-certificates.pdf', [
             'certificate' => $trainingCertificate,
             'qrCodeSvg' => $qrCodeSvg,
             'verifyUrl' => $verifyUrl,
+            'trainingBgDataUri' => $trainingBgInfo['uri'],
+            'trainingBgBase64' => $trainingBgInfo['base64'],
+            'trainingBgMime' => $trainingBgInfo['mime'],
             'logoDataUri' => $logoInfo['uri'],
             'logoBase64' => $logoInfo['base64'],
             'stampDataUri' => $stampInfo['uri'],
@@ -331,17 +357,21 @@ class TrainingCertificateController extends Controller
             'dirSignBase64' => $dirSignInfo['base64'],
             'dirSignMime' => $dirSignInfo['mime'],
         ])->setPaper('a4', 'landscape')
+            ->setOption('defaultFont', 'DejaVu Sans')
             ->setOption('isRemoteEnabled', true)
             ->setOption('isHtml5ParserEnabled', true);
 
         $filename = 'Safero-Training-Certificate-'.Str::slug($trainingCertificate->certificate_serial).'.pdf';
-
         $isDownload = $request->boolean('download') || $request->has('dl');
-        $response = $isDownload ? $pdf->download($filename) : $pdf->stream($filename);
+        $disposition = $isDownload ? 'attachment' : 'inline';
+        $output = $pdf->output();
 
-        return $response
-            ->header('X-Frame-Options', 'ALLOWALL')
-            ->header('Content-Security-Policy', 'frame-ancestors *');
+        return response($output, 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => "{$disposition}; filename=\"{$filename}\"",
+            'X-Frame-Options' => 'ALLOWALL',
+            'Content-Security-Policy' => 'frame-ancestors *',
+        ]);
     }
 
     public function verify(string $uuid): View

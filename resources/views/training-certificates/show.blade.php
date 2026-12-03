@@ -128,12 +128,17 @@
     <!-- Official Certificate Canvas Preview (Matching User's Uploaded Certificate Design) -->
     <div class="bg-white rounded-3xl border border-slate-300 shadow-xl overflow-hidden p-6 sm:p-12 relative max-w-5xl mx-auto" dir="ltr" style="min-height: 640px;">
         
-        <!-- Background Shield Watermark Pattern -->
-        <div class="absolute inset-0 opacity-[0.035] pointer-events-none flex items-center justify-center">
-            <svg class="w-[450px] h-[450px]" viewBox="0 0 24 24" fill="#006837">
-                <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 2.18l7 3.12v4.7c0 4.54-3.14 8.78-7 9.87-3.86-1.09-7-5.33-7-9.87V6.3l7-3.12z"/>
-            </svg>
-        </div>
+        @if(setting('training_bg_path'))
+            <img src="{{ asset(setting('training_bg_path')) }}" alt="Training Certificate Background"
+                 class="absolute inset-0 w-full h-full object-fill pointer-events-none z-0">
+        @else
+            <!-- Background Shield Watermark Pattern -->
+            <div class="absolute inset-0 opacity-[0.035] pointer-events-none flex items-center justify-center">
+                <svg class="w-[450px] h-[450px]" viewBox="0 0 24 24" fill="#006837">
+                    <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 2.18l7 3.12v4.7c0 4.54-3.14 8.78-7 9.87-3.86-1.09-7-5.33-7-9.87V6.3l7-3.12z"/>
+                </svg>
+            </div>
+        @endif
 
         <!-- Decorative Green/Gold Top Right Wave Accent -->
         <div class="absolute -top-1 -right-1 w-64 h-48 pointer-events-none overflow-hidden">

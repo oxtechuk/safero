@@ -192,6 +192,7 @@ class SettingController extends Controller
             'app_direction' => 'nullable|in:rtl,ltr',
             'app_timezone' => 'nullable|string|max:100',
             'app_currency' => 'nullable|string|max:10',
+            'default_tax_rate' => 'nullable|numeric|min:0|max:100',
             'saas_enabled' => 'nullable|boolean',
             'saas_allow_registration' => 'nullable|boolean',
             'google_sheets_webhook_url' => 'nullable|url|max:500',
@@ -203,6 +204,8 @@ class SettingController extends Controller
             'logo_file' => 'nullable|file|mimes:jpeg,png,jpg,svg,webp|max:5120',
             'stamp_file' => 'nullable|file|mimes:jpeg,png,jpg,svg,webp|max:5120',
             'letterhead_bg_file' => 'nullable|file|mimes:jpeg,png,jpg,webp|max:10240',
+            'training_bg_file' => 'nullable|file|mimes:jpeg,png,jpg,webp|max:10240',
+            'remove_training_bg' => 'nullable|boolean',
             'sticker_template_file' => 'nullable|file|mimes:jpeg,png,jpg,webp,pdf|max:10240',
             'eng_sign_file' => 'nullable|file|mimes:jpeg,png,jpg,svg,webp|max:5120',
             'dir_sign_file' => 'nullable|file|mimes:jpeg,png,jpg,svg,webp|max:5120',
@@ -213,7 +216,7 @@ class SettingController extends Controller
             'company' => ['company_name_ar', 'company_name_en', 'company_tagline', 'company_address', 'company_phone', 'company_email', 'company_website', 'company_cr', 'company_tax_id'],
             'certificates' => ['accreditation_body', 'accreditation_number', 'certificate_prefix', 'certificate_validity_months', 'default_inspector_name', 'default_authenticator_name'],
             'branding' => ['sticker_phone', 'sticker_website', 'sticker_tagline'],
-            'localization' => ['app_locale', 'app_direction', 'app_timezone', 'app_currency'],
+            'localization' => ['app_locale', 'app_direction', 'app_timezone', 'app_currency', 'default_tax_rate'],
             'saas' => ['saas_enabled', 'saas_allow_registration'],
             'integrations' => ['google_sheets_webhook_url', 'google_sheet_id', 'wordpress_verify_url'],
         ];
@@ -268,6 +271,17 @@ class SettingController extends Controller
             $filename = 'cert_inspect_bg.jpg';
             $file->move($brandingDir, $filename);
             Setting::set('letterhead_bg_path', '/branding/cert_inspect_bg.jpg', 'branding', 'image');
+        }
+
+        // Training Certificate Background
+        if ($request->boolean('remove_training_bg')) {
+            Setting::set('training_bg_path', '', 'branding', 'image');
+        } elseif ($request->hasFile('training_bg_file') && $request->file('training_bg_file')->isValid()) {
+            $file = $request->file('training_bg_file');
+            $ext = $file->getClientOriginalExtension() ?: 'jpg';
+            $filename = 'cert_training_bg_'.time().'.'.$ext;
+            $file->move($brandingDir, $filename);
+            Setting::set('training_bg_path', '/branding/'.$filename, 'branding', 'image');
         }
 
         // Equipment Inspection Sticker Template Background

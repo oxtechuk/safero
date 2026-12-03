@@ -79,6 +79,7 @@ class CertificateTemplateController extends Controller
         $validated['created_by'] = Auth::id();
         $validated['checklist_items'] = $this->formatChecklistItems($request->input('checklist_items', []));
         $validated['custom_specifications'] = $this->formatCustomSpecs($request->input('custom_specifications', []));
+        $validated['hidden_fields'] = array_values(array_filter((array) $request->input('hidden_fields', [])));
 
         $template = CertificateTemplate::create($validated);
 
@@ -106,6 +107,7 @@ class CertificateTemplateController extends Controller
         $validated = $this->validateTemplate($request, $certificateTemplate->id);
         $validated['checklist_items'] = $this->formatChecklistItems($request->input('checklist_items', []));
         $validated['custom_specifications'] = $this->formatCustomSpecs($request->input('custom_specifications', []));
+        $validated['hidden_fields'] = array_values(array_filter((array) $request->input('hidden_fields', [])));
 
         $certificateTemplate->update($validated);
 
@@ -165,6 +167,8 @@ class CertificateTemplateController extends Controller
             'notes' => ['nullable', 'string'],
             'is_active' => ['boolean'],
             'is_default' => ['boolean'],
+            'hidden_fields' => ['nullable', 'array'],
+            'hidden_fields.*' => ['string', 'max:100'],
         ]);
     }
 

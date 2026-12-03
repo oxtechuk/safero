@@ -73,9 +73,13 @@ class CertificateController extends Controller
                 $months = $activeTemplate->validity_months ?: 6;
                 $nextDue = Carbon::today()->addMonths($months)->subDay();
 
-                foreach (['swl', 'reference_standard', 'safety_factor', 'capacity', 'manufacturer', 'model', 'dimensions', 'length'] as $specField) {
-                    if (blank($activeTemplate->{$specField})) {
-                        $templateHiddenFields[] = $specField;
+                if (is_array($activeTemplate->hidden_fields)) {
+                    $templateHiddenFields = $activeTemplate->hidden_fields;
+                } else {
+                    foreach (['swl', 'reference_standard', 'safety_factor', 'capacity', 'manufacturer', 'model', 'dimensions', 'length'] as $specField) {
+                        if (blank($activeTemplate->{$specField})) {
+                            $templateHiddenFields[] = $specField;
+                        }
                     }
                 }
             }
@@ -636,7 +640,7 @@ class CertificateController extends Controller
             @mkdir($cacheDir, 0755, true);
         }
 
-        $cacheKey = 'cert_v3_'.$certificate->id.'_'.$certificate->updated_at?->timestamp.'_'.($includeChecklist ? '1' : '0').'_'.($includePhotos ? '1' : '0').'_'.substr(md5($verifyUrl), 0, 8).'.pdf';
+        $cacheKey = 'cert_v5_'.$certificate->id.'_'.$certificate->updated_at?->timestamp.'_'.($includeChecklist ? '1' : '0').'_'.($includePhotos ? '1' : '0').'_'.substr(md5($verifyUrl), 0, 8).'.pdf';
         $cachedFilePath = $cacheDir.'/'.$cacheKey;
 
         if (! $forceRefresh && file_exists($cachedFilePath) && filesize($cachedFilePath) > 1000) {

@@ -246,6 +246,21 @@
                         </div>
                     </div>
 
+                    <!-- Tax / VAT (%) -->
+                    <div class="pt-2 border-t border-slate-200 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <label for="tax_rate" class="text-xs font-bold text-slate-700">{{ __('ضريبة القيمة المضافة (VAT %):') }}</label>
+                            <span class="text-[10px] text-slate-400 font-semibold">{{ __('قابلة للتعديل') }}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="number" step="0.01" min="0" max="100" name="tax_rate" id="tax_rate"
+                                   x-model.number="taxRate"
+                                   @input="calculateTotals()"
+                                   class="w-full text-xs font-mono font-bold rounded-lg border-slate-300 bg-white py-2">
+                            <span class="text-xs font-extrabold text-slate-700 shrink-0 font-mono" x-text="'+ ' + taxAmount.toFixed(2) + ' ' + currencySymbol"></span>
+                        </div>
+                    </div>
+
                     <!-- Total Amount -->
                     <div class="pt-2 border-t border-slate-200 flex items-center justify-between text-sm font-black text-slate-900">
                         <span>{{ __('الإجمالي المطلوب (Total Amount):') }}</span>
@@ -309,9 +324,11 @@ function invoiceBuilder() {
         customerCertificates: @json($preselectedCertificates),
         discountType: 'percentage',
         discountValue: 0,
+        taxRate: {{ (float) old('tax_rate', setting('default_tax_rate', 0)) }},
         paidAmount: 0,
         subtotal: 0,
         discountAmount: 0,
+        taxAmount: 0,
         totalAmount: 0,
         remainingBalance: 0,
         currencySymbol: '{{ __('ج.م') }}',
@@ -392,6 +409,11 @@ function invoiceBuilder() {
             } else {
                 this.discountAmount = Math.min(this.subtotal, this.discountValue || 0);
             }
+
+            const afterDiscount = Math.max(0, this.subtotal - this.discountAmount);
+            this.taxAmount = (afterDiscount * (this.taxRate || 0)) / 100;
+            this.totalAmount = afterDiscount + this.taxAmount;
+            this.remainingBalance = Math.max(0, this.totalAmount - (this.paidAmount || 0));
 
             this.totalAmount = Math.max(0, this.subtotal - this.discountAmount);
             this.remainingBalance = Math.max(0, this.totalAmount - (this.paidAmount || 0));

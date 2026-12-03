@@ -1,336 +1,531 @@
 @extends('layouts.app')
 
-@section('title', __('لوحة المديولات الرئيسية'))
+@section('title', __('التقارير ولوحة المؤشرات'))
 
 @section('content')
-<div class="space-y-8">
+@php
+    $kpis = $analytics['kpis'];
+    $charts = $analytics['charts'];
+    $topCustomers = $analytics['top_customers'];
+    $currency = setting('app_currency', 'EGP');
 
-    <!-- Top Greeting & Welcome Bar -->
-    <div class="bg-gradient-to-l from-[#0E4DA4] via-[#0b418c] to-[#083370]  p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
-        <div class="absolute -left-10 -bottom-10 w-48 h-48 bg-white/5 rounded-full blur-2xl pointer-events-none"></div>
-        <div class="absolute right-10 -top-10 w-40 h-40 /20 rounded-full blur-2xl pointer-events-none"></div>
-        
-        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div>
-           
-                <h1 class="text-2xl sm:text-3xl font-black text-white">
-                    {{ __('مرحباً بك،') }} {{ Auth::user()->name }} 👋
-                </h1>
-                <p class="text-blue-100 text-sm mt-1 max-w-xl">
-                    {{ __('نظام شركة سافيرو (Safero) المتكامل لإصدار تقارير الفحص الشامل لمعدات الرفع، وإصدار شهادات الدورات التدريبية المعتمدة للمتدربين مع الربط التلقائي بأكواد الـ QR وإطار التضمين بموقع الشركة.') }}
-                </p>
+    $chartPayload = [
+        'labels' => $charts['labels'],
+        'financial' => $charts['financial'],
+        'operations' => $charts['operations'],
+        'equipment' => [
+            'labels' => [__('أوناش (Crane)'), __('مهمات رفع (Accessory)'), __('معدات عامة (General)')],
+            'data' => [
+                $charts['equipment_dist']['crane'] ?? 0,
+                $charts['equipment_dist']['accessory'] ?? 0,
+                $charts['equipment_dist']['general'] ?? 0,
+            ],
+        ],
+        'invoiceStatus' => [
+            'labels' => [__('مدفوع بالكامل'), __('سداد جزئي'), __('معلق / غير مدفوع')],
+            'data' => [
+                $charts['invoice_status_dist']['paid'] ?? 0,
+                $charts['invoice_status_dist']['partial'] ?? 0,
+                $charts['invoice_status_dist']['unpaid'] ?? 0,
+            ],
+        ],
+        'taskStatus' => [
+            'labels' => [__('مجدولة'), __('قيد الفحص'), __('مكتملة'), __('معتمدة')],
+            'data' => [
+                $charts['task_status_dist']['scheduled'] ?? 0,
+                $charts['task_status_dist']['in_progress'] ?? 0,
+                $charts['task_status_dist']['completed'] ?? 0,
+                $charts['task_status_dist']['certified'] ?? 0,
+            ],
+        ],
+        'i18n' => [
+            'revenue' => __('الإيرادات'),
+            'expenses' => __('المصروفات'),
+            'profit' => __('صافي الربح'),
+            'certificates' => __('شهادات الفحص'),
+            'training' => __('شهادات التدريب'),
+            'tasks' => __('مهام الفحص'),
+            'quotations' => __('عروض الأسعار'),
+        ],
+    ];
+@endphp
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 pb-10">
+
+    <!-- 1. Executive Header + Timeframe Filter Bar -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#0E4DA4] to-[#083370] text-white flex items-center justify-center shadow-sm shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-black text-slate-900">{{ __('التقارير التحليلية ولوحة المؤشرات') }}</h1>
+                    <p class="text-xs text-slate-500">{{ __('متابعة الإيرادات والمصروفات والشهادات والأداء التشغيلي عبر رسوم بيانية تفاعلية') }}</p>
+                </div>
             </div>
-            <div class="flex items-center flex-wrap gap-2.5 shrink-0">
-                <a href="{{ route('training-certificates.create') }}" 
-                   class="px-4 py-2.5 rounded-xl bg-[#006837] hover:bg-[#00522c] text-white font-bold text-xs sm:text-sm shadow-lg transition duration-200 flex items-center gap-2">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                    <span>{{ __('إصدار شهادة تدريب') }}</span>
+
+            <div class="flex items-center gap-2 flex-wrap print:hidden">
+                <a href="{{ route('certificates.create') }}"
+                   class="px-3.5 py-2 rounded-xl bg-[#0E4DA4] hover:bg-[#0a3a7d] text-white text-xs font-bold shadow-xs transition flex items-center gap-1.5">
+                    <span>+ {{ __('شهادة فحص جديدة') }}</span>
                 </a>
-                <a href="{{ route('certificates.create') }}" 
-                   class="px-4 py-2.5 rounded-xl bg-[#22A447] hover:bg-[#1b8539] text-white font-bold text-xs sm:text-sm shadow-lg transition duration-200 flex items-center gap-2">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                    <span>{{ __('إصدار شهادة فحص') }}</span>
+                <a href="{{ route('invoices.create') }}"
+                   class="px-3.5 py-2 rounded-xl bg-[#006837] hover:bg-[#00522c] text-white text-xs font-bold shadow-xs transition flex items-center gap-1.5">
+                    <span>+ {{ __('فاتورة جديدة') }}</span>
                 </a>
-                <a href="{{ route('trainees.create') }}" 
-                   class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm transition flex items-center gap-1.5">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
-                    <span>{{ __('متدرب جديد') }}</span>
-                </a>
+                <button type="button" onclick="window.print()"
+                        class="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                    <span>{{ __('طباعة التقرير') }}</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Timeframe Selector Form (Year / Half Year / Month) -->
+        <form method="GET" action="{{ route('dashboard') }}" class="flex flex-wrap items-center justify-between gap-3 bg-slate-50/80 rounded-xl p-3 border border-slate-200/80 print:hidden">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-extrabold text-slate-700 ml-1">{{ __('نطاق التقرير:') }}</span>
+                <button type="submit" name="period" value="year"
+                        class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition {{ $period === 'year' ? 'bg-[#0E4DA4] text-white shadow-xs' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100' }}">
+                    {{ __('سنوي (12 شهر)') }}
+                </button>
+                <button type="submit" name="period" value="half_year"
+                        class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition {{ $period === 'half_year' ? 'bg-[#0E4DA4] text-white shadow-xs' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100' }}">
+                    {{ __('نصف سنوي (6 شهور)') }}
+                </button>
+                <button type="submit" name="period" value="month"
+                        class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition {{ $period === 'month' ? 'bg-[#0E4DA4] text-white shadow-xs' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100' }}">
+                    {{ __('شهري (يومي)') }}
+                </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                @if($period === 'month')
+                    <label for="dash_month" class="text-xs font-bold text-slate-600">{{ __('الشهر:') }}</label>
+                    <input type="month" id="dash_month" name="month" value="{{ $selectedMonth }}"
+                           onchange="this.form.submit()"
+                           class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-800 font-en outline-none focus:border-[#0E4DA4]">
+                @elseif($period === 'half_year')
+                    <label for="dash_half" class="text-xs font-bold text-slate-600">{{ __('النصف:') }}</label>
+                    <select id="dash_half" name="half" onchange="this.form.submit()"
+                            class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-800 outline-none focus:border-[#0E4DA4]">
+                        <option value="1" @selected($selectedHalf === 1)>{{ __('النصف الأول (يناير - يونيو)') }}</option>
+                        <option value="2" @selected($selectedHalf === 2)>{{ __('النصف الثاني (يوليو - ديسمبر)') }}</option>
+                    </select>
+                    <select name="year" onchange="this.form.submit()"
+                            class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-800 font-en outline-none focus:border-[#0E4DA4]">
+                        @foreach($availableYears as $yr)
+                            <option value="{{ $yr }}" @selected($selectedYear === $yr)>{{ $yr }}</option>
+                        @endforeach
+                    </select>
+                @else
+                    <label for="dash_year" class="text-xs font-bold text-slate-600">{{ __('السنة:') }}</label>
+                    <select id="dash_year" name="year" onchange="this.form.submit()"
+                            class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-800 font-en outline-none focus:border-[#0E4DA4]">
+                        @foreach($availableYears as $yr)
+                            <option value="{{ $yr }}" @selected($selectedYear === $yr)>{{ $yr }}</option>
+                        @endforeach
+                    </select>
+                @endif
+            </div>
+        </form>
+    </div>
+
+    <!-- 2. Executive KPI Cards with Period Delta Badges -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Revenue -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-2 relative overflow-hidden">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-500">{{ __('إجمالي الإيرادات') }}</span>
+                @if(!is_null($kpis['revenue_delta']))
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold font-en {{ $kpis['revenue_delta'] >= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700' }}">
+                        {{ $kpis['revenue_delta'] >= 0 ? '+' : '' }}{{ $kpis['revenue_delta'] }}%
+                    </span>
+                @endif
+            </div>
+            <div class="text-2xl font-black text-[#0E4DA4] font-en">
+                {{ number_format($kpis['revenue'], 2) }} <span class="text-xs font-bold text-slate-400">{{ $currency }}</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1 border-t border-slate-100">
+                <span>{{ __('المحصل فعلياً:') }} <strong class="text-emerald-700 font-en">{{ number_format($kpis['collected'], 2) }}</strong></span>
+                <span class="font-bold text-slate-700 font-en">{{ $kpis['collection_rate'] }}%</span>
+            </div>
+        </div>
+
+        <!-- Expenses & Net Profit -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-2">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-500">{{ __('صافي الربح') }}</span>
+                @if(!is_null($kpis['expenses_delta']))
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold font-en {{ $kpis['expenses_delta'] <= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700' }}">
+                        {{ __('مصروفات:') }} {{ $kpis['expenses_delta'] >= 0 ? '+' : '' }}{{ $kpis['expenses_delta'] }}%
+                    </span>
+                @endif
+            </div>
+            <div class="text-2xl font-black font-en {{ $kpis['net_profit'] >= 0 ? 'text-[#006837]' : 'text-rose-600' }}">
+                {{ number_format($kpis['net_profit'], 2) }} <span class="text-xs font-bold text-slate-400">{{ $currency }}</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1 border-t border-slate-100">
+                <span>{{ __('المصروفات:') }} <strong class="text-rose-600 font-en">{{ number_format($kpis['expenses'], 2) }}</strong></span>
+                <span>{{ __('المتبقي:') }} <strong class="text-amber-700 font-en">{{ number_format($kpis['remaining'], 2) }}</strong></span>
+            </div>
+        </div>
+
+        <!-- Certificates Productivity -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-2">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-500">{{ __('الشهادات الصادرة') }}</span>
+                @if(!is_null($kpis['certificates_delta']))
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold font-en {{ $kpis['certificates_delta'] >= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700' }}">
+                        {{ $kpis['certificates_delta'] >= 0 ? '+' : '' }}{{ $kpis['certificates_delta'] }}%
+                    </span>
+                @endif
+            </div>
+            <div class="text-2xl font-black text-slate-900 font-en">
+                {{ $kpis['certificates_count'] + $kpis['training_count'] }}
+                <span class="text-xs font-bold text-slate-400">{{ __('شهادة') }}</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1 border-t border-slate-100">
+                <span>{{ __('فحص:') }} <strong class="text-[#0E4DA4] font-en">{{ $kpis['certificates_count'] }}</strong></span>
+                <span>{{ __('تدريب:') }} <strong class="text-[#006837] font-en">{{ $kpis['training_count'] }}</strong></span>
+            </div>
+        </div>
+
+        <!-- Operations & Alerts -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-2">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-500">{{ __('المهام والتنبيهات') }}</span>
+                @if($kpis['due_soon'] > 0)
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800">
+                        {{ $kpis['due_soon'] }} {{ __('تنتهي قريباً') }}
+                    </span>
+                @endif
+            </div>
+            <div class="text-2xl font-black text-slate-900 font-en">
+                {{ $kpis['tasks_count'] }}
+                <span class="text-xs font-bold text-slate-400">{{ __('مهمة فحص') }}</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1 border-t border-slate-100">
+                <span>{{ __('عروض أسعار:') }} <strong class="text-slate-800 font-en">{{ $kpis['quotations_count'] }}</strong></span>
+                <span>{{ __('طلبات معلقة:') }} <strong class="text-purple-700 font-en">{{ $kpis['pending_requests'] }}</strong></span>
             </div>
         </div>
     </div>
 
-    <!-- IsoOx-Style App Modules Grid -->
-    <div>
-        <div class="flex items-center justify-between mb-4">
-            <div>
-                <h2 class="text-xl font-black text-slate-900 flex items-center gap-2">
-                    <span class="w-2.5 h-6 bg-[#0E4DA4] rounded-full inline-block"></span>
-                    {{ __('مديولات النظام (IsoOx-Style Apps)') }}
-                </h2>
-                <p class="text-xs text-slate-500 mt-0.5">{{ __('انقر على أي مديول للبدء في إدارة وتتبع عملياته') }}</p>
+    <!-- 3. Primary Charts Row: Curves (Line/Area) + Grouped Bars -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Financial Curves Chart -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-3">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-sm font-extrabold text-slate-900">{{ __('منحنى الأداء المالي (الإيرادات والمصروفات والربح)') }}</h2>
+                    <p class="text-[11px] text-slate-500">{{ __('مقارنة التدفقات المالية عبر الفترة المحددة') }}</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-[#0E4DA4] text-[10px] font-bold font-en">Line / Area</span>
             </div>
-            <span class="text-xs font-bold text-slate-400 bg-white px-3 py-1 rounded-full border border-slate-200 shadow-sm">
-                {{ count($modules) }} {{ __('مديولات') }}
-            </span>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5">
-            @foreach($modules as $module)
-                <a href="{{ $module['active'] ? $module['route'] : 'javascript:void(0)' }}" 
-                   class="group bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-[#0E4DA4]/50 hover:-translate-y-1 transition-all duration-200 flex flex-col items-center text-center relative overflow-hidden {{ !$module['active'] ? 'opacity-70 cursor-not-allowed' : '' }}">
-                    
-                    <!-- App Icon Box with IsoOx vibe -->
-                    <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-3 shadow-sm transition-transform duration-200 group-hover:scale-110" 
-                         style="background-color: {{ $module['bg_light'] }}; color: {{ $module['color'] }};">
-                        @if($module['icon'] === 'document-check')
-                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4"/>
-                            </svg>
-                        @elseif($module['icon'] === 'academic-cap')
-                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"/>
-                            </svg>
-                        @elseif($module['icon'] === 'user-group' || $module['icon'] === 'users')
-                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
-                            </svg>
-                        @elseif($module['icon'] === 'plus-circle')
-                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                            </svg>
-                        @elseif($module['icon'] === 'shield-check')
-                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                            </svg>
-                        @else
-                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
-                            </svg>
-                        @endif
-                    </div>
-
-                    <!-- Module Title -->
-                    <h3 class="font-bold text-slate-800 text-xs sm:text-sm line-clamp-1 group-hover:text-[#0E4DA4] transition">
-                        {{ app()->getLocale() === 'en' ? ($module['name_en'] ?? __($module['name'])) : $module['name'] }}
-                    </h3>
-                    <span class="text-[11px] text-slate-400 font-en block mt-0.5">{{ app()->getLocale() === 'en' ? $module['name'] : $module['name_en'] }}</span>
-
-                    <!-- Badge / Count -->
-                    @if($module['count'] !== null)
-                        <div class="mt-2.5 px-2 py-0.5 rounded-full text-[10px] font-bold" 
-                             style="background-color: {{ $module['bg_light'] }}; color: {{ $module['color'] }};">
-                            {{ $module['count'] }} {{ $module['count_label'] }}
-                        </div>
-                    @endif
-                </a>
-            @endforeach
-        </div>
-    </div>
-
-    <!-- Quick Stats Grid -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm flex items-center justify-between">
-            <div>
-                <span class="text-xs font-bold text-slate-400 block mb-1">{{ __('شهادات التدريب الصادرة') }}</span>
-                <span class="text-2xl font-black text-[#006837]">{{ $stats['total_training_certificates'] }}</span>
-            </div>
-            <div class="w-12 h-12 rounded-xl bg-[#E8F7EC] text-[#006837] flex items-center justify-center font-bold">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"/></svg>
+            <div class="h-72 relative">
+                <canvas id="financialLineChart"></canvas>
             </div>
         </div>
 
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm flex items-center justify-between">
-            <div>
-                <span class="text-xs font-bold text-slate-400 block mb-1">{{ __('المتدربون المسجلون') }}</span>
-                <span class="text-2xl font-black text-slate-900">{{ $stats['total_trainees'] }}</span>
+        <!-- Operational Grouped Bar Chart -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-3">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-sm font-extrabold text-slate-900">{{ __('أعمدة الإنتاجية والنشاط التشغيلي') }}</h2>
+                    <p class="text-[11px] text-slate-500">{{ __('توزيع الشهادات والمهام وعروض الأسعار') }}</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-[#006837] text-[10px] font-bold font-en">Grouped Bar</span>
             </div>
-            <div class="w-12 h-12 rounded-xl bg-[#E6F2FF] text-[#0E4DA4] flex items-center justify-center font-bold">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
-            </div>
-        </div>
-
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm flex items-center justify-between">
-            <div>
-                <span class="text-xs font-bold text-slate-400 block mb-1">{{ __('شهادات فحص المعدات') }}</span>
-                <span class="text-2xl font-black text-slate-900">{{ $stats['total_certificates'] }}</span>
-            </div>
-            <div class="w-12 h-12 rounded-xl bg-[#E8F7EC] text-[#22A447] flex items-center justify-center font-bold">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
-            </div>
-        </div>
-
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm flex items-center justify-between">
-            <div>
-                <span class="text-xs font-bold text-slate-400 block mb-1">{{ __('العملاء والشركات') }}</span>
-                <span class="text-2xl font-black text-slate-900">{{ $stats['total_customers'] }}</span>
-            </div>
-            <div class="w-12 h-12 rounded-xl bg-[#E6F2FF] text-[#0E4DA4] flex items-center justify-center font-bold">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+            <div class="h-72 relative">
+                <canvas id="operationsBarChart"></canvas>
             </div>
         </div>
     </div>
 
-    <!-- Recent Training Certificates Section -->
-    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
-        <div class="p-5 border-b border-slate-100 flex items-center justify-between">
-            <div>
-                <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
-                    <span class="w-2 h-5 bg-[#006837] rounded-full inline-block"></span>
-                    {{ __('أحدث شهادات التدريب المعتمدة الصادرة') }}
-                </h3>
-                <p class="text-xs text-slate-500">{{ __('آخر شهادات الدورات التدريبية المعتمدة للمتدربين مع كود QR والـ PDF') }}</p>
+    <!-- 4. Geometric Distribution Charts Row (Doughnut + Polar Area + Horizontal Bar) -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Doughnut: Equipment Types -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-3">
+            <div class="flex items-center justify-between">
+                <h2 class="text-sm font-extrabold text-slate-900">{{ __('توزيع أنواع المعدات المفحوصة') }}</h2>
+                <span class="text-[10px] font-bold text-slate-400 font-en">Doughnut</span>
             </div>
-            <a href="{{ route('training-certificates.index') }}" class="text-xs font-bold text-[#006837] hover:underline flex items-center gap-1">
-                <span>{{ __('عرض جميع شهادات التدريب') }} ({{ $stats['total_training_certificates'] }})</span>
-                <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </a>
+            <div class="h-60 relative flex items-center justify-center">
+                <canvas id="equipmentDoughnutChart"></canvas>
+            </div>
         </div>
 
-        <div class="overflow-x-auto">
-            <table class="w-full text-right text-xs">
-                <thead class="bg-slate-50 text-slate-500 border-b border-slate-200 font-bold">
-                    <tr>
-                        <th class="p-3.5">{{ __('اسم المتدرب (Holder)') }}</th>
-                        <th class="p-3.5">{{ __('رقم المسلسل') }}</th>
-                        <th class="p-3.5">{{ __('عنوان البرنامج التدريبي') }}</th>
-                        <th class="p-3.5">{{ __('المجال') }}</th>
-                        <th class="p-3.5 text-center">{{ __('الساعات') }}</th>
-                        <th class="p-3.5">{{ __('تاريخ الشهادة') }}</th>
-                        <th class="p-3.5 text-center">{{ __('الحالة') }}</th>
-                        <th class="p-3.5 text-center">{{ __('الإجراءات') }}</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                    @forelse($recentTrainingCertificates as $tCert)
-                        <tr class="hover:bg-slate-50/80 transition">
-                            <td class="p-3.5 font-bold text-slate-900">
-                                <a href="{{ route('training-certificates.show', $tCert) }}" class="hover:text-[#006837] transition">
-                                    {{ $tCert->trainee_name }}
-                                </a>
-                            </td>
-                            <td class="p-3.5 font-bold text-[#006837] font-en">
-                                {{ $tCert->certificate_serial }}
-                            </td>
-                            <td class="p-3.5 font-semibold text-slate-800">
-                                {{ $tCert->program_title }}
-                            </td>
-                            <td class="p-3.5 text-slate-600">
-                                {{ $tCert->training_scope }}
-                            </td>
-                            <td class="p-3.5 text-center font-bold font-en text-slate-700">
-                                {{ $tCert->hours }} hrs
-                            </td>
-                            <td class="p-3.5 text-slate-600 font-en">
-                                {{ $tCert->issue_date->format('d/m/Y') }}
-                            </td>
-                            <td class="p-3.5 text-center">
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E8F7EC] text-[#22A447]">
-                                    {{ __('معتمدة') }}
-                                </span>
-                            </td>
-                            <td class="p-3.5 text-center">
-                                <div class="inline-flex items-center gap-1.5">
-                                    <a href="{{ route('training-certificates.show', $tCert) }}" 
-                                       class="p-1.5 rounded-lg bg-slate-100 hover:bg-[#E8F7EC] text-slate-700 hover:text-[#006837] transition" 
-                                       title="{{ __('معاينة') }}">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                                    </a>
-                                    <a href="{{ route('training-certificates.pdf', $tCert) }}" 
-                                       target="_blank"
-                                       class="p-1.5 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white transition" 
-                                       title="{{ __('تحميل PDF') }}">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                                    </a>
-                                </div>
-                            </td>
-                        </tr>
-                    @empty
+        <!-- Polar Area: Invoice Collection Status -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-3">
+            <div class="flex items-center justify-between">
+                <h2 class="text-sm font-extrabold text-slate-900">{{ __('حالة تحصيل الفواتير') }}</h2>
+                <span class="text-[10px] font-bold text-slate-400 font-en">Polar Area</span>
+            </div>
+            <div class="h-60 relative flex items-center justify-center">
+                <canvas id="invoicePolarChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Horizontal Bar: Field Task Statuses -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-3">
+            <div class="flex items-center justify-between">
+                <h2 class="text-sm font-extrabold text-slate-900">{{ __('حالات مهام الفحص الميداني') }}</h2>
+                <span class="text-[10px] font-bold text-slate-400 font-en">Status Bars</span>
+            </div>
+            <div class="h-60 relative flex items-center justify-center">
+                <canvas id="taskStatusBarChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Executive Summary Tables: Top Customers & Expiring Certificates -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Top 5 Customers -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+                <h2 class="text-sm font-extrabold text-slate-900">{{ __('أعلى 5 عملاء خلال الفترة') }}</h2>
+                <a href="{{ route('customers.index') }}" class="text-xs font-bold text-[#0E4DA4] hover:underline">{{ __('عرض العملاء') }}</a>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-xs text-right">
+                    <thead class="bg-slate-50 text-slate-500 font-bold border-b border-slate-100">
                         <tr>
-                            <td colspan="8" class="p-6 text-center text-slate-400">
-                                {{ __('لا توجد شهادات تدريب مسجلة بعد.') }}
-                            </td>
+                            <th class="px-4 py-2.5">{{ __('العميل') }}</th>
+                            <th class="px-4 py-2.5 text-center">{{ __('الشهادات') }}</th>
+                            <th class="px-4 py-2.5 text-center">{{ __('الفواتير') }}</th>
+                            <th class="px-4 py-2.5 text-left">{{ __('الإجمالي') }}</th>
                         </tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <!-- Recent Inspection Certificates Table -->
-    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
-        <div class="p-5 border-b border-slate-100 flex items-center justify-between">
-            <div>
-                <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
-                    <span class="w-2 h-5 bg-[#0E4DA4] rounded-full inline-block"></span>
-                    {{ __('أحدث تقارير وشهادات الفحص الشامل') }}
-                </h3>
-                <p class="text-xs text-slate-500">{{ __('آخر تقارير الفحص الصادرة للمعدات') }}</p>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        @forelse($topCustomers as $tc)
+                            <tr class="hover:bg-slate-50/70">
+                                <td class="px-4 py-2.5 font-bold text-slate-800">
+                                    @if($tc['id'])
+                                        <a href="{{ route('customers.show', $tc['id']) }}" class="hover:text-[#0E4DA4]">{{ $tc['name'] }}</a>
+                                    @else
+                                        {{ $tc['name'] }}
+                                    @endif
+                                </td>
+                                <td class="px-4 py-2.5 text-center font-en font-bold text-[#0E4DA4]">{{ $tc['certificates_count'] }}</td>
+                                <td class="px-4 py-2.5 text-center font-en text-slate-600">{{ $tc['invoices_count'] }}</td>
+                                <td class="px-4 py-2.5 text-left font-en font-extrabold text-[#006837]">{{ number_format($tc['total_amount'], 2) }} {{ $currency }}</td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="4" class="px-4 py-8 text-center text-slate-400">{{ __('لا توجد بيانات مالية في هذه الفترة') }}</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
             </div>
-            <a href="{{ route('certificates.index') }}" class="text-xs font-bold text-[#0E4DA4] hover:underline flex items-center gap-1">
-                <span>{{ __('عرض جميع شهادات الفحص') }} ({{ $stats['total_certificates'] }})</span>
-                <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </a>
         </div>
 
-        <div class="overflow-x-auto">
-            <table class="w-full text-right text-xs">
-                <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
-                    <tr>
-                        <th class="p-3.5 font-bold">{{ __('رقم الشهادة') }}</th>
-                        <th class="p-3.5 font-bold">{{ __('اسم العميل') }}</th>
-                        <th class="p-3.5 font-bold">{{ __('وصف المعدة') }}</th>
-                        <th class="p-3.5 font-bold">{{ __('الحمل الآمن (SWL)') }}</th>
-                        <th class="p-3.5 font-bold">{{ __('تاريخ الفحص') }}</th>
-                        <th class="p-3.5 font-bold">{{ __('تاريخ الاستحقاق') }}</th>
-                        <th class="p-3.5 font-bold">{{ __('الحالة') }}</th>
-                        <th class="p-3.5 font-bold text-center">{{ __('الإجراءات') }}</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                    @forelse($recentCertificates as $cert)
-                        <tr class="hover:bg-slate-50/80 transition">
-                            <td class="p-3.5 font-bold text-[#0E4DA4] font-en">
-                                <a href="{{ route('certificates.show', $cert) }}" class="hover:underline">
-                                    {{ $cert->certificate_number }}
-                                </a>
-                            </td>
-                            <td class="p-3.5 font-semibold text-slate-900">
-                                {{ $cert->customer?->name }}
-                            </td>
-                            <td class="p-3.5 text-slate-700">
-                                {{ $cert->equipment_description }}
-                            </td>
-                            <td class="p-3.5 font-bold text-slate-900 font-en">
-                                {{ $cert->swl }}
-                            </td>
-                            <td class="p-3.5 text-slate-600 font-en">
-                                {{ $cert->thorough_examination_date->format('Y-m-d') }}
-                            </td>
-                            <td class="p-3.5 text-slate-600 font-en">
-                                {{ $cert->next_examination_due_date->format('Y-m-d') }}
-                            </td>
-                            <td class="p-3.5">
-                                @if($cert->is_safe_to_operate)
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#E8F7EC] text-[#22A447]">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-[#22A447]"></span>
-                                        {{ __('آمنة للتشغيل') }}
-                                    </span>
-                                @else
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-50 text-red-700">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-                                        {{ __('غير آمنة') }}
-                                    </span>
-                                @endif
-                            </td>
-                            <td class="p-3.5 text-center">
-                                <div class="inline-flex items-center gap-2">
-                                    <a href="{{ route('certificates.show', $cert) }}" 
-                                       class="p-1.5 rounded-lg bg-slate-100 hover:bg-[#E6F2FF] text-slate-700 hover:text-[#0E4DA4] transition" 
-                                       title="{{ __('معاينة الشهادة والـ QR') }}">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                                    </a>
-                                    <a href="{{ route('certificates.pdf', $cert) }}" 
-                                       target="_blank"
-                                       class="p-1.5 rounded-lg bg-[#E8F7EC] hover:bg-[#22A447] text-[#22A447] hover:text-white transition" 
-                                       title="{{ __('تحميل PDF رسمي') }}">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                                    </a>
-                                </div>
-                            </td>
-                        </tr>
-                    @empty
+        <!-- Expiring Soon Certificates -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+                <h2 class="text-sm font-extrabold text-slate-900">{{ __('شهادات تنتهي صلاحيتها خلال 30 يوماً') }}</h2>
+                <a href="{{ route('certificates.index') }}" class="text-xs font-bold text-[#0E4DA4] hover:underline">{{ __('سجل الشهادات') }}</a>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-xs text-right">
+                    <thead class="bg-slate-50 text-slate-500 font-bold border-b border-slate-100">
                         <tr>
-                            <td colspan="8" class="p-8 text-center text-slate-400">
-                                {{ __('لا توجد شهادات مسجلة حتى الآن.') }}
-                            </td>
+                            <th class="px-4 py-2.5">{{ __('رقم الشهادة') }}</th>
+                            <th class="px-4 py-2.5">{{ __('العميل') }}</th>
+                            <th class="px-4 py-2.5 text-center">{{ __('تاريخ الانتهاء') }}</th>
+                            <th class="px-4 py-2.5 text-left">{{ __('إجراء') }}</th>
                         </tr>
-                    @endforelse
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        @forelse($expiringCertificates as $expCert)
+                            <tr class="hover:bg-amber-50/40">
+                                <td class="px-4 py-2.5 font-mono font-bold text-[#0E4DA4]">
+                                    <a href="{{ route('certificates.show', $expCert) }}" class="hover:underline">{{ $expCert->certificate_number }}</a>
+                                </td>
+                                <td class="px-4 py-2.5 text-slate-700 font-semibold">{{ $expCert->customer?->name ?? '—' }}</td>
+                                <td class="px-4 py-2.5 text-center font-en font-bold text-amber-700">{{ $expCert->next_examination_due_date?->format('Y-m-d') }}</td>
+                                <td class="px-4 py-2.5 text-left">
+                                    <a href="{{ route('certificates.create', ['renew_from' => $expCert->id]) }}"
+                                       class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-[10px] transition">
+                                        {{ __('تجديد') }}
+                                    </a>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="4" class="px-4 py-8 text-center text-slate-400">{{ __('لا توجد شهادات قريبة من الانتهاء حالياً') }}</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const payload = @json($chartPayload);
+    if (typeof window.Chart === 'undefined') {
+        return;
+    }
+
+    Chart.defaults.font.family = "'Cairo', 'Poppins', sans-serif";
+    Chart.defaults.color = '#475569';
+
+    // 1. Financial Line / Area Chart
+    const finCtx = document.getElementById('financialLineChart');
+    if (finCtx) {
+        new Chart(finCtx, {
+            type: 'line',
+            data: {
+                labels: payload.labels,
+                datasets: [
+                    {
+                        label: payload.i18n.revenue,
+                        data: payload.financial.revenues,
+                        borderColor: '#0E4DA4',
+                        backgroundColor: 'rgba(14, 77, 164, 0.12)',
+                        borderWidth: 2.5,
+                        tension: 0.35,
+                        fill: true,
+                        pointRadius: 3,
+                    },
+                    {
+                        label: payload.i18n.expenses,
+                        data: payload.financial.expenses,
+                        borderColor: '#E11D48',
+                        backgroundColor: 'rgba(225, 29, 72, 0.08)',
+                        borderWidth: 2,
+                        tension: 0.35,
+                        fill: true,
+                        pointRadius: 3,
+                    },
+                    {
+                        label: payload.i18n.profit,
+                        data: payload.financial.profits,
+                        borderColor: '#006837',
+                        backgroundColor: 'rgba(0, 104, 55, 0.10)',
+                        borderWidth: 2.5,
+                        tension: 0.35,
+                        fill: false,
+                        borderDash: [5, 4],
+                        pointRadius: 3,
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11, weight: 'bold' } } } },
+                scales: {
+                    y: { beginAtZero: true, grid: { color: '#F1F5F9' } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+    }
+
+    // 2. Operational Grouped Bar Chart
+    const opCtx = document.getElementById('operationsBarChart');
+    if (opCtx) {
+        new Chart(opCtx, {
+            type: 'bar',
+            data: {
+                labels: payload.labels,
+                datasets: [
+                    { label: payload.i18n.certificates, data: payload.operations.certificates, backgroundColor: '#0E4DA4', borderRadius: 6 },
+                    { label: payload.i18n.training, data: payload.operations.training, backgroundColor: '#006837', borderRadius: 6 },
+                    { label: payload.i18n.tasks, data: payload.operations.tasks, backgroundColor: '#F59E0B', borderRadius: 6 },
+                    { label: payload.i18n.quotations, data: payload.operations.quotations, backgroundColor: '#7C3AED', borderRadius: 6 }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11, weight: 'bold' } } } },
+                scales: {
+                    y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#F1F5F9' } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+    }
+
+    // 3. Equipment Doughnut Chart
+    const eqCtx = document.getElementById('equipmentDoughnutChart');
+    if (eqCtx) {
+        new Chart(eqCtx, {
+            type: 'doughnut',
+            data: {
+                labels: payload.equipment.labels,
+                datasets: [{
+                    data: payload.equipment.data,
+                    backgroundColor: ['#0E4DA4', '#006837', '#F59E0B'],
+                    borderWidth: 2,
+                    borderColor: '#FFFFFF'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '62%',
+                plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11, weight: 'bold' } } } }
+            }
+        });
+    }
+
+    // 4. Invoice Collection Polar Area Chart
+    const invCtx = document.getElementById('invoicePolarChart');
+    if (invCtx) {
+        new Chart(invCtx, {
+            type: 'polarArea',
+            data: {
+                labels: payload.invoiceStatus.labels,
+                datasets: [{
+                    data: payload.invoiceStatus.data,
+                    backgroundColor: ['rgba(0, 104, 55, 0.78)', 'rgba(245, 158, 11, 0.78)', 'rgba(225, 29, 72, 0.78)'],
+                    borderWidth: 1.5,
+                    borderColor: '#FFFFFF'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11, weight: 'bold' } } } }
+            }
+        });
+    }
+
+    // 5. Task Status Horizontal Bar Chart
+    const taskCtx = document.getElementById('taskStatusBarChart');
+    if (taskCtx) {
+        new Chart(taskCtx, {
+            type: 'bar',
+            data: {
+                labels: payload.taskStatus.labels,
+                datasets: [{
+                    data: payload.taskStatus.data,
+                    backgroundColor: ['#3B82F6', '#F59E0B', '#10B981', '#7C3AED'],
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#F1F5F9' } },
+                    y: { grid: { display: false } }
+                }
+            }
+        });
+    }
+});
+</script>
 @endsection

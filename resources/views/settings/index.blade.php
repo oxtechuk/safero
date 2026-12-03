@@ -436,6 +436,15 @@
                                         <option value="AED" {{ setting('app_currency') === 'AED' ? 'selected' : '' }}>{{ __('AED - درهم إماراتي') }}</option>
                                     </select>
                                 </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('ضريبة القيمة المضافة الافتراضية (%)') }}</label>
+                                    <input type="number" step="0.01" min="0" max="100"
+                                           name="default_tax_rate"
+                                           value="{{ setting('default_tax_rate', 0) }}"
+                                           placeholder="14"
+                                           class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono font-bold focus:border-[#714B67] outline-none bg-white" dir="ltr">
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -677,6 +686,42 @@
                                     <p class="text-[11px] text-slate-500">
                                         تستخدم تلقائياً كخلفية لورقة الشهادة عند العرض والطباعة وتصدير PDF المعتمد.
                                     </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3b. Training Certificate Background (Landscape A4) -->
+                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3 md:col-span-2">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs font-bold text-slate-900 block">{{ __('خلفية شهادات التدريب المعتمدة (Training Certificate Background)') }}</span>
+                                    <span class="text-[11px] text-slate-500">{{ __('الصورة الخلفية لشهادات التدريب بنسبة أبعاد A4 أفقي (Landscape).') }}</span>
+                                </div>
+                                <span class="text-[10px] bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded font-mono font-bold">A4 Landscape</span>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row items-center gap-4 pt-1">
+                                <div class="w-36 h-24 rounded-lg bg-white border border-slate-300 p-1 flex items-center justify-center shrink-0 shadow-sm overflow-hidden">
+                                    @if(setting('training_bg_path'))
+                                        <img src="{{ asset(setting('training_bg_path')) }}" alt="Training Certificate BG" class="w-full h-full object-cover rounded">
+                                    @else
+                                        <span class="text-[10px] text-slate-400 font-semibold text-center px-2">{{ __('التصميم الافتراضي') }}</span>
+                                    @endif
+                                </div>
+                                <div class="flex-1 space-y-2">
+                                    <input type="file"
+                                           name="training_bg_file"
+                                           accept="image/jpeg,image/png,image/webp"
+                                           class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-bold file:bg-[#006837] file:text-white hover:file:bg-[#00502a] cursor-pointer">
+                                    <p class="text-[11px] text-slate-500">
+                                        {{ __('تُستخدم تلقائياً كخلفية لشهادات التدريب عند المعاينة والطباعة وتصدير PDF.') }}
+                                    </p>
+                                    @if(setting('training_bg_path'))
+                                        <label class="inline-flex items-center gap-1.5 text-[11px] text-red-600 font-semibold cursor-pointer">
+                                            <input type="checkbox" name="remove_training_bg" value="1" class="rounded border-slate-300 text-red-600">
+                                            <span>{{ __('إزالة الخلفية المخصصة والعودة للافتراضي') }}</span>
+                                        </label>
+                                    @endif
                                 </div>
                             </div>
                         </div>

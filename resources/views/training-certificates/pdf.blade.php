@@ -266,30 +266,35 @@
 </head>
 <body>
 
-    <!-- SVG Ribbons Simulation for DomPDF -->
-    <!-- Top Right Corner -->
-    <div class="corner-top-right">
-        <svg viewBox="0 0 200 130" width="260" height="160">
-            <path d="M 40 0 C 110 20, 140 60, 200 50 L 200 0 Z" fill="#FBB03B"/>
-            <path d="M 80 0 C 130 25, 150 70, 200 80 L 200 0 Z" fill="#006837"/>
-        </svg>
-    </div>
+    @if(!empty($trainingBgDataUri))
+        <img src="{{ $trainingBgDataUri }}" alt="Training Certificate Background"
+             style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;">
+    @else
+        <!-- SVG Ribbons Simulation for DomPDF -->
+        <!-- Top Right Corner -->
+        <div class="corner-top-right">
+            <svg viewBox="0 0 200 130" width="260" height="160">
+                <path d="M 40 0 C 110 20, 140 60, 200 50 L 200 0 Z" fill="#FBB03B"/>
+                <path d="M 80 0 C 130 25, 150 70, 200 80 L 200 0 Z" fill="#006837"/>
+            </svg>
+        </div>
 
-    <!-- Bottom Left Corner -->
-    <div class="corner-bottom-left">
-        <svg viewBox="0 0 220 150" width="280" height="180">
-            <path d="M 0 50 C 50 90, 120 110, 220 150 L 0 150 Z" fill="#FBB03B"/>
-            <path d="M 0 80 C 50 110, 110 125, 170 150 L 0 150 Z" fill="#006837"/>
-        </svg>
-    </div>
+        <!-- Bottom Left Corner -->
+        <div class="corner-bottom-left">
+            <svg viewBox="0 0 220 150" width="280" height="180">
+                <path d="M 0 50 C 50 90, 120 110, 220 150 L 0 150 Z" fill="#FBB03B"/>
+                <path d="M 0 80 C 50 110, 110 125, 170 150 L 0 150 Z" fill="#006837"/>
+            </svg>
+        </div>
 
-    <!-- Bottom Right Corner -->
-    <div class="corner-bottom-right">
-        <svg viewBox="0 0 200 100" width="250" height="120">
-            <path d="M 0 100 C 60 70, 120 90, 200 70 L 200 100 Z" fill="#006837"/>
-            <path d="M 30 100 C 90 80, 140 95, 200 85 L 200 100 Z" fill="#FBB03B"/>
-        </svg>
-    </div>
+        <!-- Bottom Right Corner -->
+        <div class="corner-bottom-right">
+            <svg viewBox="0 0 200 100" width="250" height="120">
+                <path d="M 0 100 C 60 70, 120 90, 200 70 L 200 100 Z" fill="#006837"/>
+                <path d="M 30 100 C 90 80, 140 95, 200 85 L 200 100 Z" fill="#FBB03B"/>
+            </svg>
+        </div>
+    @endif
 
     <div class="content">
 
