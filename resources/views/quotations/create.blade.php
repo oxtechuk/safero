@@ -94,7 +94,7 @@
                     <label for="valid_until" class="block font-bold text-slate-700 mb-1">
                         {{ __('صلاحية العرض حتى') }} <span class="text-red-500">*</span>
                     </label>
-                    <input type="date" name="valid_until" id="valid_until" value="{{ old('valid_until', date('Y-m-d', strtotime('+30 days'))) }}" required class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono focus:border-[#0E4DA4] outline-none">
+                    <input type="date" name="valid_until" id="valid_until" value="{{ old('valid_until', date('Y-m-d', strtotime('+' . max(1, (int) setting('quotation_validity_days', 30)) . ' days'))) }}" required class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono focus:border-[#0E4DA4] outline-none">
                 </div>
 
                 <!-- Currency -->
@@ -127,7 +127,7 @@
                     <label for="payment_terms" class="block font-bold text-slate-700 mb-1">
                         {{ __('شروط الدفع') }}
                     </label>
-                    <input type="text" name="payment_terms" id="payment_terms" value="{{ old('payment_terms', 'سداد 50% مقدم و 50% عند تسليم الشهادات') }}" placeholder="{{ __('مثال: نقدا عند تقديم الفاتورة') }}" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:border-[#0E4DA4] outline-none">
+                    <input type="text" name="payment_terms" id="payment_terms" value="{{ old('payment_terms', setting('quotation_default_payment_terms', 'سداد 50% مقدم و 50% عند تسليم الشهادات')) }}" placeholder="{{ __('مثال: نقدا عند تقديم الفاتورة') }}" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:border-[#0E4DA4] outline-none">
                 </div>
             </div>
         </div>
@@ -206,9 +206,7 @@
 
                     <div>
                         <label for="terms_conditions" class="block font-bold text-slate-700 mb-1">{{ __('الشروط والأحكام العامة') }}</label>
-                        <textarea name="terms_conditions" id="terms_conditions" rows="3" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:border-[#0E4DA4] outline-none">1. الأسعار سارية لمدة 30 يوما من تاريخه.
-2. تلتزم الشركة بتقديم أوزان المعايرة المعتمدة وسائقين مرخصين أثناء الاختبارات.
-3. تسلم الشهادات خلال 48 ساعة من تاريخ إتمام الفحص واعتماده.</textarea>
+                        <textarea name="terms_conditions" id="terms_conditions" rows="3" class="w-full px-3 py-2 rounded-lg border border-slate-300 focus:border-[#0E4DA4] outline-none">{{ old('terms_conditions', setting('quotation_default_terms', "1. الأسعار سارية لمدة 30 يوما من تاريخه.\n2. تلتزم الشركة بتقديم أوزان المعايرة المعتمدة وسائقين مرخصين أثناء الاختبارات.\n3. تسلم الشهادات خلال 48 ساعة من تاريخ إتمام الفحص واعتماده.")) }}</textarea>
                     </div>
                 </div>
 
@@ -261,10 +259,10 @@
 <script>
 function quotationForm() {
     return {
-        currency: 'EGP',
+        currency: @js(old('currency', setting('app_currency', 'EGP'))),
         discountType: 'fixed',
         discountValue: 0,
-        taxRate: 0,
+        taxRate: {{ (float) old('tax_rate', setting('default_tax_rate', 0)) }},
         templates: @json($templates ?? []),
         items: [
             { template_id: '', item_name: '', description: '', equipment_type: '', quantity: 1, unit_price: 0 }

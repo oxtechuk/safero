@@ -406,7 +406,7 @@
                     </label>
                     <textarea name="accreditation_text" 
                               rows="2"
-                              class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#0E4DA4] outline-none text-xs">{{ old('accreditation_text', "Safero services & consultation is accredited by\nMinistry of Industry\nEgyptian organization for standardization & quality\nNational quality Institute NQIT 347/686") }}</textarea>
+                              class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#0E4DA4] outline-none text-xs">{{ old('accreditation_text', "Safero Services & Consultations is Accredited by\nMinistry of Industry • Egyptian Organization for Standardization & Quality (EOS)\nNational Quality Institute — NQIT 347/686") }}</textarea>
                 </div>
             </div>
         </div>

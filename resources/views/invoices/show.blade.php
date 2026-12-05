@@ -58,6 +58,13 @@
                 </a>
 
                 @if(auth()->user()?->isAdmin())
+                    <a href="{{ route('settings.index', ['tab' => 'billing']) }}" 
+                       class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition flex items-center gap-1.5"
+                       title="{{ __('ضبط بيانات الحساب البنكي وشروط الفاتورة') }}">
+                        <img src="{{ asset('branding/IsoOx-icons/account.svg') }}" class="w-3.5 h-3.5 object-contain" alt="Billing Settings">
+                        <span>{{ __('إعدادات البنك والفاتورة') }}</span>
+                    </a>
+
                     <form action="{{ route('invoices.destroy', $invoice) }}" method="POST" class="inline" onsubmit="return confirm('{{ __('هل أنت متأكد من حذف هذه الفاتورة نهائياً؟') }}');">
                         @csrf
                         @method('DELETE')
@@ -238,27 +245,61 @@
                     <div class="col-span-7 space-y-2.5 text-[11px]">
                         
                         <!-- Amount in Words -->
-                        <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-                            <span class="text-[10px] font-bold text-slate-400 block">{{ __('المبلغ بالحروف (Amount in Words):') }}</span>
-                            <span class="font-bold text-slate-900">{{ \App\Helpers\Tafqeet::inArabic($invoice->total_amount) }}</span>
-                        </div>
+                        @if(setting('show_tafqeet_on_invoice', true))
+                            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                                <span class="text-[10px] font-bold text-slate-400 block">{{ __('المبلغ بالحروف (Amount in Words):') }}</span>
+                                <span class="font-bold text-slate-900">{{ \App\Helpers\Tafqeet::inArabic($invoice->total_amount, setting('app_currency', 'EGP')) }}</span>
+                            </div>
+                        @endif
 
                         <!-- Bank Details -->
-                        <div class="p-2.5 rounded-lg border border-slate-200 space-y-1">
-                            <div class="font-bold text-slate-800 text-[10.5px]">{{ __('بيانات التحويل البنكي (Bank Details):') }}</div>
-                            <div class="grid grid-cols-2 gap-x-3 gap-y-0.5 text-[10px] text-slate-600 font-mono">
-                                <div>{{ __('البنك:') }} <strong class="text-slate-800">{{ setting('bank_name', 'البنك الأهلي المصري (NBE)') }}</strong></div>
-                                <div>SWIFT: <strong class="text-slate-800">{{ setting('bank_swift', 'NBEGEGCX') }}</strong></div>
-                                <div class="col-span-2">IBAN: <strong class="text-slate-900">{{ setting('bank_iban', 'EG940003000000000123456789001') }}</strong></div>
+                        @php
+                            $bankName = setting('bank_name', 'البنك الأهلي المصري (NBE)');
+                            $bankBranch = setting('bank_branch');
+                            $bankAccountName = setting('bank_account_name');
+                            $bankAccountNumber = setting('bank_account_number');
+                            $bankSwift = setting('bank_swift', 'NBEGEGCX');
+                            $bankIban = setting('bank_iban', 'EG940003000000000123456789001');
+                            $instapayAddress = setting('instapay_address');
+                            $hasAnyBankField = filled($bankName) || filled($bankBranch) || filled($bankAccountName) || filled($bankAccountNumber) || filled($bankSwift) || filled($bankIban) || filled($instapayAddress);
+                        @endphp
+                        @if(setting('show_bank_details_on_invoice', true) && $hasAnyBankField)
+                            <div class="p-2.5 rounded-lg border border-slate-200 space-y-1">
+                                <div class="font-bold text-slate-800 text-[10.5px]">{{ __('بيانات التحويل البنكي (Bank Details):') }}</div>
+                                <div class="grid grid-cols-2 gap-x-3 gap-y-0.5 text-[10px] text-slate-600 font-mono">
+                                    @if(filled($bankName))
+                                        <div class="{{ filled($bankSwift) ? '' : 'col-span-2' }}">
+                                            {{ __('البنك:') }} <strong class="text-slate-800">{{ $bankName }}</strong>
+                                            @if(filled($bankBranch))
+                                                <span class="text-slate-500">- {{ $bankBranch }}</span>
+                                            @endif
+                                        </div>
+                                    @endif
+                                    @if(filled($bankSwift))
+                                        <div>SWIFT: <strong class="text-slate-800" dir="ltr">{{ $bankSwift }}</strong></div>
+                                    @endif
+                                    @if(filled($bankAccountName))
+                                        <div class="col-span-2">{{ __('المستفيد:') }} <strong class="text-slate-800">{{ $bankAccountName }}</strong></div>
+                                    @endif
+                                    @if(filled($bankAccountNumber))
+                                        <div class="col-span-2">{{ __('رقم الحساب:') }} <strong class="text-slate-900" dir="ltr">{{ $bankAccountNumber }}</strong></div>
+                                    @endif
+                                    @if(filled($bankIban))
+                                        <div class="col-span-2">IBAN: <strong class="text-slate-900" dir="ltr">{{ $bankIban }}</strong></div>
+                                    @endif
+                                    @if(filled($instapayAddress))
+                                        <div class="col-span-2">InstaPay: <strong class="text-slate-900" dir="ltr">{{ $instapayAddress }}</strong></div>
+                                    @endif
+                                </div>
                             </div>
-                        </div>
+                        @endif
 
                         <!-- Notes & Terms -->
                         <div class="text-[10.5px] text-slate-500 leading-relaxed pt-0.5">
                             @if($invoice->notes)
                                 <p class="text-slate-700 font-semibold">{{ $invoice->notes }}</p>
                             @endif
-                            <p>{{ $invoice->terms ?: __('تعتبر شهادات الفحص سارية فور استيفاء شروط السداد والاعتماد الفني.') }}</p>
+                            <p>{{ $invoice->terms ?: setting('invoice_default_terms', __('تعتبر شهادات الفحص سارية فور استيفاء شروط السداد والاعتماد الفني.')) }}</p>
                         </div>
                     </div>
 
@@ -331,16 +372,18 @@
                     </div>
 
                     <div class="flex flex-col items-center justify-end min-h-[76px] relative">
-                        <div class="flex items-center justify-center gap-3 mb-1">
-                            <img src="{{ asset(ltrim(setting('stamp_path', '/branding/stamp.svg'), '/')) }}" 
-                                 alt="{{ __('الختم الرسمي') }}" 
-                                 class="h-16 w-16 object-contain opacity-90">
-                            <img src="{{ asset(ltrim(setting('director_signature_path', '/branding/director_signature.svg'), '/')) }}" 
-                                 alt="{{ __('التوقيع المعتمد') }}" 
-                                 class="h-10 w-auto object-contain opacity-90">
-                        </div>
+                        @if(setting('show_stamp_on_invoice', true))
+                            <div class="flex items-center justify-center gap-3 mb-1">
+                                <img src="{{ asset(ltrim(setting('stamp_path', '/branding/stamp.svg'), '/')) }}" 
+                                     alt="{{ __('الختم الرسمي') }}" 
+                                     class="h-16 w-16 object-contain opacity-90">
+                                <img src="{{ asset(ltrim(setting('director_signature_path', '/branding/director_signature.svg'), '/')) }}" 
+                                     alt="{{ __('التوقيع المعتمد') }}" 
+                                     class="h-10 w-auto object-contain opacity-90">
+                            </div>
+                        @endif
                         <div class="w-44 border-b border-dashed border-slate-300 mb-1"></div>
-                        <span class="text-[10.5px] font-bold text-slate-700">{{ __('إدارة الحسابات والختم الرسمي المعتمد') }}</span>
+                        <span class="text-[10.5px] font-bold text-slate-700">{{ setting('invoice_signatory_title', __('إدارة الحسابات والختم الرسمي المعتمد')) }}</span>
                     </div>
                 </div>
             </div>

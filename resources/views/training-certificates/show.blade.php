@@ -125,176 +125,296 @@
         </div>
     </div>
 
-    <!-- Official Certificate Canvas Preview (Matching User's Uploaded Certificate Design) -->
-    <div class="bg-white rounded-3xl border border-slate-300 shadow-xl overflow-hidden p-6 sm:p-12 relative max-w-5xl mx-auto" dir="ltr" style="min-height: 640px;">
+    @php
+        $certLogoPath = ltrim((string) setting('logo_path', 'branding/safero_logo.jpg'), '/\\');
+        $certStampPath = ltrim((string) setting('stamp_path', 'branding/stamp.svg'), '/\\');
+        $hasStampFile = $certStampPath !== '' && file_exists(public_path($certStampPath));
+
+        $rawEngSign = ltrim((string) setting('engineer_signature_path', ''), '/\\');
+        $isDefaultFathySvg = $rawEngSign === '' || str_ends_with(strtolower($rawEngSign), 'eng_signature.svg');
+        $showEngSignImg = $rawEngSign !== ''
+            && file_exists(public_path($rawEngSign))
+            && (! $isDefaultFathySvg || stripos((string) $trainingCertificate->instructor_name, 'fathy') !== false);
+    @endphp
+
+    <style>
+        .tc-sheet {
+            position: relative;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 20px;
+            box-shadow: 0 18px 40px -15px rgba(15, 23, 42, 0.14);
+            overflow: hidden;
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 34px 72px 28px 72px;
+            color: #0f172a;
+        }
+        .tc-inner-frame {
+            position: absolute;
+            inset: 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .tc-title {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: clamp(34px, 5vw, 54px);
+            font-weight: 900;
+            color: #006837;
+            letter-spacing: 0.16em;
+            line-height: 1.05;
+            text-transform: uppercase;
+            margin: 4px 0 8px 0;
+        }
+        .tc-subtitle-line {
+            display: inline-block;
+            width: 68px;
+            height: 2px;
+            background-color: #006837;
+            vertical-align: middle;
+        }
+        .tc-trainee-box {
+            max-width: 680px;
+            margin: 6px auto 16px auto;
+            padding-bottom: 8px;
+            border-bottom: 2.5px solid #0f172a;
+        }
+        .tc-trainee-name {
+            font-size: clamp(24px, 3.4vw, 38px);
+            font-weight: 900;
+            color: #0f172a;
+            letter-spacing: 0.02em;
+            line-height: 1.2;
+            margin: 0;
+        }
+        .tc-course-title {
+            font-size: clamp(20px, 2.8vw, 32px);
+            font-weight: 900;
+            color: #006837;
+            line-height: 1.25;
+            margin: 6px 0 14px 0;
+        }
+        .tc-dates-pill {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 7px 24px;
+            font-size: 14.5px;
+            color: #1e293b;
+        }
+        .tc-bottom-grid {
+            width: 88%;
+            margin: 22px auto 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            align-items: end;
+            gap: 16px;
+        }
+        .tc-sign-rule {
+            width: 190px;
+            max-width: 100%;
+            margin: 0 auto;
+            border-top: 1.5px solid #1e293b;
+            padding-top: 6px;
+            text-align: center;
+        }
+        .tc-accreditation {
+            width: 72%;
+            margin: 16px auto 0 auto;
+            padding-top: 10px;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            font-size: 11px;
+            color: #475569;
+            line-height: 1.45;
+        }
+        @media (max-width: 768px) {
+            .tc-sheet {
+                padding: 24px 20px;
+            }
+            .tc-bottom-grid {
+                width: 100%;
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .tc-accreditation {
+                width: 100%;
+            }
+        }
+    </style>
+
+    <!-- Official Certificate Canvas Preview -->
+    <div class="tc-sheet" dir="ltr">
         
         @if(setting('training_bg_path'))
             <img src="{{ asset(setting('training_bg_path')) }}" alt="Training Certificate Background"
                  class="absolute inset-0 w-full h-full object-fill pointer-events-none z-0">
         @else
+            <div class="tc-inner-frame"></div>
+
             <!-- Background Shield Watermark Pattern -->
             <div class="absolute inset-0 opacity-[0.035] pointer-events-none flex items-center justify-center">
-                <svg class="w-[450px] h-[450px]" viewBox="0 0 24 24" fill="#006837">
+                <svg class="w-[440px] h-[440px]" viewBox="0 0 24 24" fill="#006837">
                     <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 2.18l7 3.12v4.7c0 4.54-3.14 8.78-7 9.87-3.86-1.09-7-5.33-7-9.87V6.3l7-3.12z"/>
+                </svg>
+            </div>
+
+            <!-- Decorative Green/Gold Top Right Wave Accent -->
+            <div class="absolute -top-1 -right-1 w-60 h-40 pointer-events-none overflow-hidden z-0">
+                <svg viewBox="0 0 200 150" class="w-full h-full" preserveAspectRatio="none">
+                    <path d="M 50 0 C 120 20, 150 70, 200 60 L 200 0 Z" fill="#FBB03B" opacity="0.9"/>
+                    <path d="M 90 0 C 140 30, 160 80, 200 90 L 200 0 Z" fill="#006837"/>
+                </svg>
+            </div>
+
+            <!-- Decorative Green/Gold Bottom Left Wave Accent -->
+            <div class="absolute -bottom-1 -left-1 w-60 h-40 pointer-events-none overflow-hidden z-0">
+                <svg viewBox="0 0 220 160" class="w-full h-full" preserveAspectRatio="none">
+                    <path d="M 0 60 C 50 110, 130 120, 220 160 L 0 160 Z" fill="#FBB03B" opacity="0.85"/>
+                    <path d="M 0 90 C 60 120, 120 135, 180 160 L 0 160 Z" fill="#006837"/>
+                </svg>
+            </div>
+
+            <!-- Decorative Bottom Right Wave Accent -->
+            <div class="absolute -bottom-1 -right-1 w-56 h-32 pointer-events-none overflow-hidden z-0">
+                <svg viewBox="0 0 200 120" class="w-full h-full" preserveAspectRatio="none">
+                    <path d="M 0 120 C 70 80, 130 110, 200 90 L 200 120 Z" fill="#006837"/>
+                    <path d="M 40 120 C 100 95, 150 115, 200 105 L 200 120 Z" fill="#FBB03B"/>
                 </svg>
             </div>
         @endif
 
-        <!-- Decorative Green/Gold Top Right Wave Accent -->
-        <div class="absolute -top-1 -right-1 w-64 h-48 pointer-events-none overflow-hidden">
-            <svg viewBox="0 0 200 150" class="w-full h-full" preserveAspectRatio="none">
-                <path d="M 50 0 C 120 20, 150 70, 200 60 L 200 0 Z" fill="#FBB03B" opacity="0.9"/>
-                <path d="M 90 0 C 140 30, 160 80, 200 90 L 200 0 Z" fill="#006837"/>
-            </svg>
-        </div>
-
-        <!-- Decorative Green/Gold Bottom Left Wave Accent -->
-        <div class="absolute -bottom-1 -left-1 w-72 h-52 pointer-events-none overflow-hidden">
-            <svg viewBox="0 0 220 160" class="w-full h-full" preserveAspectRatio="none">
-                <path d="M 0 60 C 50 110, 130 120, 220 160 L 0 160 Z" fill="#FBB03B" opacity="0.85"/>
-                <path d="M 0 90 C 60 120, 120 135, 180 160 L 0 160 Z" fill="#006837"/>
-            </svg>
-        </div>
-
-        <!-- Decorative Bottom Right Wave Accent -->
-        <div class="absolute -bottom-1 -right-1 w-64 h-36 pointer-events-none overflow-hidden">
-            <svg viewBox="0 0 200 120" class="w-full h-full" preserveAspectRatio="none">
-                <path d="M 0 120 C 70 80, 130 110, 200 90 L 200 120 Z" fill="#006837"/>
-                <path d="M 40 120 C 100 95, 150 115, 200 105 L 200 120 Z" fill="#FBB03B"/>
-            </svg>
-        </div>
-
         <!-- Content Container -->
         <div class="relative z-10">
 
-            <!-- Top Header: Logo -->
+            <!-- Top Header: Official Logo Only (No Repeated Company Text) -->
             <div class="flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <img src="{{ asset('branding/safero_logo.jpg') }}" alt="Safero Logo" class="h-16 w-auto object-contain">
-                    <div>
-                        <h2 class="text-xl font-black text-[#006837] tracking-wider leading-none font-en">SAFERO</h2>
-                        <p class="text-xs font-bold text-[#0E4DA4] font-en">Services &amp; Consultations</p>
-                    </div>
-                </div>
+                <img src="{{ asset($certLogoPath) }}" alt="Company Logo" class="h-20 w-auto object-contain">
             </div>
 
-            <!-- Certificate Big Heading -->
-            <div class="text-center mt-4">
-                <h1 class="text-4xl sm:text-5xl font-black text-[#006837] tracking-[0.2em] font-serif uppercase">
-                    CERTIFICATE
-                </h1>
+            <!-- Certificate Main Body -->
+            <div class="text-center mt-1">
+                <h1 class="tc-title">CERTIFICATE</h1>
                 
                 <!-- Subtitle with horizontal rules -->
-                <div class="flex items-center justify-center gap-4 my-2">
-                    <span class="w-20 h-0.5 bg-[#006837]"></span>
-                    <span class="text-sm font-bold text-[#006837] tracking-wider">This Certificate Presents</span>
-                    <span class="w-20 h-0.5 bg-[#006837]"></span>
+                <div class="flex items-center justify-center gap-3 my-2">
+                    <span class="tc-subtitle-line"></span>
+                    <span class="text-sm sm:text-base font-bold text-[#006837] tracking-wide font-en">This Certificate is Proudly Presented to</span>
+                    <span class="tc-subtitle-line"></span>
                 </div>
 
-                <span class="block text-sm text-[#006837] font-semibold my-1">to</span>
-
                 <!-- Certificate Holder Name -->
-                <div class="max-w-xl mx-auto my-3 pb-1 border-b-2 border-slate-800">
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-wide">
+                <div class="tc-trainee-box">
+                    <h2 class="tc-trainee-name font-en">
                         {{ $trainingCertificate->trainee_name }}
                     </h2>
                 </div>
 
                 <!-- Course Description -->
-                <p class="text-xs sm:text-sm text-slate-700 font-semibold mt-3">
-                    Who has successfully completed the course of
+                <p class="text-sm sm:text-base text-slate-700 font-semibold font-en">
+                    Who has successfully completed the accredited training course
                 </p>
 
                 <!-- Program Title -->
-                <h3 class="text-xl sm:text-2xl font-black text-slate-900 mt-2 tracking-wide">
+                <h3 class="tc-course-title font-en">
                     {{ $trainingCertificate->program_title }}
                 </h3>
 
                 @if($trainingCertificate->training_scope && $trainingCertificate->training_scope !== $trainingCertificate->program_title)
-                    <p class="text-xs text-slate-600 mt-0.5">
-                        Scope: <span class="font-bold">{{ $trainingCertificate->training_scope }}</span> ({{ $trainingCertificate->hours }} Hours)
+                    <p class="text-xs text-slate-600 mb-3 font-en">
+                        Scope: <span class="font-bold text-slate-800">{{ $trainingCertificate->training_scope }}</span> ({{ $trainingCertificate->hours }} Hours)
                     </p>
                 @endif
 
-                <!-- Meta Dates -->
-                <div class="flex items-center justify-center gap-8 sm:gap-14 text-xs font-bold text-slate-800 mt-3 font-mono">
-                    <div>
-                        <span>On the date :- </span>
-                        <span class="underline decoration-slate-400 font-en">{{ $trainingCertificate->issue_date->format('d/m/Y') }}</span>
+                <!-- Dates Pill -->
+                <div class="mt-2">
+                    <div class="tc-dates-pill font-en">
+                        <span>
+                            <strong class="text-slate-600">Issue Date:</strong>
+                            <strong class="font-mono text-slate-900">{{ $trainingCertificate->issue_date->format('d/m/Y') }}</strong>
+                        </span>
+                        @if($trainingCertificate->expiry_date)
+                            <span class="text-slate-300 font-bold">&bull;</span>
+                            <span>
+                                <strong class="text-slate-600">Valid Until:</strong>
+                                <strong class="font-mono text-slate-900">{{ $trainingCertificate->expiry_date->format('d/m/Y') }}</strong>
+                            </span>
+                        @endif
                     </div>
-                    @if($trainingCertificate->expiry_date)
-                        <div>
-                            <span>expire on :- </span>
-                            <span class="underline decoration-slate-400 font-en">{{ $trainingCertificate->expiry_date->format('d/m/Y') }}</span>
-                        </div>
-                    @endif
                 </div>
-
             </div>
 
-            <!-- Bottom Section: Signatures, Accreditation & QR Code -->
-            <div class="grid grid-cols-3 items-end mt-12 pt-4">
+            <!-- Bottom Section: Balanced 3 Columns -->
+            <div class="tc-bottom-grid font-en">
 
-                <!-- Left: Instructor & Accreditation -->
-                <div class="text-left space-y-3">
-                    <div>
-                        <div class="h-10 flex items-center">
-                            @if(setting('engineer_signature_path') && file_exists(public_path(ltrim(setting('engineer_signature_path'), '/\\'))))
-                                <img src="{{ asset(ltrim(setting('engineer_signature_path'), '/\\')) }}" alt="Instructor Signature" class="h-10 object-contain">
-                            @else
-                                <span class="font-serif italic text-lg text-slate-700">{{ $trainingCertificate->instructor_name }}</span>
-                            @endif
-                        </div>
-                        <div class="w-36 border-t border-slate-700 pt-1">
-                            <span class="block text-[11px] font-bold text-slate-800">Instructor Signature</span>
-                        </div>
+                <!-- Left: Instructor Signature -->
+                <div class="text-center">
+                    <div class="h-16 flex items-end justify-center pb-1.5">
+                        @if($showEngSignImg)
+                            <img src="{{ asset($rawEngSign) }}" alt="Instructor Signature" class="h-12 object-contain">
+                        @else
+                            <span class="font-serif italic text-2xl text-slate-800">{{ $trainingCertificate->instructor_name }}</span>
+                        @endif
                     </div>
-
-                    <!-- Accreditation note (bottom left) -->
-                    <div class="text-[9px] text-slate-600 leading-tight pt-2">
-                        <p class="font-bold text-slate-700">Safero services &amp; consultation is accredited by</p>
-                        <p>Ministry of Industry</p>
-                        <p>Egyptian organization for standardization &amp; quality</p>
-                        <p>National quality Institute</p>
-                        <p class="font-bold text-[#006837]">NQIT 347/686</p>
+                    <div class="tc-sign-rule">
+                        <span class="block text-xs sm:text-sm font-bold text-slate-900">Instructor Signature</span>
+                        <span class="block text-[11px] font-semibold text-slate-500 mt-0.5">
+                            {{ $showEngSignImg ? $trainingCertificate->instructor_name : 'Certified Instructor' }}
+                        </span>
                     </div>
                 </div>
 
                 <!-- Center: QR Code & Serial -->
                 <div class="text-center">
-                    <div class="inline-block p-1.5 bg-white border border-slate-300 rounded-lg shadow-sm">
+                    <div class="inline-block p-1.5 bg-white border border-slate-300 rounded-lg shadow-xs">
                         <img src="data:image/svg+xml;base64,{{ $qrCodeSvg }}" alt="QR Code" class="w-24 h-24 mx-auto">
                     </div>
                     <div class="mt-1.5">
-                        <span class="block text-xs font-bold text-slate-900 font-mono tracking-wider">
+                        <span class="block text-xs sm:text-sm font-black text-slate-900 font-mono tracking-wider">
                             Certificate # {{ $trainingCertificate->certificate_serial }}
                         </span>
-                        <a href="{{ $verifyUrl }}" target="_blank" class="text-[9.5px] text-[#006837] hover:underline font-mono block mt-0.5 break-all">
-                            {{ $verifyUrl }}
+                        <a href="{{ $verifyUrl }}" target="_blank" class="text-[10px] text-[#006837] hover:underline font-mono block mt-0.5">
+                            safero-eg.com/certificate-verification
                         </a>
                     </div>
                 </div>
 
-                <!-- Right: Training Manager & Stamp -->
-                <div class="text-right flex flex-col items-end">
-                    <!-- Stamp display -->
-                    <div class="relative mb-2 pr-2">
-                        @if(setting('stamp_path') && file_exists(public_path(ltrim(setting('stamp_path'), '/\\'))))
-                            <img src="{{ asset(ltrim(setting('stamp_path'), '/\\')) }}" alt="Safero Stamp" class="h-20 w-20 object-contain rotate-[-4deg]">
+                <!-- Right: Official Stamp & Training Manager -->
+                <div class="text-center">
+                    <div class="h-16 flex items-end justify-center pb-1">
+                        @if($hasStampFile)
+                            <img src="{{ asset($certStampPath) }}" alt="Official Stamp" class="h-16 w-16 object-contain">
                         @else
-                            <div class="border-2 border-[#0E4DA4] text-[#0E4DA4] rounded-lg p-2 text-center text-[10px] font-black uppercase tracking-wider rotate-[-6deg] bg-white/80 shadow-sm inline-block">
-                                <div class="text-[11px] italic font-serif leading-none">{{ $trainingCertificate->training_manager_name }}</div>
-                                <div class="border-t border-[#0E4DA4] my-0.5"></div>
+                            <div class="border-2 border-[#0E4DA4] text-[#0E4DA4] rounded-lg px-2.5 py-1 text-center text-[10px] font-black uppercase tracking-wider bg-white shadow-2xs inline-block">
                                 <div>SAFERO</div>
-                                <div class="text-[8px]">Training Manager</div>
+                                <div class="text-[8px]">Official Seal</div>
                             </div>
                         @endif
                     </div>
-                    <div class="w-36 border-t border-slate-700 pt-1 text-center">
-                        <span class="block text-[11px] font-bold text-slate-800">Training Manager</span>
+                    <div class="tc-sign-rule">
+                        <span class="block text-xs sm:text-sm font-bold text-slate-900">Training Manager</span>
+                        <span class="block text-[11px] font-semibold text-slate-500 mt-0.5">{{ $trainingCertificate->training_manager_name }}</span>
                     </div>
                 </div>
 
+            </div>
+
+            <!-- Centered Accreditation Footer (Clear of Corner Waves) -->
+            <div class="tc-accreditation font-en">
+                @if($trainingCertificate->hasCustomAccreditationText())
+                    {!! nl2br(e($trainingCertificate->accreditation_text)) !!}
+                @else
+                    <strong class="text-slate-800">Safero Services &amp; Consultations is Accredited by:</strong>
+                    Ministry of Industry &bull; Egyptian Organization for Standardization &amp; Quality (EOS)<br>
+                    National Quality Institute &mdash; <strong class="text-[#006837]">NQIT 347/686</strong>
+                @endif
             </div>
 
         </div>

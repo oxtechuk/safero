@@ -182,6 +182,11 @@
                                 <span>{{ __('الإعدادات العامة') }}</span>
                             </a>
 
+                            <a href="{{ route('settings.index', ['tab' => 'billing']) }}" 
+                               class="px-2 py-1 rounded text-[11px] font-bold transition flex items-center gap-1 whitespace-nowrap shrink-0 {{ request('tab') === 'billing' ? 'bg-blue-100 text-[#0E4DA4]' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}">
+                                <span>{{ __('الحساب البنكي والفواتير') }}</span>
+                            </a>
+
                             <a href="{{ route('settings.index', ['tab' => 'users']) }}" 
                                class="px-2 py-1 rounded text-[11px] font-bold transition flex items-center gap-1 whitespace-nowrap shrink-0 {{ request('tab') === 'users' ? 'bg-blue-100 text-[#0E4DA4]' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}">
                                 <span>{{ __('المستخدمون') }}</span>
@@ -997,6 +1002,11 @@
                         <a href="{{ route('settings.index', ['tab' => 'users']) }}" 
                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition shrink-0 whitespace-nowrap {{ request('tab') === 'users' ? 'bg-[#0E4DA4] text-white font-bold shadow-xs' : 'text-slate-700 hover:text-[#0E4DA4] hover:bg-blue-50' }}">
                             <span>{{ __('المستخدمون والشركات') }}</span>
+                        </a>
+
+                        <a href="{{ route('settings.index', ['tab' => 'billing']) }}" 
+                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition shrink-0 whitespace-nowrap {{ request('tab') === 'billing' ? 'bg-[#0E4DA4] text-white font-bold shadow-xs' : 'text-slate-700 hover:text-[#0E4DA4] hover:bg-blue-50' }}">
+                            <span>{{ __('الحساب البنكي والفواتير') }}</span>
                         </a>
 
                         <a href="{{ route('settings.index', ['tab' => 'localization']) }}" 

@@ -81,7 +81,7 @@ class TrainingCertificate extends Model
             }
 
             if (empty($cert->accreditation_text)) {
-                $cert->accreditation_text = "Safero services & consultation is accredited by\nMinistry of Industry\nEgyptian organization for standardization & quality\nNational quality Institute\nNQIT 347/686";
+                $cert->accreditation_text = "Safero Services & Consultations is Accredited by\nMinistry of Industry • Egyptian Organization for Standardization & Quality (EOS)\nNational Quality Institute — NQIT 347/686";
             }
         });
     }
@@ -153,5 +153,21 @@ class TrainingCertificate extends Model
     public function getEmbedUrlAttribute(): string
     {
         return route('training-certificates.embed', ['uuid' => $this->uuid]);
+    }
+
+    /**
+     * Determine whether the stored accreditation text is empty or matches the legacy default.
+     */
+    public function hasCustomAccreditationText(): bool
+    {
+        $raw = trim((string) $this->accreditation_text);
+        if ($raw === '') {
+            return false;
+        }
+
+        $normalized = strtolower((string) preg_replace('/\s+/', ' ', $raw));
+
+        return ! str_contains($normalized, 'safero services & consultation is accredited by')
+            && ! str_contains($normalized, 'safero services & consultations is accredited by');
     }
 }

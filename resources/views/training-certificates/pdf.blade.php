@@ -10,41 +10,52 @@
         }
         body {
             font-family: 'DejaVu Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-            color: #1a1a1a;
+            color: #0f172a;
             margin: 0;
-            padding: 28px 45px 25px 45px;
+            padding: 26px 66px 20px 66px;
             background-color: #ffffff;
             position: relative;
             box-sizing: border-box;
         }
 
+        /* Subtle Executive Inner Frame */
+        .certificate-frame {
+            position: fixed;
+            top: 16px;
+            left: 20px;
+            right: 20px;
+            bottom: 16px;
+            border: 1px solid #e2e8f0;
+            z-index: 0;
+        }
+
         /* Top Right Corner Wave */
         .corner-top-right {
-            position: absolute;
+            position: fixed;
             top: 0;
             right: 0;
-            width: 260px;
-            height: 160px;
+            width: 245px;
+            height: 140px;
             z-index: 1;
         }
 
         /* Bottom Left Corner Wave */
         .corner-bottom-left {
-            position: absolute;
+            position: fixed;
             bottom: 0;
             left: 0;
-            width: 280px;
-            height: 180px;
+            width: 235px;
+            height: 145px;
             z-index: 1;
         }
 
         /* Bottom Right Corner Wave */
         .corner-bottom-right {
-            position: absolute;
+            position: fixed;
             bottom: 0;
             right: 0;
-            width: 250px;
-            height: 120px;
+            width: 235px;
+            height: 110px;
             z-index: 1;
         }
 
@@ -53,214 +64,227 @@
             z-index: 10;
         }
 
-        /* Header */
+        /* Header: Official Logo Only (No Repeated Company Text) */
         .header-table {
             width: 100%;
             border-collapse: collapse;
         }
         .logo-img {
-            height: 58px;
+            height: 74px;
+            width: auto;
             vertical-align: middle;
-        }
-        .brand-text {
-            display: inline-block;
-            vertical-align: middle;
-            margin-left: 10px;
-        }
-        .brand-title {
-            font-size: 20px;
-            font-weight: 900;
-            color: #006837;
-            letter-spacing: 1px;
-            margin: 0;
-            line-height: 1;
-        }
-        .brand-sub {
-            font-size: 11px;
-            font-weight: bold;
-            color: #0E4DA4;
-            margin-top: 2px;
         }
 
-        /* Main Heading */
+        /* Main Certificate Title */
         .main-title {
             text-align: center;
-            font-size: 42px;
+            font-size: 52px;
             font-weight: 900;
             color: #006837;
-            letter-spacing: 6px;
-            margin-top: 15px;
-            margin-bottom: 2px;
+            letter-spacing: 8px;
+            margin-top: 2px;
+            margin-bottom: 6px;
+            line-height: 1.05;
             text-transform: uppercase;
             font-family: Georgia, 'Times New Roman', serif;
         }
 
         .subtitle-bar {
             text-align: center;
-            margin-top: 4px;
-            margin-bottom: 6px;
+            margin: 4px auto 14px auto;
         }
         .subtitle-line {
             display: inline-block;
-            width: 70px;
+            width: 68px;
             height: 2px;
             background-color: #006837;
             vertical-align: middle;
         }
         .subtitle-text {
             display: inline-block;
-            font-size: 14px;
+            font-size: 15.5px;
             font-weight: bold;
             color: #006837;
-            margin: 0 12px;
+            margin: 0 14px;
+            letter-spacing: 0.6px;
             vertical-align: middle;
-        }
-
-        .to-text {
-            text-align: center;
-            font-size: 14px;
-            color: #006837;
-            font-weight: 600;
-            margin-bottom: 6px;
         }
 
         /* Trainee Name */
         .trainee-wrapper {
             text-align: center;
-            margin: 8px auto 14px auto;
-            width: 65%;
-            border-bottom: 2px solid #222222;
-            padding-bottom: 4px;
+            margin: 2px auto 14px auto;
+            width: 68%;
+            border-bottom: 2.5px solid #0f172a;
+            padding-bottom: 6px;
         }
         .trainee-name {
-            font-size: 28px;
-            font-weight: bold;
-            color: #111827;
-            letter-spacing: 0.5px;
+            font-size: 35px;
+            font-weight: 900;
+            color: #0f172a;
+            letter-spacing: 0.4px;
+            line-height: 1.18;
             margin: 0;
         }
 
-        /* Course */
+        /* Course Statement & Title */
         .course-label {
             text-align: center;
-            font-size: 13px;
-            color: #374151;
+            font-size: 15px;
+            color: #334155;
             font-weight: 600;
-            margin-bottom: 6px;
+            margin: 0 0 6px 0;
         }
         .course-title {
             text-align: center;
-            font-size: 24px;
+            font-size: 30px;
             font-weight: 900;
-            color: #111827;
+            color: #006837;
             margin: 0 0 14px 0;
-            letter-spacing: 0.5px;
+            line-height: 1.2;
+            letter-spacing: 0.4px;
         }
 
-        /* Dates */
-        .dates-table {
-            width: 60%;
-            margin: 0 auto 20px auto;
-            border-collapse: collapse;
-        }
-        .date-col {
-            font-size: 12px;
-            font-weight: bold;
-            color: #1f2937;
+        /* Compact Centered Dates Strip */
+        .dates-bar {
             text-align: center;
+            margin: 0 auto 18px auto;
+        }
+        .dates-pill {
+            display: inline-block;
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 6px 22px;
+            font-size: 14px;
+            color: #1e293b;
+        }
+        .date-label {
+            font-weight: bold;
+            color: #475569;
         }
         .date-val {
-            text-decoration: underline;
-            font-family: 'Courier New', Courier, monospace;
+            font-weight: 900;
+            color: #0f172a;
+            font-family: 'DejaVu Sans Mono', 'Courier New', monospace;
+        }
+        .date-sep {
+            display: inline-block;
+            margin: 0 18px;
+            color: #94a3b8;
+            font-weight: bold;
         }
 
-        /* Bottom Section: 3 Columns */
+        /* Bottom Section: 3 Balanced Columns Brought Inward */
         .bottom-table {
-            width: 100%;
+            width: 84%;
+            margin: 6px auto 0 auto;
             border-collapse: collapse;
-            margin-top: 15px;
         }
         .col-instructor {
-            width: 32%;
+            width: 31%;
             vertical-align: bottom;
-            text-align: left;
+            text-align: center;
         }
         .col-qr {
-            width: 36%;
+            width: 38%;
             vertical-align: bottom;
             text-align: center;
         }
         .col-manager {
-            width: 32%;
+            width: 31%;
             vertical-align: bottom;
-            text-align: right;
+            text-align: center;
         }
 
-        .sign-name {
-            font-size: 17px;
+        .sign-visual-area {
+            height: 68px;
+            text-align: center;
+        }
+        .sign-script-name {
+            font-size: 22px;
             font-style: italic;
-            font-family: Georgia, serif;
-            color: #374151;
-            margin-bottom: 4px;
+            font-family: Georgia, 'Times New Roman', serif;
+            color: #1e293b;
+            padding-top: 28px;
         }
         .sign-line {
-            width: 150px;
-            border-top: 1px solid #374151;
-            padding-top: 3px;
+            width: 185px;
+            margin: 0 auto;
+            border-top: 1.5px solid #1e293b;
+            padding-top: 5px;
+            text-align: center;
         }
         .sign-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #0f172a;
+            display: block;
+        }
+        .sign-person {
             font-size: 11px;
+            color: #475569;
             font-weight: bold;
-            color: #1f2937;
-        }
-
-        .accreditation-box {
-            font-size: 8px;
-            color: #4b5563;
-            line-height: 1.25;
-            margin-top: 12px;
-        }
-        .accreditation-highlight {
-            font-weight: bold;
-            color: #006837;
-            font-size: 8.5px;
+            margin-top: 2px;
+            display: block;
         }
 
         .qr-box {
             display: inline-block;
             background: #ffffff;
-            border: 1px solid #d1d5db;
-            padding: 4px;
-            border-radius: 4px;
+            border: 1.5px solid #cbd5e1;
+            padding: 5px;
+            border-radius: 6px;
         }
         .qr-img {
-            width: 85px;
-            height: 85px;
+            width: 92px;
+            height: 92px;
+            display: block;
         }
         .cert-serial-text {
-            font-size: 11px;
-            font-weight: bold;
-            color: #111827;
-            margin-top: 4px;
-            font-family: 'Courier New', Courier, monospace;
+            font-size: 12.5px;
+            font-weight: 900;
+            color: #0f172a;
+            margin-top: 5px;
+            font-family: 'DejaVu Sans Mono', 'Courier New', monospace;
         }
         .cert-url-text {
-            font-size: 8px;
+            font-size: 9px;
             color: #006837;
             margin-top: 2px;
-            text-decoration: underline;
         }
 
         .stamp-box {
             display: inline-block;
             border: 2px solid #0E4DA4;
             color: #0E4DA4;
-            padding: 4px 10px;
+            padding: 5px 12px;
             border-radius: 6px;
             text-align: center;
-            font-size: 9px;
+            font-size: 9.5px;
             font-weight: bold;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
+        }
+
+        /* Centered Accreditation Footer (Safe Zone Between Corner Waves) */
+        .accreditation-footer {
+            width: 66%;
+            margin: 12px auto 0 auto;
+            padding-top: 7px;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            font-size: 9.5px;
+            color: #475569;
+            line-height: 1.4;
+        }
+        .accreditation-title {
+            font-weight: bold;
+            color: #1e293b;
+        }
+        .accreditation-code {
+            font-weight: 900;
+            color: #006837;
+            font-size: 10px;
         }
     </style>
 </head>
@@ -270,10 +294,11 @@
         <img src="{{ $trainingBgDataUri }}" alt="Training Certificate Background"
              style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;">
     @else
-        <!-- SVG Ribbons Simulation for DomPDF -->
+        <div class="certificate-frame"></div>
+
         <!-- Top Right Corner -->
         <div class="corner-top-right">
-            <svg viewBox="0 0 200 130" width="260" height="160">
+            <svg viewBox="0 0 200 130" width="245" height="140">
                 <path d="M 40 0 C 110 20, 140 60, 200 50 L 200 0 Z" fill="#FBB03B"/>
                 <path d="M 80 0 C 130 25, 150 70, 200 80 L 200 0 Z" fill="#006837"/>
             </svg>
@@ -281,15 +306,15 @@
 
         <!-- Bottom Left Corner -->
         <div class="corner-bottom-left">
-            <svg viewBox="0 0 220 150" width="280" height="180">
-                <path d="M 0 50 C 50 90, 120 110, 220 150 L 0 150 Z" fill="#FBB03B"/>
-                <path d="M 0 80 C 50 110, 110 125, 170 150 L 0 150 Z" fill="#006837"/>
+            <svg viewBox="0 0 220 150" width="235" height="145">
+                <path d="M 0 55 C 50 95, 120 115, 220 150 L 0 150 Z" fill="#FBB03B"/>
+                <path d="M 0 85 C 50 115, 110 130, 170 150 L 0 150 Z" fill="#006837"/>
             </svg>
         </div>
 
         <!-- Bottom Right Corner -->
         <div class="corner-bottom-right">
-            <svg viewBox="0 0 200 100" width="250" height="120">
+            <svg viewBox="0 0 200 100" width="235" height="110">
                 <path d="M 0 100 C 60 70, 120 90, 200 70 L 200 100 Z" fill="#006837"/>
                 <path d="M 30 100 C 90 80, 140 95, 200 85 L 200 100 Z" fill="#FBB03B"/>
             </svg>
@@ -298,82 +323,75 @@
 
     <div class="content">
 
-        <!-- Top Header Logo -->
+        <!-- Top Header: Official Logo Only (No Duplicate Company Name) -->
         <table class="header-table">
             <tr>
                 <td style="text-align: left;">
-                    @if($logoBase64)
-                        <img src="data:image/jpeg;base64,{{ $logoBase64 }}" alt="Safero Logo" class="logo-img">
+                    @if(!empty($logoDataUri))
+                        <img src="{{ $logoDataUri }}" alt="Company Logo" class="logo-img">
+                    @elseif(!empty($logoBase64))
+                        <img src="data:image/jpeg;base64,{{ $logoBase64 }}" alt="Company Logo" class="logo-img">
                     @endif
-                    <div class="brand-text">
-                        <div class="brand-title">SAFERO</div>
-                        <div class="brand-sub">Services &amp; Consultations</div>
-                    </div>
                 </td>
             </tr>
         </table>
 
-        <!-- Certificate Title -->
-        <div class="main-title">
-            CERTIFICATE
-        </div>
+        <!-- Certificate Heading -->
+        <div class="main-title">CERTIFICATE</div>
 
         <div class="subtitle-bar">
             <span class="subtitle-line"></span>
-            <span class="subtitle-text">This Certificate Presents</span>
+            <span class="subtitle-text">This Certificate is Proudly Presented to</span>
             <span class="subtitle-line"></span>
         </div>
-
-        <div class="to-text">to</div>
 
         <!-- Trainee Name -->
         <div class="trainee-wrapper">
             <div class="trainee-name">{{ arabic_pdf($certificate->trainee_name) }}</div>
         </div>
 
-        <!-- Course Statement -->
-        <div class="course-label">Who has successfully completed the course of</div>
+        <!-- Course Statement & Program Title -->
+        <div class="course-label">Who has successfully completed the accredited training course</div>
         <div class="course-title">{{ arabic_pdf($certificate->program_title) }}</div>
 
-        <!-- Dates -->
-        <table class="dates-table">
-            <tr>
-                <td class="date-col">
-                    On the date :- <span class="date-val">{{ $certificate->issue_date->format('d/m/Y') }}</span>
-                </td>
+        <!-- Dates Bar -->
+        <div class="dates-bar">
+            <div class="dates-pill">
+                <span class="date-label">Issue Date:</span>
+                <span class="date-val">{{ $certificate->issue_date->format('d/m/Y') }}</span>
                 @if($certificate->expiry_date)
-                    <td class="date-col">
-                        expire on :- <span class="date-val">{{ $certificate->expiry_date->format('d/m/Y') }}</span>
-                    </td>
+                    <span class="date-sep">&bull;</span>
+                    <span class="date-label">Valid Until:</span>
+                    <span class="date-val">{{ $certificate->expiry_date->format('d/m/Y') }}</span>
                 @endif
-            </tr>
-        </table>
+            </div>
+        </div>
 
-        <!-- Bottom Signatures, QR Code & Accreditation -->
+        <!-- Bottom Signatures, QR Code & Official Stamp -->
         <table class="bottom-table">
             <tr>
-                <!-- Left: Instructor & Accreditation -->
+                <!-- Left: Instructor Signature -->
                 <td class="col-instructor">
-                    <div class="sign-name">{{ arabic_pdf($certificate->instructor_name) }}</div>
-                    @if(!empty($engSignDataUri))
-                        <div style="height: 36px; text-align: left; margin-bottom: 2px;">
-                            <img src="{{ $engSignDataUri }}" style="max-height: 36px; max-width: 140px;" alt="Signature">
-                        </div>
-                    @elseif(!empty($engSignBase64))
-                        <div style="height: 36px; text-align: left; margin-bottom: 2px;">
-                            <img src="data:{{ $engSignMime ?? 'image/jpeg' }};base64,{{ $engSignBase64 }}" style="max-height: 36px; max-width: 140px;" alt="Signature">
-                        </div>
-                    @endif
+                    <div class="sign-visual-area">
+                        @if(!empty($engSignDataUri))
+                            <div style="padding-top: 16px;">
+                                <img src="{{ $engSignDataUri }}" style="max-height: 46px; max-width: 155px;" alt="Signature">
+                            </div>
+                        @elseif(!empty($engSignBase64))
+                            <div style="padding-top: 16px;">
+                                <img src="data:{{ $engSignMime ?? 'image/jpeg' }};base64,{{ $engSignBase64 }}" style="max-height: 46px; max-width: 155px;" alt="Signature">
+                            </div>
+                        @else
+                            <div class="sign-script-name">{{ arabic_pdf($certificate->instructor_name) }}</div>
+                        @endif
+                    </div>
                     <div class="sign-line">
                         <span class="sign-title">Instructor Signature</span>
-                    </div>
-
-                    <div class="accreditation-box">
-                        <span style="font-weight: bold; color: #374151;">Safero services &amp; consultation is accredited by</span><br>
-                        Ministry of Industry<br>
-                        Egyptian organization for standardization &amp; quality<br>
-                        National quality Institute<br>
-                        <span class="accreditation-highlight">NQIT 347/686</span>
+                        @if(!empty($engSignDataUri) || !empty($engSignBase64))
+                            <span class="sign-person">{{ arabic_pdf($certificate->instructor_name) }}</span>
+                        @else
+                            <span class="sign-person">Certified Instructor</span>
+                        @endif
                     </div>
                 </td>
 
@@ -383,20 +401,16 @@
                         <img src="data:image/svg+xml;base64,{{ $qrCodeSvg }}" alt="QR Code" class="qr-img">
                     </div>
                     <div class="cert-serial-text">Certificate # {{ $certificate->certificate_serial }}</div>
-                    <div class="cert-url-text">https://safero-eg.com/certificate-verification/</div>
+                    <div class="cert-url-text">safero-eg.com/certificate-verification</div>
                 </td>
 
-                <!-- Right: Training Manager & Stamp -->
+                <!-- Right: Official Stamp & Training Manager -->
                 <td class="col-manager">
-                    <div style="display: inline-block; text-align: center;">
+                    <div class="sign-visual-area">
                         @if(!empty($stampDataUri))
-                            <div style="margin-bottom: 4px; text-align: center;">
-                                <img src="{{ $stampDataUri }}" style="max-height: 65px; max-width: 90px; display: inline-block;" alt="Stamp">
-                            </div>
+                            <img src="{{ $stampDataUri }}" style="max-height: 66px; max-width: 90px; display: inline-block;" alt="Stamp">
                         @elseif(!empty($stampBase64))
-                            <div style="margin-bottom: 4px; text-align: center;">
-                                <img src="data:{{ $stampMime ?? 'image/jpeg' }};base64,{{ $stampBase64 }}" style="max-height: 65px; max-width: 90px; display: inline-block;" alt="Stamp">
-                            </div>
+                            <img src="data:{{ $stampMime ?? 'image/jpeg' }};base64,{{ $stampBase64 }}" style="max-height: 66px; max-width: 90px; display: inline-block;" alt="Stamp">
                         @else
                             <div class="stamp-box">
                                 <div style="font-style: italic; font-size: 10px;">{{ arabic_pdf($certificate->training_manager_name) }}</div>
@@ -405,16 +419,27 @@
                                 <div style="font-size: 7.5px;">Training Manager</div>
                             </div>
                         @endif
-                        <div class="sign-line" style="margin-left: auto;">
-                            <span class="sign-title">Training Manager</span>
-                        </div>
+                    </div>
+                    <div class="sign-line">
+                        <span class="sign-title">Training Manager</span>
+                        <span class="sign-person">{{ arabic_pdf($certificate->training_manager_name) }}</span>
                     </div>
                 </td>
             </tr>
         </table>
 
+        <!-- Centered Accreditation Footer -->
+        <div class="accreditation-footer">
+            @if($certificate->hasCustomAccreditationText())
+                {!! nl2br(e(arabic_pdf($certificate->accreditation_text))) !!}
+            @else
+                <span class="accreditation-title">Safero Services &amp; Consultations is Accredited by:</span>
+                Ministry of Industry &bull; Egyptian Organization for Standardization &amp; Quality (EOS)<br>
+                National Quality Institute &mdash; <span class="accreditation-code">NQIT 347/686</span>
+            @endif
+        </div>
+
     </div>
 
 </body>
 </html>
-

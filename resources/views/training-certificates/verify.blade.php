@@ -24,11 +24,8 @@
     <header class="bg-white border-b border-slate-200 py-3 px-4 shadow-sm">
         <div class="max-w-5xl mx-auto flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <img src="{{ asset('branding/safero_logo.jpg') }}" alt="Safero Logo" class="h-12 w-auto object-contain">
-                <div>
-                    <span class="text-base font-black text-[#006837] block leading-tight font-en">SAFERO</span>
-                    <span class="text-[11px] text-slate-500 font-semibold block">{{ __('خدمات الفحص والاستشارات والتدريب المعتمد') }}</span>
-                </div>
+                <img src="{{ asset(ltrim(setting('logo_path', 'branding/safero_logo.jpg'), '/')) }}" alt="Company Logo" class="h-12 w-auto object-contain">
+                <span class="hidden sm:inline-block text-xs text-slate-500 font-semibold border-r border-slate-200 pr-3">{{ __('خدمات الفحص والاستشارات والتدريب المعتمد') }}</span>
             </div>
 
             <a href="{{ route('training-certificates.pdf', $certificate) }}" 

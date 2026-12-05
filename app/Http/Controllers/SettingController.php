@@ -23,7 +23,8 @@ class SettingController extends Controller
      */
     public function index(Request $request): View
     {
-        $activeTab = $request->get('tab', 'general');
+        $requestedTab = $request->get('tab', 'general');
+        $activeTab = in_array($requestedTab, ['users', 'localization'], true) ? 'general' : $requestedTab;
         $groupedSettings = Setting::getAllGrouped();
         $users = User::orderBy('id')->get();
         $userCount = $users->count();
@@ -194,6 +195,27 @@ class SettingController extends Controller
             'app_timezone' => 'nullable|string|max:100',
             'app_currency' => 'nullable|string|max:10',
             'default_tax_rate' => 'nullable|numeric|min:0|max:100',
+            'bank_name' => 'nullable|string|max:255',
+            'bank_branch' => 'nullable|string|max:255',
+            'bank_account_name' => 'nullable|string|max:255',
+            'bank_account_number' => 'nullable|string|max:100',
+            'bank_iban' => 'nullable|string|max:100',
+            'bank_swift' => 'nullable|string|max:50',
+            'instapay_address' => 'nullable|string|max:150',
+            'show_bank_details_on_invoice' => 'nullable|boolean',
+            'show_bank_details_on_quotation' => 'nullable|boolean',
+            'show_tafqeet_on_invoice' => 'nullable|boolean',
+            'show_stamp_on_invoice' => 'nullable|boolean',
+            'invoice_prefix' => 'nullable|string|max:20',
+            'invoice_due_days' => 'nullable|integer|min:0|max:365',
+            'invoice_default_payment_method' => 'nullable|string|in:cash,bank_transfer,cheque,other',
+            'invoice_signatory_title' => 'nullable|string|max:255',
+            'invoice_default_terms' => 'nullable|string|max:1000',
+            'invoice_default_notes' => 'nullable|string|max:1000',
+            'quotation_prefix' => 'nullable|string|max:20',
+            'quotation_validity_days' => 'nullable|integer|min:1|max:365',
+            'quotation_default_payment_terms' => 'nullable|string|max:500',
+            'quotation_default_terms' => 'nullable|string|max:2000',
             'saas_enabled' => 'nullable|boolean',
             'saas_allow_registration' => 'nullable|boolean',
             'google_sheets_webhook_url' => 'nullable|url|max:500',
@@ -213,8 +235,28 @@ class SettingController extends Controller
         ]);
 
         // 1. Text & Config Settings
+        $integerKeys = ['certificate_validity_months', 'invoice_due_days', 'quotation_validity_days'];
         $fields = [
             'company' => ['company_name_ar', 'company_name_en', 'company_tagline', 'company_address', 'company_phone', 'company_email', 'company_website', 'company_cr', 'company_tax_id'],
+            'billing' => [
+                'bank_name',
+                'bank_branch',
+                'bank_account_name',
+                'bank_account_number',
+                'bank_iban',
+                'bank_swift',
+                'instapay_address',
+                'invoice_prefix',
+                'invoice_due_days',
+                'invoice_default_payment_method',
+                'invoice_signatory_title',
+                'invoice_default_terms',
+                'invoice_default_notes',
+                'quotation_prefix',
+                'quotation_validity_days',
+                'quotation_default_payment_terms',
+                'quotation_default_terms',
+            ],
             'certificates' => ['accreditation_body', 'accreditation_number', 'certificate_prefix', 'certificate_validity_months', 'default_inspector_name', 'default_authenticator_name'],
             'branding' => ['sticker_phone', 'sticker_website', 'sticker_tagline'],
             'localization' => ['app_locale', 'app_direction', 'app_timezone', 'app_currency', 'default_tax_rate'],
@@ -226,13 +268,19 @@ class SettingController extends Controller
             foreach ($keys as $key) {
                 if ($request->has($key)) {
                     $value = $request->input($key);
-                    $type = is_numeric($value) ? 'integer' : 'string';
+                    $type = in_array($key, $integerKeys, true) ? 'integer' : 'string';
                     Setting::set($key, $value, $group, $type);
                 }
             }
         }
 
-        // Checkbox Booleans (when unchecked)
+        // Checkbox Booleans (when unchecked or checked)
+        if ($request->has('_billing_booleans_present')) {
+            Setting::set('show_bank_details_on_invoice', $request->boolean('show_bank_details_on_invoice') ? '1' : '0', 'billing', 'boolean');
+            Setting::set('show_bank_details_on_quotation', $request->boolean('show_bank_details_on_quotation') ? '1' : '0', 'billing', 'boolean');
+            Setting::set('show_tafqeet_on_invoice', $request->boolean('show_tafqeet_on_invoice') ? '1' : '0', 'billing', 'boolean');
+            Setting::set('show_stamp_on_invoice', $request->boolean('show_stamp_on_invoice') ? '1' : '0', 'billing', 'boolean');
+        }
         Setting::set('saas_enabled', $request->boolean('saas_enabled') ? '1' : '0', 'saas', 'boolean');
         Setting::set('saas_allow_registration', $request->boolean('saas_allow_registration') ? '1' : '0', 'saas', 'boolean');
 

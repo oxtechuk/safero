@@ -97,13 +97,16 @@ class Invoice extends Model
     public static function generateNextInvoiceNumber(): string
     {
         $year = date('Y');
-        $prefix = "INV-{$year}-";
+        $rawPrefix = trim((string) setting('invoice_prefix', 'INV'), " \t\n\r\0\x0B-_/");
+        $codePrefix = $rawPrefix !== '' ? $rawPrefix : 'INV';
+        $prefix = "{$codePrefix}-{$year}-";
 
         $last = self::where('invoice_number', 'like', "{$prefix}%")
             ->orderByDesc('id')
             ->first();
 
-        if ($last && preg_match('/INV-\d{4}-(\d+)/', $last->invoice_number, $matches)) {
+        $escaped = preg_quote($codePrefix, '/');
+        if ($last && preg_match('/'.$escaped.'-\d{4}-(\d+)/', $last->invoice_number, $matches)) {
             $nextSequence = (int) $matches[1] + 1;
         } else {
             $nextSequence = 1;

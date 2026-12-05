@@ -85,12 +85,15 @@ class Quotation extends Model
     public static function generateNextNumber(): string
     {
         $year = date('Y');
-        $prefix = "QUO-{$year}-";
+        $rawPrefix = trim((string) setting('quotation_prefix', 'QUO'), " \t\n\r\0\x0B-_/");
+        $codePrefix = $rawPrefix !== '' ? $rawPrefix : 'QUO';
+        $prefix = "{$codePrefix}-{$year}-";
         $latest = static::where('quotation_number', 'like', "{$prefix}%")
             ->orderByDesc('id')
             ->value('quotation_number');
 
-        if ($latest && preg_match('/QUO-\d{4}-(\d+)/', $latest, $m)) {
+        $escaped = preg_quote($codePrefix, '/');
+        if ($latest && preg_match('/'.$escaped.'-\d{4}-(\d+)/', $latest, $m)) {
             $seq = intval($m[1]) + 1;
         } else {
             $seq = 1;
@@ -186,6 +189,29 @@ class Quotation extends Model
         if (! empty($this->payment_terms)) {
             $lines[] = '';
             $lines[] = "💳 *شروط السداد:* {$this->payment_terms}";
+        }
+
+        if (setting('show_bank_details_on_quotation', false)) {
+            $bankName = setting('bank_name', 'البنك الأهلي المصري (NBE)');
+            $bankIban = setting('bank_iban', 'EG940003000000000123456789001');
+            $bankAcc = setting('bank_account_number');
+            $instapay = setting('instapay_address');
+            if ($bankName || $bankIban || $bankAcc || $instapay) {
+                $lines[] = '';
+                $lines[] = '*بيانات التحويل البنكي:*';
+                if ($bankName) {
+                    $lines[] = "• البنك: {$bankName}";
+                }
+                if ($bankAcc) {
+                    $lines[] = "• رقم الحساب: `{$bankAcc}`";
+                }
+                if ($bankIban) {
+                    $lines[] = "• IBAN: `{$bankIban}`";
+                }
+                if ($instapay) {
+                    $lines[] = "• InstaPay: `{$instapay}`";
+                }
+            }
         }
 
         $lines[] = '';

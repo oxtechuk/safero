@@ -313,7 +313,16 @@ class TrainingCertificateController extends Controller
 
         $logoInfo = $resolveDataUri('logo_path', 'branding/safero_logo.jpg');
         $stampInfo = $resolveDataUri('stamp_path', 'branding/stamp.svg');
-        $engSignInfo = $resolveDataUri('engineer_signature_path', 'branding/eng_signature.svg');
+
+        // Only attach engineer signature image when a custom signature was uploaded or instructor matches default SVG
+        $configuredEngSign = (string) setting('engineer_signature_path', '');
+        $isDefaultFathySvg = $configuredEngSign === '' || str_ends_with(strtolower($configuredEngSign), 'eng_signature.svg');
+        if ($isDefaultFathySvg && stripos((string) $trainingCertificate->instructor_name, 'fathy') === false) {
+            $engSignInfo = ['uri' => '', 'base64' => '', 'mime' => ''];
+        } else {
+            $engSignInfo = $resolveDataUri('engineer_signature_path', 'branding/eng_signature.svg');
+        }
+
         $dirSignInfo = $resolveDataUri('director_signature_path', 'branding/director_signature.svg');
         $trainingBgInfo = ['uri' => '', 'base64' => '', 'mime' => ''];
         $configuredTrainingBg = setting('training_bg_path');

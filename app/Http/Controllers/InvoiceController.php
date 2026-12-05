@@ -66,7 +66,8 @@ class InvoiceController extends Controller
         $customers = Customer::with('certificates')->orderBy('name')->get();
         $nextNumber = Invoice::generateNextInvoiceNumber();
         $today = Carbon::today()->toDateString();
-        $dueDate = Carbon::today()->addDays(15)->toDateString();
+        $dueDays = (int) setting('invoice_due_days', 15);
+        $dueDate = Carbon::today()->addDays(max(0, $dueDays))->toDateString();
 
         $selectedCustomerId = $request->input('customer_id');
         $preselectedCertificates = [];
@@ -117,7 +118,7 @@ class InvoiceController extends Controller
             $invoice->discount_value = $validated['discount_value'] ?? 0;
             $invoice->tax_rate = $validated['tax_rate'] ?? 0;
             $invoice->paid_amount = $validated['paid_amount'] ?? 0;
-            $invoice->payment_method = $validated['payment_method'] ?? 'cash';
+            $invoice->payment_method = $validated['payment_method'] ?? setting('invoice_default_payment_method', 'cash');
             $invoice->notes = $validated['notes'] ?? null;
             $invoice->terms = $validated['terms'] ?? null;
             $invoice->created_by = Auth::id();
@@ -196,7 +197,7 @@ class InvoiceController extends Controller
             $invoice->discount_value = $validated['discount_value'] ?? 0;
             $invoice->tax_rate = $validated['tax_rate'] ?? 0;
             $invoice->paid_amount = $validated['paid_amount'] ?? 0;
-            $invoice->payment_method = $validated['payment_method'] ?? 'cash';
+            $invoice->payment_method = $validated['payment_method'] ?? setting('invoice_default_payment_method', 'cash');
             $invoice->notes = $validated['notes'] ?? null;
             $invoice->terms = $validated['terms'] ?? null;
 

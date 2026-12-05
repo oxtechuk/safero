@@ -184,25 +184,28 @@
                 <div class="bg-white border border-slate-200 rounded-2xl shadow-xs p-5 space-y-4">
                     <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">{{ __('تفاصيل السداد وطريقة الدفع') }}</h3>
                     
+                    @php
+                        $defaultPaymentMethod = old('payment_method', setting('invoice_default_payment_method', 'cash'));
+                    @endphp
                     <div>
                         <label for="payment_method" class="block text-xs font-bold text-slate-700 mb-1">{{ __('طريقة السداد') }}</label>
                         <select name="payment_method" id="payment_method" class="w-full text-xs font-semibold rounded-lg border-slate-300 py-2">
-                            <option value="cash">{{ __('نقداً (كاش)') }}</option>
-                            <option value="bank_transfer">{{ __('تحويل بنكي (Bank Transfer)') }}</option>
-                            <option value="cheque">{{ __('شيك بنكي (Cheque)') }}</option>
-                            <option value="other">{{ __('أخرى') }}</option>
+                            <option value="cash" {{ $defaultPaymentMethod === 'cash' ? 'selected' : '' }}>{{ __('نقداً (كاش)') }}</option>
+                            <option value="bank_transfer" {{ $defaultPaymentMethod === 'bank_transfer' ? 'selected' : '' }}>{{ __('تحويل بنكي (Bank Transfer)') }}</option>
+                            <option value="cheque" {{ $defaultPaymentMethod === 'cheque' ? 'selected' : '' }}>{{ __('شيك بنكي (Cheque)') }}</option>
+                            <option value="other" {{ $defaultPaymentMethod === 'other' ? 'selected' : '' }}>{{ __('أخرى') }}</option>
                         </select>
                     </div>
 
                     <div>
                         <label for="notes" class="block text-xs font-bold text-slate-700 mb-1">{{ __('ملاحظات الفاتورة') }}</label>
                         <textarea name="notes" id="notes" rows="2" placeholder="{{ __('أي شروط أو ملاحظات خاصة بالفاتورة...') }}"
-                                  class="w-full text-xs rounded-lg border-slate-300 py-2"></textarea>
+                                  class="w-full text-xs rounded-lg border-slate-300 py-2">{{ old('notes', setting('invoice_default_notes', '')) }}</textarea>
                     </div>
 
                     <div>
                         <label for="terms" class="block text-xs font-bold text-slate-700 mb-1">{{ __('شروط الدفع والاعتماد') }}</label>
-                        <input type="text" name="terms" id="terms" value="{{ __('تعتبر الشهادات سارية فور استيفاء شروط السداد والاعتماد الفني.') }}"
+                        <input type="text" name="terms" id="terms" value="{{ old('terms', setting('invoice_default_terms', __('تعتبر شهادات الفحص سارية فور استيفاء شروط السداد والاعتماد الفني.'))) }}"
                                class="w-full text-xs rounded-lg border-slate-300 py-2 text-slate-600">
                     </div>
                 </div>

@@ -57,7 +57,31 @@ class TrainingCertificateFeatureTest extends TestCase
         $response->assertStatus(200);
         $response->assertHeader('X-Frame-Options', 'ALLOWALL');
         $response->assertSee('CERTIFICATE');
+        $response->assertSee('This Certificate is Proudly Presented to');
+        $response->assertSee('Issue Date:');
+        $response->assertDontSee('On the date :-');
+        $response->assertDontSee('expire on :-');
         $response->assertSee($cert->trainee_name);
+    }
+
+    public function test_show_view_removes_duplicate_header_brand_and_prevents_mismatched_signature_svg(): void
+    {
+        $user = User::factory()->create();
+        $cert = TrainingCertificate::factory()->create([
+            'trainee_name' => 'Mohammed Kamel Abu-al-qasem',
+            'program_title' => 'Defensive Driving',
+            'instructor_name' => 'Hany Nabil',
+            'training_manager_name' => 'Gehan Mahmoud',
+        ]);
+
+        $response = $this->actingAs($user)->get(route('training-certificates.show', $cert));
+
+        $response->assertOk();
+        $response->assertSee('This Certificate is Proudly Presented to');
+        $response->assertSee('Mohammed Kamel Abu-al-qasem');
+        $response->assertSee('Defensive Driving');
+        $response->assertSee('Hany Nabil');
+        $response->assertDontSee('eng_signature.svg');
     }
 
     public function test_public_verify_endpoint_returns_200(): void

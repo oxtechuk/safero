@@ -337,14 +337,9 @@ class QuotationController extends Controller
         $customer = $quotation->customer;
 
         $invoice = DB::transaction(function () use ($quotation, $customer) {
-            $year = date('Y');
-            $prefix = "INV-{$year}-";
-            $latest = Invoice::where('invoice_number', 'like', "{$prefix}%")->orderByDesc('id')->value('invoice_number');
-            $seq = 1;
-            if ($latest && preg_match('/INV-\d{4}-(\d+)/', $latest, $m)) {
-                $seq = intval($m[1]) + 1;
-            }
-            $invNumber = sprintf('%s%04d', $prefix, $seq);
+            $invNumber = Invoice::generateNextInvoiceNumber();
+            $dueDays = (int) setting('invoice_due_days', 15);
+            $defaultTerms = setting('invoice_default_terms', 'تعتبر شهادات الفحص سارية فور استيفاء شروط السداد والاعتماد الفني.');
 
             $invoice = Invoice::create([
                 'invoice_number' => $invNumber,
@@ -352,7 +347,7 @@ class QuotationController extends Controller
                 'quotation_id' => $quotation->id,
                 'customer_request_id' => $quotation->customer_request_id,
                 'invoice_date' => Carbon::now(),
-                'due_date' => Carbon::now()->addDays(15),
+                'due_date' => Carbon::now()->addDays(max(0, $dueDays)),
                 'subtotal' => $quotation->subtotal,
                 'discount_type' => $quotation->discount_type,
                 'discount_value' => $quotation->discount_value,
@@ -363,8 +358,9 @@ class QuotationController extends Controller
                 'paid_amount' => 0,
                 'remaining_balance' => $quotation->total_amount,
                 'payment_status' => 'unpaid',
+                'payment_method' => setting('invoice_default_payment_method', 'cash'),
                 'notes' => 'فاتورة صادرة بموجب عرض السعر رقم: '.$quotation->quotation_number,
-                'terms' => $quotation->payment_terms ?: 'شروط سداد الفاتورة خلال 15 يوماً من تاريخ الإصدار',
+                'terms' => $quotation->payment_terms ?: $defaultTerms,
                 'created_by' => Auth::id(),
             ]);
 

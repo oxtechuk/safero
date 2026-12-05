@@ -6,6 +6,19 @@
 <div x-data="{ 
     activeTab: '{{ $activeTab ?? 'general' }}',
     searchQuery: '',
+    defaultTaxRate: @js((string) setting('default_tax_rate', 0)),
+    bankName: @js((string) setting('bank_name', 'البنك الأهلي المصري (NBE)')),
+    bankBranch: @js((string) setting('bank_branch', '')),
+    bankAccountName: @js((string) setting('bank_account_name', '')),
+    bankAccountNumber: @js((string) setting('bank_account_number', '')),
+    bankIban: @js((string) setting('bank_iban', 'EG940003000000000123456789001')),
+    bankSwift: @js((string) setting('bank_swift', 'NBEGEGCX')),
+    instapayAddress: @js((string) setting('instapay_address', '')),
+    showBankOnInvoice: @js((bool) setting('show_bank_details_on_invoice', true)),
+    showBankOnQuotation: @js((bool) setting('show_bank_details_on_quotation', false)),
+    showTafqeetOnInvoice: @js((bool) setting('show_tafqeet_on_invoice', true)),
+    showStampOnInvoice: @js((bool) setting('show_stamp_on_invoice', true)),
+    invoiceTerms: @js((string) setting('invoice_default_terms', 'تعتبر شهادات الفحص سارية فور استيفاء شروط السداد والاعتماد الفني.')),
     matches(section) {
         if (!this.searchQuery) return true;
         return section.toLowerCase().includes(this.searchQuery.toLowerCase());
@@ -67,6 +80,12 @@
                 class="px-3 py-1.5 rounded-lg flex items-center gap-1.5 shrink-0 transition">
             <img src="{{ asset('branding/IsoOx-icons/crm.svg') }}" class="w-3.5 h-3.5 object-contain">
             <span>{{ __('بيانات الشركة') }}</span>
+        </button>
+        <button type="button" @click="activeTab = 'billing'"
+                :class="activeTab === 'billing' ? 'bg-[#0E4DA4] text-white font-bold shadow-xs' : 'text-slate-700 bg-slate-50 hover:bg-slate-100 font-medium'"
+                class="px-3 py-1.5 rounded-lg flex items-center gap-1.5 shrink-0 transition">
+            <img src="{{ asset('branding/IsoOx-icons/account.svg') }}" class="w-3.5 h-3.5 object-contain">
+            <span>{{ __('الحساب البنكي والفواتير') }}</span>
         </button>
         <button type="button" @click="activeTab = 'branding'"
                 :class="activeTab === 'branding' ? 'bg-[#0E4DA4] text-white font-bold shadow-xs' : 'text-slate-700 bg-slate-50 hover:bg-slate-100 font-medium'"
@@ -137,6 +156,18 @@
                     class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs text-start transition">
                 <img src="{{ asset('branding/IsoOx-icons/crm.svg') }}" class="w-4 h-4 object-contain">
                 <span>{{ __('بيانات وهوية الشركة (Company)') }}</span>
+            </button>
+
+            <!-- Tab 2.5: Bank Account, Invoicing & Quotations -->
+            <button type="button" 
+                    @click="activeTab = 'billing'"
+                    :class="activeTab === 'billing' ? 'bg-[#0E4DA4] text-white font-bold shadow-xs' : 'text-slate-700 hover:bg-slate-100 font-medium'"
+                    class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs text-start transition">
+                <div class="flex items-center gap-2.5">
+                    <img src="{{ asset('branding/IsoOx-icons/account.svg') }}" class="w-4 h-4 object-contain">
+                    <span>{{ __('الحساب البنكي والفواتير (Billing)') }}</span>
+                </div>
+                <span class="text-[9px] px-1.5 py-0.5 rounded font-mono font-bold" :class="activeTab === 'billing' ? 'bg-white/20 text-white' : 'bg-blue-50 text-[#0E4DA4]'">IBAN</span>
             </button>
 
             <!-- Tab 3: Branding & Assets (Logo, Stamp, BG Image 5) -->
@@ -441,10 +472,46 @@
                                     <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('ضريبة القيمة المضافة الافتراضية (%)') }}</label>
                                     <input type="number" step="0.01" min="0" max="100"
                                            name="default_tax_rate"
-                                           value="{{ setting('default_tax_rate', 0) }}"
+                                           x-model="defaultTaxRate"
                                            placeholder="14"
                                            class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono font-bold focus:border-[#0E4DA4] outline-none bg-white" dir="ltr">
                                 </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3.5 Bank Account & Invoicing Quick Summary Card -->
+                    <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 sm:p-6 space-y-4">
+                        <div class="border-b border-slate-100 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center shrink-0">
+                                    <img src="{{ asset('branding/IsoOx-icons/account.svg') }}" class="w-5 h-5 object-contain" alt="Billing">
+                                </div>
+                                <div>
+                                    <h2 class="text-sm sm:text-base font-extrabold text-slate-900">{{ __('الحساب البنكي وإعدادات الفواتير (Bank & Invoicing)') }}</h2>
+                                    <p class="text-[11px] sm:text-xs text-slate-500">{{ __('بيانات التحويل البنكي (IBAN / SWIFT / InstaPay) وشروط السداد المطبوعة على الفواتير وعروض الأسعار.') }}</p>
+                                </div>
+                            </div>
+                            <button type="button"
+                                    @click="activeTab = 'billing'"
+                                    class="px-3.5 py-1.5 rounded-lg bg-[#0E4DA4] hover:bg-[#0a3a7d] text-white font-bold text-xs transition flex items-center gap-1.5 shadow-xs self-start sm:self-auto cursor-pointer">
+                                <span>{{ __('تعديل بيانات البنك والفواتير') }}</span>
+                                <span>&larr;</span>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-0.5">
+                                <span class="text-[10px] font-bold text-slate-400 block">{{ __('اسم البنك المعتمد:') }}</span>
+                                <strong class="text-slate-900 block" x-text="bankName || '{{ __('غير محدد') }}'"></strong>
+                            </div>
+                            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-0.5">
+                                <span class="text-[10px] font-bold text-slate-400 block">IBAN:</span>
+                                <strong class="font-mono text-slate-900 block break-all" dir="ltr" x-text="bankIban || '-'"></strong>
+                            </div>
+                            <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-0.5">
+                                <span class="text-[10px] font-bold text-slate-400 block">SWIFT / InstaPay:</span>
+                                <strong class="font-mono text-slate-900 block" dir="ltr" x-text="[bankSwift, instapayAddress].filter(Boolean).join(' • ') || '-'"></strong>
                             </div>
                         </div>
                     </div>
@@ -604,6 +671,342 @@
                                    name="company_tax_id" 
                                    value="{{ setting('company_tax_id', '741-982-310') }}" 
                                    class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono focus:border-[#0E4DA4] focus:ring-1 focus:ring-[#0E4DA4] outline-none">
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between flex-wrap gap-2">
+                        <span class="text-xs text-slate-500">{{ __('لتعديل بيانات التحويل البنكي (IBAN / SWIFT) وشروط الفواتير المطبوعة:') }}</span>
+                        <button type="button" @click="activeTab = 'billing'" class="text-xs font-bold text-[#0E4DA4] hover:underline flex items-center gap-1 cursor-pointer">
+                            <span>{{ __('الانتقال إلى إعدادات الحساب البنكي والفواتير') }}</span>
+                            <span>&larr;</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ================= TAB 2.5: Bank Account, Invoicing & Quotations Section ================= -->
+                <div x-show="activeTab === 'billing'" 
+                     x-transition:enter="transition ease-out duration-150"
+                     x-transition:enter-start="opacity-0 translate-y-1"
+                     x-transition:enter-end="opacity-100 translate-y-0"
+                     class="space-y-6">
+
+                    <input type="hidden" name="_billing_booleans_present" value="1">
+
+                    <!-- Section 1: Bank Account & Wire Transfer Details -->
+                    <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-5">
+                        <div class="border-b border-slate-100 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-[#0E4DA4]/10 border border-[#0E4DA4]/20 flex items-center justify-center shrink-0">
+                                    <img src="{{ asset('branding/IsoOx-icons/account.svg') }}" class="w-5 h-5 object-contain" alt="Bank">
+                                </div>
+                                <div>
+                                    <h2 class="text-base font-extrabold text-slate-900">{{ __('بيانات الحساب البنكي والتحويلات المالية (Bank Details)') }}</h2>
+                                    <p class="text-xs text-slate-500">{{ __('تظهر هذه البيانات في جدول التحويل البنكي داخل الفواتير الضريبية وعروض الأسعار المعتمدة.') }}</p>
+                                </div>
+                            </div>
+                            <span class="text-[10px] font-mono font-bold bg-blue-50 text-[#0E4DA4] border border-blue-200 px-2.5 py-1 rounded-full self-start sm:self-auto">
+                                Invoice &amp; Wire Transfer
+                            </span>
+                        </div>
+
+                        <!-- Visibility Toggles -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 flex items-center justify-between gap-3">
+                                <div>
+                                    <span class="font-bold text-xs text-slate-900 block">{{ __('إظهار بيانات الحساب البنكي في الفواتير') }}</span>
+                                    <span class="text-[11px] text-slate-500">{{ __('عرض صندوق (بيانات التحويل البنكي) أسفل الفاتورة المطبوعة.') }}</span>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                                    <input type="checkbox" name="show_bank_details_on_invoice" value="1" x-model="showBankOnInvoice" class="sr-only peer">
+                                    <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#006837]"></div>
+                                </label>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 flex items-center justify-between gap-3">
+                                <div>
+                                    <span class="font-bold text-xs text-slate-900 block">{{ __('إظهار بيانات الحساب البنكي في عروض الأسعار') }}</span>
+                                    <span class="text-[11px] text-slate-500">{{ __('إدراج بيانات التحويل البنكي في صفحة عرض السعر ورسالة الواتساب.') }}</span>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                                    <input type="checkbox" name="show_bank_details_on_quotation" value="1" x-model="showBankOnQuotation" class="sr-only peer">
+                                    <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#006837]"></div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Bank Account Inputs Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Bank Name -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('اسم البنك (Bank Name)') }}</label>
+                                <input type="text"
+                                       name="bank_name"
+                                       x-model="bankName"
+                                       placeholder="{{ __('مثال: البنك الأهلي المصري (NBE)') }}"
+                                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:border-[#0E4DA4] focus:ring-1 focus:ring-[#0E4DA4] outline-none">
+                            </div>
+
+                            <!-- Bank Branch -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('الفرع (Bank Branch - اختياري)') }}</label>
+                                <input type="text"
+                                       name="bank_branch"
+                                       x-model="bankBranch"
+                                       placeholder="{{ __('مثال: فرع سبورتنج - الإسكندرية') }}"
+                                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:border-[#0E4DA4] focus:ring-1 focus:ring-[#0E4DA4] outline-none">
+                            </div>
+
+                            <!-- Beneficiary / Account Name -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('اسم المستفيد / صاحب الحساب (اختياري)') }}</label>
+                                <input type="text"
+                                       name="bank_account_name"
+                                       x-model="bankAccountName"
+                                       placeholder="{{ __('مثال: شركة سافيرو للخدمات والاستشارات الهندسية') }}"
+                                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:border-[#0E4DA4] focus:ring-1 focus:ring-[#0E4DA4] outline-none">
+                            </div>
+
+                            <!-- Account Number -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('رقم الحساب البنكي (Account No - اختياري)') }}</label>
+                                <input type="text"
+                                       name="bank_account_number"
+                                       x-model="bankAccountNumber"
+                                       placeholder="00300000000123456789"
+                                       dir="ltr"
+                                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono text-left focus:border-[#0E4DA4] focus:ring-1 focus:ring-[#0E4DA4] outline-none">
+                            </div>
+
+                            <!-- IBAN -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('رقم الحساب الدولي (IBAN)') }}</label>
+                                <input type="text"
+                                       name="bank_iban"
+                                       x-model="bankIban"
+                                       placeholder="EG940003000000000123456789001"
+                                       dir="ltr"
+                                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono font-bold text-left focus:border-[#0E4DA4] focus:ring-1 focus:ring-[#0E4DA4] outline-none">
+                            </div>
+
+                            <!-- SWIFT / BIC -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('كود السويفت (SWIFT / BIC Code)') }}</label>
+                                <input type="text"
+                                       name="bank_swift"
+                                       x-model="bankSwift"
+                                       placeholder="NBEGEGCX"
+                                       dir="ltr"
+                                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono font-bold text-left focus:border-[#0E4DA4] focus:ring-1 focus:ring-[#0E4DA4] outline-none">
+                            </div>
+
+                            <!-- InstaPay / E-Wallet -->
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('عنوان إنستاباي أو المحفظة الإلكترونية (InstaPay / E-Wallet - اختياري)') }}</label>
+                                <input type="text"
+                                       name="instapay_address"
+                                       x-model="instapayAddress"
+                                       placeholder="safero@instapay / 01508367666"
+                                       dir="ltr"
+                                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono text-left focus:border-[#0E4DA4] focus:ring-1 focus:ring-[#0E4DA4] outline-none">
+                                <span class="text-[10px] text-slate-400 block mt-1">{{ __('اترك أي حقل فارغاً إذا كنت لا ترغب في ظهوره داخل صندوق الفاتورة.') }}</span>
+                            </div>
+                        </div>
+
+                        <!-- Live Invoice Box Preview (Matches Exact Invoice Layout) -->
+                        <div class="pt-3 border-t border-slate-100">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[11px] font-bold text-slate-600">{{ __('معاينة حية لشكل الصندوق أسفل الفاتورة المطبوعة (Live Invoice Preview):') }}</span>
+                                <span class="text-[10px] font-mono text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">{{ __('تحديث لحظي') }}</span>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-50/70 border border-dashed border-slate-300 max-w-xl space-y-2.5 text-[11px]">
+                                <!-- Tafqeet Preview -->
+                                <div x-show="showTafqeetOnInvoice" class="p-2.5 rounded-lg bg-white border border-slate-200">
+                                    <span class="text-[10px] font-bold text-slate-400 block">{{ __('المبلغ بالحروف (Amount in Words):') }}</span>
+                                    <span class="font-bold text-slate-900">{{ __('فقط تسعة آلاف ومائة وعشرون جنيه مصري لا غير') }}</span>
+                                </div>
+
+                                <!-- Bank Details Preview -->
+                                <div x-show="showBankOnInvoice" class="p-2.5 rounded-lg bg-white border border-slate-200 space-y-1">
+                                    <div class="font-bold text-slate-800 text-[10.5px]">{{ __('بيانات التحويل البنكي (Bank Details):') }}</div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-0.5 text-[10px] text-slate-600 font-mono">
+                                        <div x-show="bankName">
+                                            {{ __('البنك:') }} <strong class="text-slate-800" x-text="bankName"></strong>
+                                            <span x-show="bankBranch" class="text-slate-500" x-text="' - ' + bankBranch"></span>
+                                        </div>
+                                        <div x-show="bankSwift">SWIFT: <strong class="text-slate-800" dir="ltr" x-text="bankSwift"></strong></div>
+                                        <div x-show="bankAccountName" class="sm:col-span-2">{{ __('المستفيد:') }} <strong class="text-slate-800" x-text="bankAccountName"></strong></div>
+                                        <div x-show="bankAccountNumber" class="sm:col-span-2">{{ __('رقم الحساب:') }} <strong class="text-slate-900" dir="ltr" x-text="bankAccountNumber"></strong></div>
+                                        <div x-show="bankIban" class="sm:col-span-2">IBAN: <strong class="text-slate-900" dir="ltr" x-text="bankIban"></strong></div>
+                                        <div x-show="instapayAddress" class="sm:col-span-2">InstaPay: <strong class="text-slate-900" dir="ltr" x-text="instapayAddress"></strong></div>
+                                    </div>
+                                </div>
+
+                                <!-- Default Terms Preview -->
+                                <div class="text-[10.5px] text-slate-500 leading-relaxed pt-0.5">
+                                    <p x-text="invoiceTerms || '{{ __('تعتبر شهادات الفحص سارية فور استيفاء شروط السداد والاعتماد الفني.') }}'"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Invoice Defaults, Tax, Numbering & Print Options -->
+                    <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-5">
+                        <div class="border-b border-slate-100 pb-3">
+                            <h3 class="text-base font-extrabold text-slate-900">{{ __('إعدادات الفواتير الضريبية وشروط السداد (Invoice Preferences)') }}</h3>
+                            <p class="text-xs text-slate-500">{{ __('التحكم في الترقيم التلقائي، فترة الاستحقاق، الضريبة الافتراضية، الشروط المطبوعة، والختم الرسمي.') }}</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                            <!-- Invoice Prefix -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('بادئة ترقيم الفواتير') }}</label>
+                                <input type="text"
+                                       name="invoice_prefix"
+                                       value="{{ setting('invoice_prefix', 'INV') }}"
+                                       placeholder="INV"
+                                       dir="ltr"
+                                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono font-bold text-left focus:border-[#0E4DA4] outline-none">
+                                <span class="text-[10px] text-slate-400 block mt-0.5 font-mono">INV-{{ date('Y') }}-0001</span>
+                            </div>
+
+                            <!-- Default Due Days -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('مهلة الاستحقاق (أيام)') }}</label>
+                                <input type="number" min="0" max="365"
+                                       name="invoice_due_days"
+                                       value="{{ setting('invoice_due_days', 15) }}"
+                                       dir="ltr"
+                                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono font-bold text-left focus:border-[#0E4DA4] outline-none">
+                                <span class="text-[10px] text-slate-400 block mt-0.5">{{ __('تاريخ الاستحقاق التلقائي') }}</span>
+                            </div>
+
+                            <!-- Default Payment Method -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('طريقة السداد الافتراضية') }}</label>
+                                <select name="invoice_default_payment_method" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-bold focus:border-[#0E4DA4] outline-none bg-white">
+                                    <option value="cash" {{ setting('invoice_default_payment_method', 'cash') === 'cash' ? 'selected' : '' }}>{{ __('نقداً (كاش)') }}</option>
+                                    <option value="bank_transfer" {{ setting('invoice_default_payment_method') === 'bank_transfer' ? 'selected' : '' }}>{{ __('تحويل بنكي (Bank Transfer)') }}</option>
+                                    <option value="cheque" {{ setting('invoice_default_payment_method') === 'cheque' ? 'selected' : '' }}>{{ __('شيك مصرفي (Cheque)') }}</option>
+                                    <option value="other" {{ setting('invoice_default_payment_method') === 'other' ? 'selected' : '' }}>{{ __('أخرى') }}</option>
+                                </select>
+                            </div>
+
+                            <!-- Default VAT Synced Input -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('ضريبة القيمة المضافة (%)') }}</label>
+                                <input type="number" step="0.01" min="0" max="100"
+                                       x-model="defaultTaxRate"
+                                       placeholder="14"
+                                       dir="ltr"
+                                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono font-bold text-left focus:border-[#0E4DA4] outline-none">
+                                <span class="text-[10px] text-slate-400 block mt-0.5">{{ __('تُطبق تلقائياً عند الإنشاء') }}</span>
+                            </div>
+                        </div>
+
+                        <!-- Print Toggles: Tafqeet & Official Stamp -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 flex items-center justify-between gap-3">
+                                <div>
+                                    <span class="font-bold text-xs text-slate-900 block">{{ __('إظهار تفقيط المبلغ بالحروف (Amount in Words)') }}</span>
+                                    <span class="text-[11px] text-slate-500">{{ __('كتابة إجمالي الفاتورة باللغة العربية تلقائياً.') }}</span>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                                    <input type="checkbox" name="show_tafqeet_on_invoice" value="1" x-model="showTafqeetOnInvoice" class="sr-only peer">
+                                    <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#006837]"></div>
+                                </label>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 flex items-center justify-between gap-3">
+                                <div>
+                                    <span class="font-bold text-xs text-slate-900 block">{{ __('إظهار الختم والتوقيع المعتمد في الفاتورة') }}</span>
+                                    <span class="text-[11px] text-slate-500">{{ __('طباعة ختم الشركة وتوقيع المدير أسفل الفاتورة.') }}</span>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                                    <input type="checkbox" name="show_stamp_on_invoice" value="1" x-model="showStampOnInvoice" class="sr-only peer">
+                                    <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#006837]"></div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Default Invoice Terms -->
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('شروط السداد والاعتماد الافتراضية أسفل الفاتورة') }}</label>
+                                <input type="text"
+                                       name="invoice_default_terms"
+                                       x-model="invoiceTerms"
+                                       placeholder="{{ __('تعتبر شهادات الفحص سارية فور استيفاء شروط السداد والاعتماد الفني.') }}"
+                                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:border-[#0E4DA4] focus:ring-1 focus:ring-[#0E4DA4] outline-none">
+                            </div>
+
+                            <!-- Default Invoice Notes -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('ملاحظات افتراضية للفواتير الجديدة (اختياري)') }}</label>
+                                <input type="text"
+                                       name="invoice_default_notes"
+                                       value="{{ setting('invoice_default_notes', '') }}"
+                                       placeholder="{{ __('مثال: يرجى إرسال إيصال التحويل لإدارة الحسابات...') }}"
+                                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:border-[#0E4DA4] focus:ring-1 focus:ring-[#0E4DA4] outline-none">
+                            </div>
+
+                            <!-- Signatory Title -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('مسمى التوقيع والاعتماد أسفل الفاتورة') }}</label>
+                                <input type="text"
+                                       name="invoice_signatory_title"
+                                       value="{{ setting('invoice_signatory_title', 'إدارة الحسابات والختم الرسمي المعتمد') }}"
+                                       placeholder="{{ __('إدارة الحسابات والختم الرسمي المعتمد') }}"
+                                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:border-[#0E4DA4] focus:ring-1 focus:ring-[#0E4DA4] outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Quotations Defaults -->
+                    <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-5">
+                        <div class="border-b border-slate-100 pb-3">
+                            <h3 class="text-base font-extrabold text-slate-900">{{ __('الإعدادات الافتراضية لعروض الأسعار (Quotations Defaults)') }}</h3>
+                            <p class="text-xs text-slate-500">{{ __('تُملأ تلقائياً عند إنشاء عرض سعر جديد مع إمكانية تعديلها لكل عرض سعر.') }}</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <!-- Quotation Prefix -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('بادئة ترقيم عروض الأسعار') }}</label>
+                                <input type="text"
+                                       name="quotation_prefix"
+                                       value="{{ setting('quotation_prefix', 'QUO') }}"
+                                       placeholder="QUO"
+                                       dir="ltr"
+                                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono font-bold text-left focus:border-[#0E4DA4] outline-none">
+                                <span class="text-[10px] text-slate-400 block mt-0.5 font-mono">QUO-{{ date('Y') }}-0001</span>
+                            </div>
+
+                            <!-- Quotation Validity Days -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('مدة صلاحية عرض السعر (أيام)') }}</label>
+                                <input type="number" min="1" max="365"
+                                       name="quotation_validity_days"
+                                       value="{{ setting('quotation_validity_days', 30) }}"
+                                       dir="ltr"
+                                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono font-bold text-left focus:border-[#0E4DA4] outline-none">
+                            </div>
+
+                            <!-- Default Payment Terms -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('شروط الدفع الافتراضية لعرض السعر') }}</label>
+                                <input type="text"
+                                       name="quotation_default_payment_terms"
+                                       value="{{ setting('quotation_default_payment_terms', 'سداد 50% مقدم و 50% عند تسليم الشهادات') }}"
+                                       class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:border-[#0E4DA4] outline-none">
+                            </div>
+
+                            <!-- Default General Terms & Conditions -->
+                            <div class="md:col-span-3">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">{{ __('الشروط والأحكام العامة الافتراضية لعروض الأسعار') }}</label>
+                                <textarea name="quotation_default_terms" rows="3"
+                                          class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:border-[#0E4DA4] outline-none">{{ setting('quotation_default_terms', "1. الأسعار سارية لمدة 30 يوماً من تاريخه.\n2. تلتزم الشركة بتقديم أوزان المعايرة المعتمدة وسائقين مرخصين أثناء الاختبارات.\n3. تسلم الشهادات خلال 48 ساعة من تاريخ إتمام الفحص واعتماده.") }}</textarea>
+                            </div>
                         </div>
                     </div>
                 </div>

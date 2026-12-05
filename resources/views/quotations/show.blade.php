@@ -260,6 +260,42 @@
                         <p class="text-slate-700 whitespace-pre-line">{{ $quotation->scope_of_work }}</p>
                     </div>
                 @endif
+
+                @php
+                    $qBankName = setting('bank_name', 'البنك الأهلي المصري (NBE)');
+                    $qBankBranch = setting('bank_branch');
+                    $qBankAccName = setting('bank_account_name');
+                    $qBankAccNo = setting('bank_account_number');
+                    $qBankSwift = setting('bank_swift', 'NBEGEGCX');
+                    $qBankIban = setting('bank_iban', 'EG940003000000000123456789001');
+                    $qInstapay = setting('instapay_address');
+                    $qHasBank = filled($qBankName) || filled($qBankBranch) || filled($qBankAccName) || filled($qBankAccNo) || filled($qBankSwift) || filled($qBankIban) || filled($qInstapay);
+                @endphp
+                @if(setting('show_bank_details_on_quotation', false) && $qHasBank)
+                    <div class="p-2.5 rounded-lg border border-slate-200 space-y-1">
+                        <div class="font-bold text-slate-800 text-[11px]">{{ __('بيانات التحويل البنكي (Bank Details):') }}</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-0.5 text-[10.5px] text-slate-600 font-mono">
+                            @if(filled($qBankName))
+                                <div>{{ __('البنك:') }} <strong class="text-slate-800">{{ $qBankName }}</strong>{{ filled($qBankBranch) ? ' - ' . $qBankBranch : '' }}</div>
+                            @endif
+                            @if(filled($qBankSwift))
+                                <div>SWIFT: <strong class="text-slate-800" dir="ltr">{{ $qBankSwift }}</strong></div>
+                            @endif
+                            @if(filled($qBankAccName))
+                                <div class="sm:col-span-2">{{ __('المستفيد:') }} <strong class="text-slate-800">{{ $qBankAccName }}</strong></div>
+                            @endif
+                            @if(filled($qBankAccNo))
+                                <div class="sm:col-span-2">{{ __('رقم الحساب:') }} <strong class="text-slate-900" dir="ltr">{{ $qBankAccNo }}</strong></div>
+                            @endif
+                            @if(filled($qBankIban))
+                                <div class="sm:col-span-2">IBAN: <strong class="text-slate-900" dir="ltr">{{ $qBankIban }}</strong></div>
+                            @endif
+                            @if(filled($qInstapay))
+                                <div class="sm:col-span-2">InstaPay: <strong class="text-slate-900" dir="ltr">{{ $qInstapay }}</strong></div>
+                            @endif
+                        </div>
+                    </div>
+                @endif
             </div>
 
             <!-- Financial Calculation Table on Right -->
