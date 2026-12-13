@@ -523,5 +523,49 @@
         </div>
     @endif
 
+    <!-- Linked ISO Records (Submissions & CAPAs) -->
+    <div class="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden">
+        <div class="p-4 border-b border-slate-100 flex items-center justify-between flex-wrap gap-2">
+            <div>
+                <h3 class="font-bold text-slate-900 text-sm">{{ __('سجل الأيزو والامتثال المرتبط بالعميل (ISO IMS)') }}</h3>
+                <p class="text-[11px] text-slate-500">{{ __('النماذج الرقمية وحالات عدم المطابقة CAPA المرتبطة بهذا العميل') }}</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <a href="{{ route('iso.forms') }}" class="px-3 py-1.5 rounded-lg bg-[#0E4DA4] text-white font-bold text-xs">{{ __('+ نموذج رقمي') }}</a>
+                <a href="{{ route('iso.audits') }}" class="px-3 py-1.5 rounded-lg bg-[#006837] text-white font-bold text-xs">{{ __('التدقيق و CAPA') }}</a>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x md:divide-x-reverse divide-slate-100 text-xs">
+            <div class="p-4 space-y-2">
+                <h4 class="font-bold text-slate-700">{{ __('النماذج والسجلات الرقمية') }} ({{ $customer->isoSubmissions->count() }})</h4>
+                @forelse($customer->isoSubmissions as $sub)
+                    <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-100">
+                        <div>
+                            <span class="font-mono font-bold text-[#0E4DA4]">{{ $sub->submission_number }}</span>
+                            <span class="text-slate-600 block text-[11px]">{{ $sub->template?->title }}</span>
+                        </div>
+                        <a href="{{ route('iso.submissions.pdf', $sub) }}" target="_blank" class="px-2 py-1 rounded border border-slate-200 bg-white text-[#0E4DA4] font-bold text-[11px]">PDF</a>
+                    </div>
+                @empty
+                    <p class="text-slate-400 text-[11px]">{{ __('لا توجد سجلات أيزو مرتبطة بهذا العميل.') }}</p>
+                @endforelse
+            </div>
+            <div class="p-4 space-y-2">
+                <h4 class="font-bold text-slate-700">{{ __('حالات عدم المطابقة (CAPA)') }} ({{ $customer->isoCapas->count() }})</h4>
+                @forelse($customer->isoCapas as $capa)
+                    <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-100">
+                        <div>
+                            <span class="font-mono font-bold text-[#0E4DA4]">{{ $capa->capa_number }}</span>
+                            <span class="text-slate-700 font-semibold block text-[11px]">{{ $capa->title }}</span>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold {{ $capa->status === 'closed' ? 'bg-emerald-50 text-[#006837]' : 'bg-amber-50 text-amber-800' }}">{{ $capa->status }}</span>
+                    </div>
+                @empty
+                    <p class="text-slate-400 text-[11px]">{{ __('لا توجد حالات CAPA مرتبطة بهذا العميل.') }}</p>
+                @endforelse
+            </div>
+        </div>
+    </div>
+
 </div>
 @endsection

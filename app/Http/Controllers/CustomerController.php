@@ -64,6 +64,9 @@ class CustomerController extends Controller
             'inspections' => fn ($q) => $q->with('inspector')->latest('inspection_date')->latest('id'),
             'certificates' => fn ($q) => $q->latest('thorough_examination_date')->latest('id'),
             'invoices' => fn ($q) => $q->latest('invoice_date')->latest('id'),
+            'isoSubmissions' => fn ($q) => $q->with('template')->latest('submission_date')->latest('id'),
+            'isoCapas' => fn ($q) => $q->with('assignee')->latest('id'),
+            'isoAudits' => fn ($q) => $q->latest('audit_date')->latest('id'),
         ]);
 
         $summary = [

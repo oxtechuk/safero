@@ -69,4 +69,19 @@ class Customer extends Model
     {
         return $this->hasMany(InspectionTask::class);
     }
+
+    public function isoSubmissions(): HasMany
+    {
+        return $this->hasMany(IsoFormSubmission::class);
+    }
+
+    public function isoCapas(): HasMany
+    {
+        return $this->hasMany(IsoCapa::class);
+    }
+
+    public function isoAudits(): HasMany
+    {
+        return $this->hasMany(IsoAudit::class);
+    }
 }

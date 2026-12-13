@@ -305,6 +305,17 @@
                         <span class="text-[11px] text-slate-400 font-en block mt-0.5">Expenses &amp; Costs</span>
                     </div>
 
+                    <!-- 8b. ISO Management System (نظام إدارة الأيزو المتكامل) -->
+                    <div class="app-item flex flex-col items-center group cursor-pointer text-center w-28 sm:w-36" data-name="iso أيزو جودة سلامة تدقيق معايرة مخاطر ims">
+                        <a href="{{ route('iso.index') }}" class="app-card-btn w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-2xl shadow-[0_8px_20px_rgba(0,0,0,0.06)] border border-slate-100 flex items-center justify-center p-2 sm:p-2.5 hover:shadow-lg transition">
+                            <img src="{{ asset('branding/IsoOx-icons/quality_control.svg') }}" class="w-14 h-14 sm:w-16 sm:h-16 object-contain transition-transform duration-200 group-hover:scale-110" alt="ISO IMS">
+                        </a>
+                        <span class="text-xs sm:text-sm font-bold text-slate-800 mt-2.5 block leading-tight group-hover:text-[#0E4DA4] transition">
+                            {{ __('إدارة الأيزو') }}
+                        </span>
+                        <span class="text-[11px] text-slate-400 font-en block mt-0.5">ISO IMS</span>
+                    </div>
+
                     <!-- 9. Settings & System (إعدادات النظام والمنظومة) -->
                     <div class="app-item flex flex-col items-center group cursor-pointer text-center w-28 sm:w-36" data-name="settings إعدادات النظام تهيئة مستخدمين مستخدمون صلاحيات">
                         <a href="{{ route('settings.index') }}" class="app-card-btn w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-2xl shadow-[0_8px_20px_rgba(0,0,0,0.06)] border border-slate-100 flex items-center justify-center p-2 sm:p-2.5 hover:shadow-lg transition">

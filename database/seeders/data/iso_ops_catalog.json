@@ -1,0 +1,929 @@
+{
+  "job_descriptions": [
+    {
+      "code": "SAF-F-14/01",
+      "title": "المدير العام (General Manager)",
+      "department": "الإدارة العليا",
+      "reportsTo": "مجلس الإدارة / الشركاء",
+      "education": "بكالوريوس هندسة أو إدارة أعمال (يفضل ماجستير)",
+      "experience": "15 سنة خبرة قيادية في الاستشارات أو التفتيش الهندسي",
+      "responsibilities": [
+        "اعتماد السياسة المتكاملة والأهداف الاستراتيجية وتوفير الموارد.",
+        "رئاسة اجتماعات مراجعة الإدارة الدورية SAF-P-13.",
+        "ضمان الحياد والاستقلالية التامة ومنع أي ضغوط تجارية على أعمال الفحص والتدريب."
+      ],
+      "competencies": [
+        {
+          "name": "القيادة الاستراتيجية وحوكمة الأنظمة",
+          "requiredLevel": 4
+        },
+        {
+          "name": "إدارة المخاطر واتخاذ القرار",
+          "requiredLevel": 4
+        },
+        {
+          "name": "فهم متطلبات ISO 9001/14001/45001/21001/17020",
+          "requiredLevel": 3
+        }
+      ],
+      "linkedProcedures": [
+        "SAF-P-03",
+        "SAF-P-08",
+        "SAF-P-13",
+        "SAF-P-17"
+      ]
+    },
+    {
+      "code": "SAF-F-14/02",
+      "title": "ممثل الإدارة لنظام الإدارة المتكامل (IMS Management Rep)",
+      "department": "الجودة والامتثال",
+      "reportsTo": "المدير العام",
+      "education": "بكالوريوس هندسة أو علوم + شهادة Lead Auditor متكامل",
+      "experience": "10 سنوات خبرة في أنظمة الإدارة المتكاملة",
+      "responsibilities": [
+        "ضمان إنشاء وتطبيق وصيانة عمليات النظام المتكامل وفق المواصفات الأربع و17020.",
+        "رفع تقارير الأداء والامتثال ونتائج التدقيق لمراجعة الإدارة.",
+        "إدارة التغيير وتنسيق التدقيقات الخارجية وجهات الاعتماد."
+      ],
+      "competencies": [
+        {
+          "name": "تكامل المواصفات القياسية HLS",
+          "requiredLevel": 4
+        },
+        {
+          "name": "التدقيق الداخلي وقيادة فرق التدقيق",
+          "requiredLevel": 4
+        },
+        {
+          "name": "إدارة المخاطر والتغيير MOC",
+          "requiredLevel": 4
+        }
+      ],
+      "linkedProcedures": [
+        "SAF-P-01",
+        "SAF-P-04",
+        "SAF-P-12",
+        "SAF-P-13",
+        "SAF-P-16"
+      ]
+    },
+    {
+      "code": "SAF-F-14/03",
+      "title": "مدير الجودة والامتثال",
+      "department": "الجودة والامتثال",
+      "reportsTo": "ممثل الإدارة / المدير العام",
+      "education": "بكالوريوس هندسة أو علوم إدارية + دبلوم جودة شاملة",
+      "experience": "7 سنوات خبرة في إدارة الجودة والتدقيق",
+      "responsibilities": [
+        "إدارة برنامج التدقيق الداخلي السنوي ومتابعة إغلاق حالات عدم المطابقة CAPA.",
+        "مراقبة رضا العملاء والشكاوى والتظلمات وتحليل مؤشرات الأداء.",
+        "التنسيق الشهري لسجل المتطلبات القانونية وتقييم الامتثال."
+      ],
+      "competencies": [
+        {
+          "name": "تحليل السبب الجذري وCAPA",
+          "requiredLevel": 4
+        },
+        {
+          "name": "التدقيق الداخلي ISO 19011",
+          "requiredLevel": 4
+        },
+        {
+          "name": "ضبط الوثائق والسجلات",
+          "requiredLevel": 4
+        }
+      ],
+      "linkedProcedures": [
+        "SAF-P-01",
+        "SAF-P-02",
+        "SAF-P-12",
+        "SAF-P-14",
+        "SAF-P-22",
+        "SAF-P-23"
+      ]
+    },
+    {
+      "code": "SAF-F-14/04",
+      "title": "منسق الوثائق والسجلات (Document Controller)",
+      "department": "الجودة والامتثال",
+      "reportsTo": "مدير الجودة والامتثال",
+      "education": "مؤهل عالٍ مناسب",
+      "experience": "3 سنوات خبرة في مراقبة الوثائق والأرشفة الرقمية",
+      "responsibilities": [
+        "إدارة سجل الوثائق المعتمدة SAF-F-01 وطلبات التعديل SAF-F-02.",
+        "ضمان توزيع الإصدارات المحدثة وسحب الوثائق الملغاة وحفظ السجلات SAF-F-04."
+      ],
+      "competencies": [
+        {
+          "name": "نظم الترميز وضبط الوثائق",
+          "requiredLevel": 3
+        },
+        {
+          "name": "الأرشفة الإلكترونية وأمن البيانات",
+          "requiredLevel": 3
+        }
+      ],
+      "linkedProcedures": [
+        "SAF-P-01",
+        "SAF-P-02"
+      ]
+    },
+    {
+      "code": "SAF-F-14/05",
+      "title": "مدير إدارة الفحص والتفتيش (Technical Inspection Manager)",
+      "department": "إدارة الفحص",
+      "reportsTo": "المدير العام",
+      "education": "بكالوريوس هندسة ميكانيكا أو كهرباء + اعتمادات فحص دولية (LEEA/ASNT)",
+      "experience": "10 سنوات خبرة في فحص معدات الرفع والهندسة الصناعية",
+      "responsibilities": [
+        "الإشراف الفني على كافة أنشطة الفحص وفق ISO/IEC 17020 وإجراءات SAF-P-30/31.",
+        "تقييم ومنح التفويض الفني للمفتشين SAF-F-87 وتنفيذ المراقبة الميدانية.",
+        "اعتماد تقارير الفحص النهائية وضمان معايرة أجهزة القياس."
+      ],
+      "competencies": [
+        {
+          "name": "معايير فحص معدات الرفع LOLER / ASME",
+          "requiredLevel": 4
+        },
+        {
+          "name": "نظام ISO/IEC 17020 والحيادية",
+          "requiredLevel": 4
+        },
+        {
+          "name": "مراقبة الكفاءة الفنية والمراجعة النظيرة",
+          "requiredLevel": 4
+        }
+      ],
+      "linkedProcedures": [
+        "SAF-P-21",
+        "SAF-P-30",
+        "SAF-P-31",
+        "SAF-P-41"
+      ]
+    },
+    {
+      "code": "SAF-F-14/06",
+      "title": "كبير مفتشي معدات الرفع",
+      "department": "إدارة الفحص",
+      "reportsTo": "مدير إدارة الفحص",
+      "education": "بكالوريوس هندسة ميكانيكا + شهادة LEEA المعتمدة",
+      "experience": "7 سنوات خبرة ميدانية في فحص الأوناش وملحقات الرفع",
+      "responsibilities": [
+        "تنفيذ الفحوصات المعقدة واختبارات الحمل وإعداد التقارير الفنية SAF-F-60.",
+        "المراجعة الفنية لتقارير المفتشين وتنفيذ الملاحظات الميدانية Witnessing."
+      ],
+      "competencies": [
+        {
+          "name": "الفحص البصري واختبارات الحمل وNDT",
+          "requiredLevel": 4
+        },
+        {
+          "name": "تحليل مخاطر الوظيفة JSA وتصاريح العمل",
+          "requiredLevel": 3
+        }
+      ],
+      "linkedProcedures": [
+        "SAF-P-30",
+        "SAF-P-33",
+        "SAF-P-41"
+      ]
+    },
+    {
+      "code": "SAF-F-14/07",
+      "title": "مفتش معدات رفع ومعايرة ميداني",
+      "department": "إدارة الفحص",
+      "reportsTo": "كبير مفتشي معدات الرفع",
+      "education": "بكالوريوس هندسة أو دبلوم فني متخصص + تأهيل LEEA",
+      "experience": "3 سنوات في الفحص الميداني",
+      "responsibilities": [
+        "إعداد JSA قبل المهمة وتنفيذ فحص معدات الرفع وفق SAF-F-59.",
+        "التحقق من صلاحية معايرة الأجهزة المستخدمة قبل الانتقال للموقع."
+      ],
+      "competencies": [
+        {
+          "name": "تشغيل أدوات القياس والفحص البيني",
+          "requiredLevel": 3
+        },
+        {
+          "name": "الالتزام بالسلامة الميدانية PPE & PTW",
+          "requiredLevel": 3
+        },
+        {
+          "name": "الحياد والسرية وتجنب تضارب المصالح",
+          "requiredLevel": 3
+        }
+      ],
+      "linkedProcedures": [
+        "SAF-P-17",
+        "SAF-P-21",
+        "SAF-P-30",
+        "SAF-P-33"
+      ]
+    },
+    {
+      "code": "SAF-F-14/08",
+      "title": "مسؤول أجهزة الفحص والمعايرة",
+      "department": "إدارة الفحص",
+      "reportsTo": "مدير إدارة الفحص",
+      "education": "بكالوريوس هندسة أو علوم تطبيقية",
+      "experience": "4 سنوات في المترولوجيا والمعايرة",
+      "responsibilities": [
+        "إدارة خطة المعايرة السنوية SAF-F-39 وتنفيذ الفحوصات البينية SAF-F-40.",
+        "التنسيق مع مختبرات المعايرة المعتمدة ISO 17025 وعزل الأجهزة غير المطابقة SAF-F-41."
+      ],
+      "competencies": [
+        {
+          "name": "تتبعية القياس وإدارة خطط المعايرة",
+          "requiredLevel": 4
+        },
+        {
+          "name": "حساب عدم اليقين وتقييم الأثر الرجعي",
+          "requiredLevel": 3
+        }
+      ],
+      "linkedProcedures": [
+        "SAF-P-21",
+        "SAF-P-20"
+      ]
+    },
+    {
+      "code": "SAF-F-14/09",
+      "title": "مدير إدارة التدريب والتعليم (ISO 21001)",
+      "department": "إدارة التدريب",
+      "reportsTo": "المدير العام",
+      "education": "مؤهل عالٍ + شهادة TOT متقدمة وإدارة الجودة التعليمية",
+      "experience": "8 سنوات في إدارة البرامج التدريبية وتطوير المناهج",
+      "responsibilities": [
+        "اعتماد تصميم الحقائب التدريبية SAF-P-27 وضمان تطبيق معايير ISO 21001.",
+        "متابعة كفاءة المدربين وتقييم رضا المتعلمين وفاعلية التدريب.",
+        "ضمان تطبيق سياسات الإتاحة والشمولية والملكية الفكرية."
+      ],
+      "competencies": [
+        {
+          "name": "تصميم المناهج وتقييم مخرجات التعلم",
+          "requiredLevel": 4
+        },
+        {
+          "name": "تطبيق متطلبات ISO 21001:2025",
+          "requiredLevel": 4
+        }
+      ],
+      "linkedProcedures": [
+        "SAF-P-27",
+        "SAF-P-28",
+        "SAF-P-29",
+        "SAF-P-22"
+      ]
+    },
+    {
+      "code": "SAF-F-14/10",
+      "title": "مدرب أول ومطور مناهج تدريبية",
+      "department": "إدارة التدريب",
+      "reportsTo": "مدير إدارة التدريب",
+      "education": "مؤهل جامعي + شهادة مدرب معتمد TOT + تخصص فني",
+      "experience": "5 سنوات في التدريب المهني والإداري",
+      "responsibilities": [
+        "تطوير الحقائب التدريبية وتنفيذ الدورات الحضورية والإلكترونية.",
+        "إعداد وتصحيح الاختبارات القبلية والبعدية وتوثيق ملاحظات المتعلمين."
+      ],
+      "competencies": [
+        {
+          "name": "مهارات العرض والإلقاء والتيسير",
+          "requiredLevel": 4
+        },
+        {
+          "name": "الأمانة العلمية والملكية الفكرية",
+          "requiredLevel": 3
+        }
+      ],
+      "linkedProcedures": [
+        "SAF-P-27",
+        "SAF-P-28",
+        "SAF-P-25"
+      ]
+    },
+    {
+      "code": "SAF-F-14/11",
+      "title": "منسق التدريب وشؤون المتعلمين",
+      "department": "إدارة التدريب",
+      "reportsTo": "مدير إدارة التدريب",
+      "education": "بكالوريوس إدارة أو تربية",
+      "experience": "3 سنوات في تنسيق التدريب وخدمات المتدربين",
+      "responsibilities": [
+        "إدارة تسجيل المتعلمين SAF-F-57 وترتيبات الإتاحة والشمولية SAF-F-58.",
+        "إصدار الشهادات المرقمة SAF-F-55 وتجميع تقييمات الدورات SAF-F-43."
+      ],
+      "competencies": [
+        {
+          "name": "إدارة لوجستيات التدريب والمنصات",
+          "requiredLevel": 3
+        },
+        {
+          "name": "خدمة ودعم المتعلمين ذوي الاحتياجات الخاصة",
+          "requiredLevel": 3
+        }
+      ],
+      "linkedProcedures": [
+        "SAF-P-28",
+        "SAF-P-29",
+        "SAF-P-22"
+      ]
+    },
+    {
+      "code": "SAF-F-14/12",
+      "title": "مدير إدارة الاستشارات",
+      "department": "إدارة الاستشارات",
+      "reportsTo": "المدير العام",
+      "education": "ماجستير إدارة أعمال أو هندسة صناعية",
+      "experience": "10 سنوات في قيادة مشاريع تأهيل أنظمة الإدارة والأيزو",
+      "responsibilities": [
+        "قيادة وتخطيط المشاريع الاستشارية SAF-P-26 ومراجعة المخرجات فنياً.",
+        "التنسيق مع إدارة الفحص لضمان الفصل التام ومنع تضارب المصالح."
+      ],
+      "competencies": [
+        {
+          "name": "تأهيل أنظمة الإدارة المتكاملة",
+          "requiredLevel": 4
+        },
+        {
+          "name": "إدارة المشاريع والتعاقدات الاستشارية",
+          "requiredLevel": 4
+        }
+      ],
+      "linkedProcedures": [
+        "SAF-P-19",
+        "SAF-P-26",
+        "SAF-P-17"
+      ]
+    },
+    {
+      "code": "SAF-F-14/13",
+      "title": "مستشار أنظمة الإدارة (Lead Consultant)",
+      "department": "إدارة الاستشارات",
+      "reportsTo": "مدير إدارة الاستشارات",
+      "education": "بكالوريوس هندسة أو علوم إدارية + شهادة Lead Auditor",
+      "experience": "5 سنوات في الاستشارات الإدارية والفنية",
+      "responsibilities": [
+        "إجراء تحليل الفجوات Gap Analysis وبناء الوثائق والإجراءات للعملاء.",
+        "رفع تقارير التقدم الدورية SAF-F-49 وإغلاق المشروع عبر SAF-F-50."
+      ],
+      "competencies": [
+        {
+          "name": "تصميم العمليات وكتابة الإجراءات",
+          "requiredLevel": 4
+        },
+        {
+          "name": "التواصل الفعال مع العملاء وحماية السرية",
+          "requiredLevel": 3
+        }
+      ],
+      "linkedProcedures": [
+        "SAF-P-26",
+        "SAF-P-18"
+      ]
+    },
+    {
+      "code": "SAF-F-14/14",
+      "title": "مسؤول البيئة والسلامة والصحة المهنية (HSE Officer)",
+      "department": "الجودة وHSE",
+      "reportsTo": "ممثل الإدارة / المدير العام",
+      "education": "بكالوريوس هندسة أو علوم + دبلومة NEBOSH / أخصائي سلامة معتمد",
+      "experience": "5 سنوات في إدارة السلامة والبيئة",
+      "responsibilities": [
+        "قيادة تقييم المخاطر المهنية HIRA والجوانب البيئية وإصدار تصاريح العمل PTW.",
+        "تنفيذ التفتيش الشهري وتجارب الطوارئ والتحقيق في الحوادث SAF-P-35.",
+        "مراقبة الامتثال القانوني البيئي والمهني ومشاركة العاملين."
+      ],
+      "competencies": [
+        {
+          "name": "تقييم المخاطر المهنية HIRA والجوانب البيئية",
+          "requiredLevel": 4
+        },
+        {
+          "name": "التحقيق في الحوادث وإدارة الطوارئ",
+          "requiredLevel": 4
+        },
+        {
+          "name": "التشريعات البيئية والسلامة المهنية",
+          "requiredLevel": 4
+        }
+      ],
+      "linkedProcedures": [
+        "SAF-P-05",
+        "SAF-P-06",
+        "SAF-P-11",
+        "SAF-P-32",
+        "SAF-P-33",
+        "SAF-P-34",
+        "SAF-P-35",
+        "SAF-P-36"
+      ]
+    },
+    {
+      "code": "SAF-F-14/15",
+      "title": "مسؤول الموارد البشرية وشؤون العاملين",
+      "department": "الموارد البشرية والمشتريات",
+      "reportsTo": "المدير العام",
+      "education": "بكالوريوس إدارة موارد بشرية أو حقوق أو تجارة",
+      "experience": "6 سنوات في الموارد البشرية وقانون العمل المصري",
+      "responsibilities": [
+        "إدارة التوظيف والتهيئة SAF-P-39 والتعاقد مع الخبراء الخارجيين SAF-P-40.",
+        "تتبع مصفوفة الكفاءات والتدريب وتقييم الأداء السنوي SAF-P-42.",
+        "تطبيق قانون العمل رقم 14 لسنة 2025 في الإجازات والانضباط والتظلمات."
+      ],
+      "competencies": [
+        {
+          "name": "قانون العمل المصري 14/2025 والتأمينات",
+          "requiredLevel": 4
+        },
+        {
+          "name": "إدارة الكفاءات والتدريب وتقييم الأداء",
+          "requiredLevel": 4
+        }
+      ],
+      "linkedProcedures": [
+        "SAF-P-09",
+        "SAF-P-39",
+        "SAF-P-40",
+        "SAF-P-42",
+        "SAF-P-43"
+      ]
+    },
+    {
+      "code": "SAF-F-14/16",
+      "title": "مسؤول المشتريات والموردين",
+      "department": "الموارد البشرية والمشتريات",
+      "reportsTo": "مسؤول الموارد البشرية / الإدارة المالية",
+      "education": "بكالوريوس تجارة أو إدارة أعمال",
+      "experience": "4 سنوات في المشتريات وسلاسل الإمداد",
+      "responsibilities": [
+        "تأهيل الموردين ومختبرات المعايرة SAF-F-36 وحفظ القائمة المعتمدة SAF-F-37.",
+        "تنفيذ التقييم السنوي لأداء الموردين SAF-F-38 بالتنسيق مع الجودة وHSE."
+      ],
+      "competencies": [
+        {
+          "name": "تقييم الموردين والتفاوض التعاقدي",
+          "requiredLevel": 3
+        },
+        {
+          "name": "اشتراطات السلامة والبيئة في المشتريات",
+          "requiredLevel": 3
+        }
+      ],
+      "linkedProcedures": [
+        "SAF-P-20",
+        "SAF-P-38"
+      ]
+    },
+    {
+      "code": "SAF-F-14/17",
+      "title": "مدير تطوير الأعمال ومراجعة العقود",
+      "department": "إدارة الاستشارات",
+      "reportsTo": "المدير العام",
+      "education": "بكالوريوس إدارة أعمال أو هندسة + MBA",
+      "experience": "6 سنوات في المبيعات الفنية وتطوير الأعمال B2B",
+      "responsibilities": [
+        "استقبال طلبات العملاء وإعداد العروض الفنية والمالية ومراجعة العقود SAF-P-19.",
+        "التأكد من عدم وجود تضارب مصالح قبل التعاقد على خدمات الفحص أو الاستشارات."
+      ],
+      "competencies": [
+        {
+          "name": "مراجعة العقود والمتطلبات الفنية",
+          "requiredLevel": 4
+        },
+        {
+          "name": "إدارة علاقات العملاء والحيادية التجارية",
+          "requiredLevel": 3
+        }
+      ],
+      "linkedProcedures": [
+        "SAF-P-19",
+        "SAF-P-22"
+      ]
+    }
+  ],
+  "audits": [
+    {
+      "id": "AUD-01",
+      "code": "AUD-2026-09",
+      "title": "التدقيق الداخلي لإدارة التدريب والتعليم (ISO 21001 & 9001)",
+      "auditType": "internal",
+      "standards": [
+        "ISO21001",
+        "ISO9001"
+      ],
+      "department": "إدارة التدريب",
+      "leadAuditor": "م. كريم عبد الرحمن",
+      "scheduledDate": "2026-11-18",
+      "completedDate": "2026-11-20",
+      "reportDueDate": "2026-11-27",
+      "status": "report_pending",
+      "findingsMajor": 0,
+      "findingsMinor": 2,
+      "observations": 3
+    },
+    {
+      "id": "AUD-02",
+      "code": "AUD-2026-10",
+      "title": "التدقيق الداخلي للبيئة والسلامة المهنية والمقاولين",
+      "auditType": "internal",
+      "standards": [
+        "ISO14001",
+        "ISO45001"
+      ],
+      "department": "الجودة وHSE",
+      "leadAuditor": "م. عمر الفاروق",
+      "scheduledDate": "2026-12-05",
+      "reportDueDate": "2026-12-12",
+      "status": "scheduled",
+      "findingsMajor": 0,
+      "findingsMinor": 0,
+      "observations": 0
+    },
+    {
+      "id": "AUD-03",
+      "code": "AUD-2026-08",
+      "title": "التدقيق الداخلي على إدارة الفحص والمعايرة (17020 & 9001)",
+      "auditType": "internal",
+      "standards": [
+        "ISO17020",
+        "ISO9001"
+      ],
+      "department": "إدارة الفحص",
+      "leadAuditor": "م. كريم عبد الرحمن",
+      "scheduledDate": "2026-10-20",
+      "completedDate": "2026-10-22",
+      "reportDueDate": "2026-10-29",
+      "reportSubmittedDate": "2026-10-27",
+      "status": "closed",
+      "findingsMajor": 1,
+      "findingsMinor": 1,
+      "observations": 2
+    },
+    {
+      "id": "AUD-04",
+      "code": "AUD-EXT-2026-12",
+      "title": "زيارة المتابعة الدورية لهيئة الاعتماد والمنح (Surveillance)",
+      "auditType": "surveillance",
+      "standards": [
+        "ISO9001",
+        "ISO14001",
+        "ISO45001",
+        "ISO21001"
+      ],
+      "department": "كافة الإدارات",
+      "leadAuditor": "جهة المنح المعتمدة",
+      "scheduledDate": "2026-12-22",
+      "reportDueDate": "2027-01-05",
+      "status": "scheduled",
+      "findingsMajor": 0,
+      "findingsMinor": 0,
+      "observations": 0
+    }
+  ],
+  "capas": [
+    {
+      "id": "CAPA-01",
+      "code": "CAPA-2026-011",
+      "sourceType": "audit",
+      "sourceRef": "AUD-2026-08",
+      "department": "إدارة الفحص",
+      "severity": "major",
+      "standards": [
+        "ISO17020",
+        "ISO9001"
+      ],
+      "description": "تأخر توثيق الفحص البيني الشهري لجهاز شد الأحمال EQ-INS-004 قبل مهمة ميدانية.",
+      "rootCause": "غياب آلية تنبيه آلي مسبقة وربط صرف الأجهزة بصلاحية الفحص البيني.",
+      "correctiveAction": "تفعيل تنبيه آلي قبل الاستحقاق بـ 7 أيام وتطبيق قائمة تحقق صرف الأجهزة.",
+      "owner": "م. طارق المنشاوي",
+      "openedDate": "2026-10-27",
+      "dueDate": "2026-11-26",
+      "effectivenessCheckDue": "2027-01-15",
+      "effectivenessVerified": false,
+      "status": "in_progress"
+    },
+    {
+      "id": "CAPA-02",
+      "code": "CAPA-2026-012",
+      "sourceType": "complaint",
+      "sourceRef": "CMP-2026-04",
+      "department": "إدارة التدريب",
+      "severity": "minor",
+      "standards": [
+        "ISO21001",
+        "ISO9001"
+      ],
+      "description": "تأخر إتاحة نسخة إلكترونية متوافقة مع قارئ الشاشة لأحد المتدربين ذوي الإعاقة البصرية.",
+      "rootCause": "عدم إدراج بند مراجعة الترتيبات التيسيرية قبل بدء الدورة بـ 5 أيام عمل في SAF-F-58.",
+      "correctiveAction": "تحديث قائمة مراجعة تجهيز الدورة SAF-P-29 وإلزام مراجعة احتياجات الإتاحة مبكراً.",
+      "owner": "د. ندى الجندي",
+      "openedDate": "2026-11-05",
+      "dueDate": "2026-12-06",
+      "effectivenessCheckDue": "2027-02-06",
+      "effectivenessVerified": false,
+      "status": "in_progress"
+    },
+    {
+      "id": "CAPA-03",
+      "code": "CAPA-2026-009",
+      "sourceType": "incident",
+      "sourceRef": "INC-2026-03",
+      "department": "الجودة وHSE",
+      "severity": "minor",
+      "standards": [
+        "ISO45001"
+      ],
+      "description": "عدم تثبيت كابلات جهاز العرض في قاعة A بغطاء حماية أرضي مما تسبب في تعثر وشيك.",
+      "rootCause": "تغيير توزيع الطاولات دون فحص سلامة المسارات الأرضية بعد إعادة الترتيب.",
+      "correctiveAction": "تركيب أغطية كابلات صفراء قياسية وإدراج البند في فحص القاعات SAF-WI-06.",
+      "owner": "أ. سلمى الشافعي",
+      "openedDate": "2026-09-12",
+      "dueDate": "2026-10-12",
+      "closedDate": "2026-10-08",
+      "effectivenessCheckDue": "2026-12-01",
+      "effectivenessVerified": false,
+      "status": "pending_verification"
+    }
+  ],
+  "calibrations": [
+    {
+      "id": "CAL-01",
+      "assetCode": "EQ-INS-001",
+      "name": "جهاز قياس الأحمال الرقمي (Load Cell 25T)",
+      "department": "إدارة الفحص",
+      "serialNumber": "LC-25T-88412",
+      "lastCalibrationDate": "2025-11-20",
+      "nextCalibrationDate": "2026-11-20",
+      "interimCheckDue": "2026-12-01",
+      "provider": "المعهد القومي للمعايرة (NIS)",
+      "location": "مخزن أجهزة الفحص - المعادي"
+    },
+    {
+      "id": "CAL-02",
+      "assetCode": "EQ-INS-004",
+      "name": "جهاز قياس سمك المعادن بالموجات فوق الصوتية (UT Thickness)",
+      "department": "إدارة الفحص",
+      "serialNumber": "UT-902-4410",
+      "lastCalibrationDate": "2025-12-10",
+      "nextCalibrationDate": "2026-12-10",
+      "interimCheckDue": "2026-12-05",
+      "provider": "مختبر الدلتا للمعايرة (ISO 17025)",
+      "location": "عهدة فريق الفحص الميداني"
+    },
+    {
+      "id": "CAL-03",
+      "assetCode": "EQ-HSE-002",
+      "name": "جهاز قياس شدة الإضاءة والضوضاء البيئي (Lux & Sound Meter)",
+      "department": "الجودة وHSE",
+      "serialNumber": "ENV-551-2024",
+      "lastCalibrationDate": "2026-04-15",
+      "nextCalibrationDate": "2027-04-15",
+      "interimCheckDue": "2026-12-15",
+      "provider": "المعهد القومي للمعايرة (NIS)",
+      "location": "مكتب السلامة والصحة المهنية"
+    },
+    {
+      "id": "CAL-04",
+      "assetCode": "EQ-INS-008",
+      "name": "ميزان ليزر وقياس استقامة مسارات الأوناش العلوية",
+      "department": "إدارة الفحص",
+      "serialNumber": "LSR-778-112",
+      "lastCalibrationDate": "2026-06-01",
+      "nextCalibrationDate": "2027-06-01",
+      "interimCheckDue": "2026-12-02",
+      "provider": "مختبر الدلتا للمعايرة (ISO 17025)",
+      "location": "مخزن أجهزة الفحص - المعادي"
+    }
+  ],
+  "legal": [
+    {
+      "id": "LEG-01",
+      "code": "LEG-EG-LAB-14-2025",
+      "title": "قانون العمل المصري الجديد رقم 14 لسنة 2025 ولائحته التنفيذية",
+      "category": "labor",
+      "authority": "وزارة العمل",
+      "standards": [
+        "ISO9001",
+        "ISO45001",
+        "ISO21001"
+      ],
+      "lastReviewedDate": "2026-10-25",
+      "nextReviewDate": "2026-11-25",
+      "annualEvaluationDate": "2026-12-20",
+      "complianceStatus": "compliant",
+      "notes": "تم تحديث عقود العمل ولائحة الإجازات والتظلمات في حزمة SAF-P-39..43."
+    },
+    {
+      "id": "LEG-02",
+      "code": "LEG-EG-ENV-04-1994",
+      "title": "قانون البيئة رقم 4 لسنة 1994 وتعديلاته (المخلفات والانبعاثات)",
+      "category": "environment",
+      "authority": "جهاز شؤون البيئة (EEAA)",
+      "standards": [
+        "ISO14001"
+      ],
+      "lastReviewedDate": "2026-11-10",
+      "nextReviewDate": "2026-12-10",
+      "annualEvaluationDate": "2026-12-20",
+      "complianceStatus": "compliant",
+      "notes": "التعاقد سارٍ مع شركة تدوير مرخصة للمخلفات الإلكترونية والورقية."
+    },
+    {
+      "id": "LEG-03",
+      "code": "LEG-EG-OHS-211-2003",
+      "title": "قرار وزير القوى العاملة 211/2003 بشأن حدود الأمان واشتراطات بيئة العمل",
+      "category": "ohs",
+      "authority": "الإدارة المركزية للسلامة والصحة المهنية",
+      "standards": [
+        "ISO45001"
+      ],
+      "lastReviewedDate": "2026-11-01",
+      "nextReviewDate": "2026-12-01",
+      "annualEvaluationDate": "2026-12-15",
+      "complianceStatus": "partial",
+      "notes": "مطلوب استكمال قياسات الإضاءة والضوضاء نصف السنوية لقاعة التدريب C (SAF-F-72)."
+    },
+    {
+      "id": "LEG-04",
+      "code": "LEG-EGAC-17020-R01",
+      "title": "ضوابط المجلس الوطني للاعتماد (EGAC) لجهات التفتيش ISO/IEC 17020",
+      "category": "inspection",
+      "authority": "المجلس الوطني للاعتماد EGAC",
+      "standards": [
+        "ISO17020",
+        "ISO9001"
+      ],
+      "lastReviewedDate": "2026-11-15",
+      "nextReviewDate": "2026-12-15",
+      "annualEvaluationDate": "2026-12-28",
+      "complianceStatus": "compliant",
+      "notes": "متابعة التجهيز للمرحلة الانتقالية لمواصفة 17020 نسخة 2026."
+    }
+  ],
+  "risks": [
+    {
+      "id": "RSK-01",
+      "code": "RSK-IMP-01",
+      "category": "impartiality",
+      "title": "احتمال طلب عميل استشارات تنفيذ فحص مستقل لمعدات الرفع الخاصة به",
+      "department": "إدارة الفحص / الاستشارات",
+      "hazardOrAspect": "تعارض مصالح مباشر وفق بند 4.1 من ISO 17020",
+      "likelihood": 3,
+      "severity": 5,
+      "existingControls": "قاعدة بيانات موحدة تمنع النظام آلياً من فتح عرض فحص لعميل استشاري قبل مرور سنتين.",
+      "actionPlan": "مراجعة ربع سنوية لقائمة العملاء المتقاطعين من لجنة الحياد.",
+      "owner": "م. كريم عبد الرحمن",
+      "reviewDate": "2026-12-15",
+      "standards": [
+        "ISO17020",
+        "ISO9001"
+      ]
+    },
+    {
+      "id": "RSK-02",
+      "code": "RSK-OHS-04",
+      "category": "ohs",
+      "title": "خطر السقوط من ارتفاع أثناء فحص الأوناش البرجية والعلوية بمواقع العملاء",
+      "department": "إدارة الفحص",
+      "hazardOrAspect": "العمل على ارتفاع يتجاوز 10 أمتار في ظروف رياح متغيرة",
+      "likelihood": 3,
+      "severity": 5,
+      "existingControls": "تصريح عمل PTW + تحليل JSA + حزام أمان مزدوج الحبل + حظر العمل عند سرعة رياح > 35 كم/س.",
+      "actionPlan": "تكثيف الملاحظة الميدانية المفاجئة للمفتشين وتحديث حقائب الإنقاذ.",
+      "owner": "أ. سلمى الشافعي",
+      "reviewDate": "2026-12-10",
+      "standards": [
+        "ISO45001",
+        "ISO17020"
+      ]
+    },
+    {
+      "id": "RSK-03",
+      "code": "RSK-ENV-02",
+      "category": "environmental",
+      "title": "استهلاك الورق والأحبار والمخلفات الإلكترونية في القاعات والمكاتب",
+      "department": "إدارة التدريب",
+      "hazardOrAspect": "استنزاف الموارد وزيادة النفايات الورقية والإلكترونية",
+      "likelihood": 4,
+      "severity": 2,
+      "existingControls": "التحول للحقائب الرقمية عبر QR code وحاويات فرز النفايات.",
+      "actionPlan": "الوصول إلى 80% مواد تدريبية رقمية بحلول الربع الأول 2027.",
+      "owner": "د. ندى الجندي",
+      "reviewDate": "2027-01-15",
+      "standards": [
+        "ISO14001",
+        "ISO21001"
+      ]
+    },
+    {
+      "id": "RSK-04",
+      "code": "RSK-EDU-03",
+      "category": "education",
+      "title": "عدم ملاءمة بيئة التعلم أو الأدوات لبعض المتعلمين ذوي الاحتياجات الخاصة",
+      "department": "إدارة التدريب",
+      "hazardOrAspect": "فجوة إتاحة وشمولية وفق بند 8.1.1 من ISO 21001",
+      "likelihood": 2,
+      "severity": 4,
+      "existingControls": "استمارة حصر احتياجات الإتاحة أثناء التسجيل SAF-F-57/58.",
+      "actionPlan": "اعتماد قوائم التحقق الاستباقية وتوفير نصوص صوتية/مكبرة جاهزة.",
+      "owner": "د. ندى الجندي",
+      "reviewDate": "2026-12-08",
+      "standards": [
+        "ISO21001"
+      ]
+    }
+  ],
+  "alert_rules": [
+    {
+      "id": "RULE-AUDIT-PLAN",
+      "title": "تنبيهات برنامج التدقيق الداخلي ومهلة التقرير (5 أيام عمل)",
+      "module": "audit",
+      "frequencyLabel": "فوري / قبل 14 يوماً",
+      "leadDays": 14,
+      "enabled": true,
+      "severity": "critical",
+      "procedureRef": "SAF-P-12"
+    },
+    {
+      "id": "RULE-CAPA-SLA",
+      "title": "مهل إغلاق الإجراءات التصحيحية (30 يوماً Major / 60 Minor) والتحقق من الفاعلية",
+      "module": "capa",
+      "frequencyLabel": "يومي",
+      "leadDays": 10,
+      "enabled": true,
+      "severity": "critical",
+      "procedureRef": "SAF-P-14"
+    },
+    {
+      "id": "RULE-LEGAL-REV",
+      "title": "المراجعة الشهرية للمتطلبات القانونية والتقييم السنوي للامتثال",
+      "module": "legal",
+      "frequencyLabel": "شهري / سنوي",
+      "leadDays": 7,
+      "enabled": true,
+      "severity": "warning",
+      "procedureRef": "SAF-P-07 / SAF-P-37"
+    },
+    {
+      "id": "RULE-CAL-DUE",
+      "title": "استحقاق معايرة أجهزة الفحص والقياس والفحص البيني الدوري",
+      "module": "calibration",
+      "frequencyLabel": "قبل 30 و15 يوماً",
+      "leadDays": 30,
+      "enabled": true,
+      "severity": "critical",
+      "procedureRef": "SAF-P-21"
+    },
+    {
+      "id": "RULE-HR-AUTH",
+      "title": "تجديد التفويضات الفنية وإقرارات الحياد والسرية السنوية للموظفين",
+      "module": "hr",
+      "frequencyLabel": "سنوي / كل سنتين",
+      "leadDays": 30,
+      "enabled": true,
+      "severity": "warning",
+      "procedureRef": "SAF-P-17 / SAF-P-18 / SAF-P-41"
+    },
+    {
+      "id": "RULE-MGMT-REV",
+      "title": "تذكير موعد مراجعة الإدارة العليا وتجهيز المدخلات قبل أسبوعين",
+      "module": "management_review",
+      "frequencyLabel": "قبل 14 يوماً",
+      "leadDays": 14,
+      "enabled": true,
+      "severity": "info",
+      "procedureRef": "SAF-P-13"
+    },
+    {
+      "id": "RULE-INCIDENT-SLA",
+      "title": "مهلة البلاغ المبدئي للحوادث (24 ساعة) وتقرير التحقيق (7 أيام)",
+      "module": "hse",
+      "frequencyLabel": "فوري",
+      "leadDays": 3,
+      "enabled": true,
+      "severity": "critical",
+      "procedureRef": "SAF-P-35"
+    },
+    {
+      "id": "RULE-COMP-SLA",
+      "title": "مهلة إشعار استلام الشكاوى (يومي عمل) والرد النهائي (15 يوماً)",
+      "module": "complaints",
+      "frequencyLabel": "فوري",
+      "leadDays": 3,
+      "enabled": true,
+      "severity": "warning",
+      "procedureRef": "SAF-P-23"
+    },
+    {
+      "id": "RULE-DOC-REV",
+      "title": "المراجعة الدورية السنوية للوثائق المراقبة",
+      "module": "documents",
+      "frequencyLabel": "سنوي",
+      "leadDays": 20,
+      "enabled": true,
+      "severity": "info",
+      "procedureRef": "SAF-P-01"
+    }
+  ]
+}

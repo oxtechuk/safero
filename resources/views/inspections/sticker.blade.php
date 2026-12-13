@@ -12,9 +12,11 @@
         ?? ($item->chassis_no 
         ?? ($item->inspection_number ?? ($item->certificate_number ?? 'EQ-001'))))));
 
-    $equipmentType = $item->equipment_name 
-        ?? ($item->equipment_type 
-        ?? ($item->equipment_description ?? 'Lifting Equipment'));
+    $equipmentType = filled($item->equipment_description ?? null)
+        ? $item->equipment_description
+        : (filled($item->equipment_name ?? null)
+            ? $item->equipment_name
+            : ($item->equipment_type ?? 'Lifting Equipment'));
 
     $inspectionDate = $item->inspection_date 
         ? \Carbon\Carbon::parse($item->inspection_date)->format('d/m/Y')

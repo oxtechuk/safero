@@ -276,4 +276,37 @@ return [
             ['label_ar' => 'لوحة المؤشرات العامة', 'label_en' => 'Executive Dashboard', 'route' => 'dashboard'],
         ],
     ],
+
+    'iso' => [
+        'key' => 'iso',
+        'name_ar' => 'نظام إدارة الأيزو (ISO IMS)',
+        'name_en' => 'ISO Management System',
+        'icon' => 'branding/IsoOx-icons/quality_control.svg',
+        'badge_color' => 'blue',
+        'description_ar' => 'إدارة مواصفات ISO 9001/14001/45001/21001/17020، الوثائق، النماذج، التدقيق CAPA، المخاطر والمعايرة.',
+        'description_en' => 'ISO standards, controlled procedures, digital forms, audits/CAPA, risks, and equipment calibration.',
+        'route' => 'iso.index',
+        'permissions' => [
+            [
+                'name' => 'iso.view',
+                'action' => 'view',
+                'label_ar' => 'عرض نظام ومديولات الأيزو',
+                'label_en' => 'View ISO IMS Modules',
+            ],
+            [
+                'name' => 'iso.manage',
+                'action' => 'manage',
+                'label_ar' => 'إدارة الوثائق والنماذج والتدقيق والمعايرة',
+                'label_en' => 'Manage ISO Documents, Audits & Calibration',
+            ],
+        ],
+        'submenus' => [
+            ['label_ar' => 'لوحة الأيزو والتنبيهات', 'label_en' => 'ISO Dashboard', 'route' => 'iso.index'],
+            ['label_ar' => 'المواصفات القياسية', 'label_en' => 'ISO Standards', 'route' => 'iso.standards'],
+            ['label_ar' => 'الإجراءات والسياسات', 'label_en' => 'Procedures & Policies', 'route' => 'iso.procedures'],
+            ['label_ar' => 'النماذج الرقمية', 'label_en' => 'Digital Forms', 'route' => 'iso.forms'],
+            ['label_ar' => 'التدقيق وCAPA', 'label_en' => 'Audits & CAPA', 'route' => 'iso.audits'],
+            ['label_ar' => 'المخاطر والمعايرة', 'label_en' => 'Risks & Calibration', 'route' => 'iso.risks'],
+        ],
+    ],
 ];

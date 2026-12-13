@@ -11,6 +11,7 @@ use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\InspectionController;
 use App\Http\Controllers\InspectionTaskController;
 use App\Http\Controllers\InvoiceController;
+use App\Http\Controllers\IsoController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\QuotationController;
 use App\Http\Controllers\ReportController;
@@ -119,6 +120,39 @@ Route::middleware('auth')->group(function () {
         Route::post('/quotations/{quotation}/convert-to-work-order', [QuotationController::class, 'convertToWorkOrder'])->name('quotations.convert-to-work-order');
         Route::post('/quotations/{quotation}/convert-to-invoice', [QuotationController::class, 'convertToInvoice'])->name('quotations.convert-to-invoice');
         Route::resource('quotations', QuotationController::class);
+
+        // ISO Integrated Management System (Safero ISO / IMS)
+        Route::prefix('iso')->name('iso.')->group(function () {
+            Route::get('/', [IsoController::class, 'index'])->name('index');
+            Route::get('/standards', [IsoController::class, 'standards'])->name('standards');
+            Route::post('/standards', [IsoController::class, 'storeStandard'])->name('standards.store');
+            Route::patch('/standards/{standard}/toggle', [IsoController::class, 'toggleStandard'])->name('standards.toggle');
+
+            Route::get('/procedures', [IsoController::class, 'procedures'])->name('procedures');
+            Route::post('/procedures', [IsoController::class, 'storeProcedure'])->name('procedures.store');
+            Route::get('/procedures/{procedure}/pdf', [IsoController::class, 'procedurePdf'])->name('procedures.pdf');
+
+            Route::get('/forms', [IsoController::class, 'forms'])->name('forms');
+            Route::post('/forms/templates', [IsoController::class, 'storeFormTemplate'])->name('forms.store_template');
+            Route::post('/forms/{template}/submit', [IsoController::class, 'submitForm'])->name('forms.submit');
+            Route::get('/submissions/{submission}/pdf', [IsoController::class, 'submissionPdf'])->name('submissions.pdf');
+
+            Route::get('/employees', [IsoController::class, 'employees'])->name('employees');
+
+            Route::get('/alerts', [IsoController::class, 'alerts'])->name('alerts');
+            Route::post('/alerts/rules', [IsoController::class, 'storeAlertRule'])->name('alerts.rules.store');
+            Route::post('/alerts/rules/{rule}/toggle', [IsoController::class, 'toggleAlertRule'])->name('alerts.rules.toggle');
+
+            Route::get('/audits', [IsoController::class, 'audits'])->name('audits');
+            Route::post('/audits', [IsoController::class, 'storeAudit'])->name('audits.store');
+            Route::post('/capas', [IsoController::class, 'storeCapa'])->name('capas.store');
+            Route::patch('/capas/{capa}/status', [IsoController::class, 'updateCapaStatus'])->name('capas.status');
+
+            Route::get('/risks', [IsoController::class, 'risks'])->name('risks');
+            Route::post('/risks', [IsoController::class, 'storeRisk'])->name('risks.store');
+            Route::post('/legal', [IsoController::class, 'storeLegal'])->name('legal.store');
+            Route::post('/calibrations', [IsoController::class, 'storeCalibration'])->name('calibrations.store');
+        });
 
         // Strictly Admin-Only Routes (Prevent Regular Users from Reaching Admin)
         Route::middleware(EnsureAdminAccess::class)->group(function () {

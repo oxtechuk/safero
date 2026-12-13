@@ -353,9 +353,11 @@ class CertificateController extends Controller
                 ?? ($cert->serial_no
                 ?? ($cert->certificate_number ?? 'EQ-001'))));
 
-            $equipmentType = $cert->equipment_name
-                ?? ($cert->equipment_type
-                ?? ($cert->equipment_description ?? 'Lifting Equipment'));
+            $equipmentType = filled($cert->equipment_description)
+                ? $cert->equipment_description
+                : (filled($cert->equipment_name)
+                    ? $cert->equipment_name
+                    : ($cert->equipment_type ?? 'Lifting Equipment'));
 
             $inspectionDate = $cert->thorough_examination_date
                 ? Carbon::parse($cert->thorough_examination_date)->format('d/m/Y')
