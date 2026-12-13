@@ -14,8 +14,9 @@
     ])->values();
 @endphp
 
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5 pb-10"
-     x-data="{
+<script>
+window.isoFormsApp = function () {
+    return {
         activeTemplate: null,
         showDesigner: false,
         designerFields: [{ label: '', type: 'text' }],
@@ -56,7 +57,11 @@
                 this.tableRows[fieldKey].splice(idx, 1);
             }
         }
-     }">
+    };
+};
+</script>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5 pb-10" x-data="isoFormsApp()">
 
     @include('iso.partials.nav')
 
