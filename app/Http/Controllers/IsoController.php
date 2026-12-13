@@ -182,6 +182,50 @@ class IsoController extends Controller
         return redirect()->route('iso.procedures')->with('success', __('تم حفظ الإجراء المعتمد بنجاح.'));
     }
 
+    public function updateProcedure(Request $request, IsoProcedure $procedure): RedirectResponse
+    {
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'category' => ['nullable', 'string', 'max:100'],
+            'version' => ['nullable', 'string', 'max:30'],
+            'status' => ['nullable', 'in:active,draft,archived'],
+            'owner_role' => ['nullable', 'string', 'max:120'],
+            'owner_user_id' => ['nullable', 'exists:users,id'],
+            'review_date' => ['nullable', 'date'],
+            'purpose' => ['nullable', 'string'],
+            'scope' => ['nullable', 'string'],
+            'steps_text' => ['nullable', 'string'],
+            'controls_text' => ['nullable', 'string'],
+            'kpis_text' => ['nullable', 'string'],
+        ]);
+
+        $parseLines = static fn (?string $text): array => array_values(
+            array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', (string) $text) ?: []))
+        );
+
+        $ownerRole = $validated['owner_role'] ?? $procedure->owner_role;
+        if (! empty($validated['owner_user_id']) && empty($validated['owner_role'])) {
+            $ownerRole = User::find($validated['owner_user_id'])?->name ?? $ownerRole;
+        }
+
+        $procedure->update([
+            'title' => $validated['title'],
+            'category' => ($validated['category'] ?? null) ?: $procedure->category,
+            'version' => ($validated['version'] ?? null) ?: $procedure->version,
+            'status' => ($validated['status'] ?? null) ?: $procedure->status,
+            'owner_user_id' => $validated['owner_user_id'] ?? $procedure->owner_user_id,
+            'owner_role' => $ownerRole,
+            'review_date' => ($validated['review_date'] ?? null) ?: $procedure->review_date,
+            'purpose' => $validated['purpose'] ?? '',
+            'scope' => $validated['scope'] ?? '',
+            'steps' => $parseLines($validated['steps_text'] ?? ''),
+            'controls' => $parseLines($validated['controls_text'] ?? ''),
+            'kpis' => $parseLines($validated['kpis_text'] ?? ''),
+        ]);
+
+        return redirect()->route('iso.procedures')->with('success', __('تم تحديث نص وبيانات الإجراء (:code) بنجاح.', ['code' => $procedure->code]));
+    }
+
     public function procedurePdf(IsoProcedure $procedure): Response
     {
         $procedure->load('ownerUser');

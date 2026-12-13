@@ -3,13 +3,17 @@
 @section('title', 'تعديل قالب فحص - ' . $certificateTemplate->name)
 
 @section('content')
+@php
+    $studioConfig = [
+        'type' => old('equipment_type', $certificateTemplate->equipment_type),
+        'specs' => old('custom_specifications', $certificateTemplate->custom_specifications ?: []),
+        'checklist' => old('checklist_items', $certificateTemplate->checklist_items ?: []),
+        'hiddenFields' => old('hidden_fields', $certificateTemplate->hidden_fields),
+    ];
+@endphp
+<script>window.__certificateStudioConfig = @json($studioConfig);</script>
 <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-4" 
-     x-data="certificateStudio({
-        type: '{{ old('equipment_type', $certificateTemplate->equipment_type) }}',
-        specs: {{ json_encode(old('custom_specifications', $certificateTemplate->custom_specifications ?: [])) }},
-        checklist: {{ json_encode(old('checklist_items', $certificateTemplate->checklist_items ?: [])) }},
-        hiddenFields: {{ json_encode(old('hidden_fields', $certificateTemplate->hidden_fields)) }}
-     })">
+     x-data="certificateStudio(window.__certificateStudioConfig)">
 
     <!-- Top Breadcrumb & Actions Bar -->
     <div class="flex items-center justify-between flex-wrap gap-2.5 pb-2 border-b border-slate-200">
@@ -316,12 +320,7 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button type="button" @click="addChecklistItem()" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition flex items-center gap-1 border border-slate-200">
-                        <span>{{ __('+ إضافة بند فحص') }}</span>
-                    </button>
-                </div>
-            </div>
-                    <button type="button" @click="addChecklistItem()" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#0E4DA4] text-xs font-bold transition flex items-center gap-1 border border-blue-200">
+                    <button type="button" @click="addChecklistItem()" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#0E4DA4] text-xs font-bold transition flex items-center gap-1 border border-blue-200 cursor-pointer">
                         <span>{{ __('+ إضافة بند فحص') }}</span>
                     </button>
                 </div>

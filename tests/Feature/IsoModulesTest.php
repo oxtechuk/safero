@@ -79,8 +79,24 @@ class IsoModulesTest extends TestCase
         $this->patch(route('iso.standards.toggle', $std))->assertRedirect();
         $this->assertFalse($std->fresh()->is_active);
 
-        // 3. Export Procedure PDF
+        // 3. Edit Procedure text & Export Procedure PDF
         $proc = IsoProcedure::firstOrFail();
+        $this->put(route('iso.procedures.update', $proc), [
+            'title' => $proc->title.' (محدث)',
+            'version' => '02',
+            'status' => 'active',
+            'purpose' => 'هدف محدث للاختبار',
+            'scope' => 'نطاق محدث للاختبار',
+            'steps_text' => "خطوة أولى محدثة\nخطوة ثانية محدثة",
+            'controls_text' => 'ضابط محدث',
+            'kpis_text' => 'مؤشر 100%',
+        ])->assertRedirect(route('iso.procedures'));
+
+        $proc->refresh();
+        $this->assertStringContainsString('(محدث)', $proc->title);
+        $this->assertCount(2, $proc->steps);
+        $this->assertDatabaseHas('iso_form_submissions', ['submission_number' => 'SAF-REC-2026-001']);
+
         $procPdf = $this->get(route('iso.procedures.pdf', $proc));
         $procPdf->assertOk();
         $this->assertEquals('application/pdf', $procPdf->headers->get('content-type'));

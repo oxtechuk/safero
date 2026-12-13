@@ -3,7 +3,46 @@
 @section('title', __('الإجراءات والسياسات وتعليمات العمل'))
 
 @section('content')
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5 pb-10" x-data="{ activeTab: 'procedures', showAdd: false }">
+@php
+    $proceduresJson = $procedures->map(fn ($p) => [
+        'id' => $p->id,
+        'code' => $p->code,
+        'title' => $p->title,
+        'category' => $p->category,
+        'version' => $p->version,
+        'status' => $p->status ?? 'active',
+        'owner_role' => $p->owner_role,
+        'owner_user_id' => $p->owner_user_id,
+        'review_date' => $p->review_date?->format('Y-m-d'),
+        'purpose' => $p->purpose,
+        'scope' => $p->scope,
+        'steps_text' => implode("\n", $p->steps ?? []),
+        'controls_text' => implode("\n", $p->controls ?? []),
+        'kpis_text' => implode("\n", $p->kpis ?? []),
+        'updateUrl' => route('iso.procedures.update', $p),
+    ])->keyBy('id');
+@endphp
+
+<script>
+window.isoProceduresApp = function () {
+    return {
+        activeTab: 'procedures',
+        showAdd: false,
+        proceduresById: @json($proceduresJson),
+        editingProc: null,
+        openEdit(id) {
+            const p = this.proceduresById[id];
+            if (!p) return;
+            this.editingProc = JSON.parse(JSON.stringify(p));
+        },
+        closeEdit() {
+            this.editingProc = null;
+        }
+    };
+};
+</script>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5 pb-10" x-data="isoProceduresApp()">
 
     @include('iso.partials.nav')
 
@@ -146,10 +185,16 @@
                                 {{ $proc->review_date?->format('Y-m-d') ?: '—' }}
                             </td>
                             <td class="px-4 py-3 text-center">
-                                <a href="{{ route('iso.procedures.pdf', $proc) }}" target="_blank"
-                                   class="px-3 py-1 rounded-lg border border-slate-200 hover:bg-slate-100 text-[#0E4DA4] font-bold">
-                                    PDF
-                                </a>
+                                <div class="inline-flex items-center gap-1.5">
+                                    <button type="button" @click="openEdit({{ $proc->id }})"
+                                            class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#0E4DA4] border border-blue-200 font-bold text-[11px] transition">
+                                        {{ __('تعديل') }}
+                                    </button>
+                                    <a href="{{ route('iso.procedures.pdf', $proc) }}" target="_blank"
+                                       class="px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-[11px] transition">
+                                        PDF
+                                    </a>
+                                </div>
                             </td>
                         </tr>
                     @empty
@@ -204,6 +249,91 @@
                 @endif
             </div>
         @endforeach
+    </div>
+
+    <!-- Edit Procedure Modal -->
+    <div x-show="editingProc !== null" x-cloak
+         class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-5 space-y-4" @click.away="closeEdit()">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div>
+                    <span class="px-2 py-0.5 rounded bg-blue-50 text-[#0E4DA4] font-mono font-bold text-xs" x-text="editingProc?.code"></span>
+                    <h2 class="text-base font-black text-slate-900 mt-1">{{ __('تعديل الإجراء وكتابته') }}</h2>
+                </div>
+                <button type="button" @click="closeEdit()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+            </div>
+
+            <form method="POST" :action="editingProc ? editingProc.updateUrl : '#'" class="space-y-3 text-xs">
+                @csrf
+                @method('PUT')
+
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                    <div class="sm:col-span-2">
+                        <label class="block font-bold text-slate-700 mb-1">{{ __('عنوان الإجراء') }}</label>
+                        <input type="text" name="title" x-model="editingProc.title" required class="w-full px-3 py-2 rounded-lg border border-slate-300 outline-none focus:border-[#0E4DA4] font-bold">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">{{ __('الإصدار') }}</label>
+                        <input type="text" name="version" x-model="editingProc.version" class="w-full px-3 py-2 rounded-lg border border-slate-300 outline-none focus:border-[#0E4DA4] font-en">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">{{ __('الحالة') }}</label>
+                        <select name="status" x-model="editingProc.status" class="w-full px-3 py-2 rounded-lg border border-slate-300 outline-none focus:border-[#0E4DA4]">
+                            <option value="active">{{ __('معتمد (Active)') }}</option>
+                            <option value="draft">{{ __('مسودة (Draft)') }}</option>
+                            <option value="archived">{{ __('مؤرشف (Archived)') }}</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">{{ __('التصنيف') }}</label>
+                        <input type="text" name="category" x-model="editingProc.category" class="w-full px-3 py-2 rounded-lg border border-slate-300 outline-none focus:border-[#0E4DA4]">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">{{ __('المسؤول / الإدارة المالكة') }}</label>
+                        <input type="text" name="owner_role" x-model="editingProc.owner_role" class="w-full px-3 py-2 rounded-lg border border-slate-300 outline-none focus:border-[#0E4DA4]">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">{{ __('تاريخ المراجعة القادمة') }}</label>
+                        <input type="date" name="review_date" x-model="editingProc.review_date" class="w-full px-3 py-2 rounded-lg border border-slate-300 outline-none focus:border-[#0E4DA4] font-en">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">{{ __('الهدف (Purpose)') }}</label>
+                        <textarea name="purpose" rows="3" x-model="editingProc.purpose" class="w-full px-3 py-2 rounded-lg border border-slate-300 outline-none focus:border-[#0E4DA4]"></textarea>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">{{ __('النطاق (Scope)') }}</label>
+                        <textarea name="scope" rows="3" x-model="editingProc.scope" class="w-full px-3 py-2 rounded-lg border border-slate-300 outline-none focus:border-[#0E4DA4]"></textarea>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">{{ __('خطوات التنفيذ (كل خطوة في سطر منفصل)') }}</label>
+                    <textarea name="steps_text" rows="5" x-model="editingProc.steps_text" class="w-full px-3 py-2 rounded-lg border border-slate-300 outline-none focus:border-[#0E4DA4] leading-relaxed"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">{{ __('الضوابط والمسؤوليات والتعريفات (سطر لكل بند)') }}</label>
+                        <textarea name="controls_text" rows="4" x-model="editingProc.controls_text" class="w-full px-3 py-2 rounded-lg border border-slate-300 outline-none focus:border-[#0E4DA4] leading-relaxed"></textarea>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">{{ __('مؤشرات الأداء KPIs (سطر لكل مؤشر)') }}</label>
+                        <textarea name="kpis_text" rows="4" x-model="editingProc.kpis_text" class="w-full px-3 py-2 rounded-lg border border-slate-300 outline-none focus:border-[#0E4DA4] leading-relaxed"></textarea>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+                    <button type="button" @click="closeEdit()" class="px-4 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold">{{ __('إلغاء') }}</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-[#006837] hover:bg-[#00522c] text-white font-bold shadow-xs transition">{{ __('حفظ تعديلات الإجراء') }}</button>
+                </div>
+            </form>
+        </div>
     </div>
 
 </div>

@@ -6,6 +6,7 @@ use App\Models\IsoAlertRule;
 use App\Models\IsoAudit;
 use App\Models\IsoCalibrationAsset;
 use App\Models\IsoCapa;
+use App\Models\IsoFormSubmission;
 use App\Models\IsoFormTemplate;
 use App\Models\IsoJobDescription;
 use App\Models\IsoLegalRequirement;
@@ -63,27 +64,63 @@ class IsoModulesSeeder extends Seeder
             );
         }
 
-        // 3. Procedures (43 controlled procedures)
+        // 3. Procedures (43 controlled procedures, enriched from uploaded SQLite manual)
+        $sqlitePath = database_path('seeders/data/iso_sqlite_import.json');
+        $sqliteData = file_exists($sqlitePath)
+            ? json_decode((string) file_get_contents($sqlitePath), true)
+            : [];
+        $sqliteProcsByCode = collect($sqliteData['procedures'] ?? [])->keyBy('code');
+
         foreach ($catalog['procedures'] ?? [] as $proc) {
+            $rich = $sqliteProcsByCode->get($proc['code']);
+            $steps = $proc['steps'] ?? [];
+            $controls = $proc['controls'] ?? [];
+            $kpis = $proc['kpis'] ?? [];
+
+            if (is_array($rich)) {
+                if (! empty($rich['steps'])) {
+                    $steps = array_map(function ($s) {
+                        if (is_string($s)) {
+                            return $s;
+                        }
+                        $title = trim((string) ($s['title'] ?? ''));
+                        $desc = trim((string) ($s['description'] ?? ''));
+                        $role = trim((string) ($s['responsibleRole'] ?? ''));
+                        $line = $title !== '' && $desc !== '' ? "{$title}: {$desc}" : ($title ?: $desc);
+
+                        return $role !== '' ? "{$line} [{$role}]" : $line;
+                    }, $rich['steps']);
+                }
+                if (! empty($rich['responsibilities'])) {
+                    $controls = $rich['responsibilities'];
+                }
+                if (! empty($rich['definitions'])) {
+                    array_unshift($controls, 'التعريفات: '.$rich['definitions']);
+                }
+                if (! empty($rich['kpis'])) {
+                    $kpis = $rich['kpis'];
+                }
+            }
+
             IsoProcedure::updateOrCreate(
                 ['code' => $proc['code']],
                 [
-                    'title' => $proc['title'],
+                    'title' => $rich['title'] ?? $proc['title'],
                     'package_type' => $proc['packageType'] ?? 'shared',
                     'category' => $proc['category'] ?? 'إجراء عام',
                     'standards' => $proc['standards'] ?? [],
                     'clauses' => $proc['clauses'] ?? [],
-                    'version' => $proc['version'] ?? '01',
-                    'issue_date' => $proc['issueDate'] ?? now()->startOfYear()->toDateString(),
+                    'version' => $rich['version'] ?? ($proc['version'] ?? '01'),
+                    'issue_date' => $rich['issue_date'] ?? ($proc['issueDate'] ?? now()->startOfYear()->toDateString()),
                     'review_date' => $proc['reviewDate'] ?? now()->addYear()->toDateString(),
-                    'owner_role' => $proc['ownerRole'] ?? 'ممثل الإدارة',
+                    'owner_role' => $rich['owner_role'] ?? ($proc['ownerRole'] ?? 'ممثل الإدارة'),
                     'status' => $proc['status'] ?? 'active',
-                    'purpose' => $proc['purpose'] ?? '',
-                    'scope' => $proc['scope'] ?? '',
-                    'steps' => $proc['steps'] ?? [],
-                    'controls' => $proc['controls'] ?? [],
+                    'purpose' => $rich['purpose'] ?? ($proc['purpose'] ?? ''),
+                    'scope' => $rich['scope'] ?? ($proc['scope'] ?? ''),
+                    'steps' => $steps,
+                    'controls' => $controls,
                     'linked_forms' => $proc['linkedForms'] ?? [],
-                    'kpis' => $proc['kpis'] ?? [],
+                    'kpis' => $kpis,
                 ]
             );
         }
@@ -120,7 +157,22 @@ class IsoModulesSeeder extends Seeder
             );
         }
 
-        // 6. Full Operational & HR Catalog (Job Descriptions, Alert Rules, Audits, CAPAs, Calibrations, Legal, Risks)
+        // 5b. Form Submissions imported from SQLite manual (SAF-REC-2026-001..004)
+        foreach ($sqliteData['form_records'] ?? [] as $rec) {
+            $tpl = IsoFormTemplate::where('code', $rec['form_code'])->first();
+            if ($tpl) {
+                IsoFormSubmission::updateOrCreate(
+                    ['submission_number' => $rec['serial_number']],
+                    [
+                        'template_id' => $tpl->id,
+                        'submission_date' => $rec['created_at'] ?? now()->toDateString(),
+                        'status' => 'approved',
+                        'data' => $rec['values'] ?? [],
+                        'notes' => 'مُعد بواسطة: '.($rec['prepared_by'] ?? 'فريق الجودة'),
+                    ]
+                );
+            }
+        }
         $opsPath = database_path('seeders/data/iso_ops_catalog.json');
         $ops = file_exists($opsPath)
             ? json_decode((string) file_get_contents($opsPath), true)

@@ -130,6 +130,7 @@ Route::middleware('auth')->group(function () {
 
             Route::get('/procedures', [IsoController::class, 'procedures'])->name('procedures');
             Route::post('/procedures', [IsoController::class, 'storeProcedure'])->name('procedures.store');
+            Route::put('/procedures/{procedure}', [IsoController::class, 'updateProcedure'])->name('procedures.update');
             Route::get('/procedures/{procedure}/pdf', [IsoController::class, 'procedurePdf'])->name('procedures.pdf');
 
             Route::get('/forms', [IsoController::class, 'forms'])->name('forms');

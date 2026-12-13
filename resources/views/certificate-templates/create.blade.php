@@ -3,12 +3,16 @@
 @section('title', 'منشئ قوالب الفحص - Certificate Studio Builder')
 
 @section('content')
+@php
+    $studioConfig = [
+        'type' => old('equipment_type', $type),
+        'specs' => old('custom_specifications', $defaultSpecs),
+        'checklist' => old('checklist_items', $defaultChecklist),
+    ];
+@endphp
+<script>window.__certificateStudioConfig = @json($studioConfig);</script>
 <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-4" 
-     x-data="certificateStudio({
-        type: '{{ old('equipment_type', $type) }}',
-        specs: {{ json_encode(old('custom_specifications', $defaultSpecs)) }},
-        checklist: {{ json_encode(old('checklist_items', $defaultChecklist)) }}
-     })">
+     x-data="certificateStudio(window.__certificateStudioConfig)">
 
     <!-- Top Breadcrumb & Actions Bar -->
     <div class="flex items-center justify-between flex-wrap gap-2.5 pb-2 border-b border-slate-200">
