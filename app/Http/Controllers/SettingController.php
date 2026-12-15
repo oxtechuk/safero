@@ -257,7 +257,17 @@ class SettingController extends Controller
                 'quotation_default_payment_terms',
                 'quotation_default_terms',
             ],
-            'certificates' => ['accreditation_body', 'accreditation_number', 'certificate_prefix', 'certificate_validity_months', 'default_inspector_name', 'default_authenticator_name'],
+            'certificates' => [
+                'accreditation_body',
+                'accreditation_number',
+                'certificate_prefix',
+                'certificate_validity_months',
+                'default_inspector_name',
+                'default_authenticator_name',
+                'training_instructor_name',
+                'training_manager_name',
+                'training_accreditation_text',
+            ],
             'branding' => ['sticker_phone', 'sticker_website', 'sticker_tagline'],
             'localization' => ['app_locale', 'app_direction', 'app_timezone', 'app_currency', 'default_tax_rate'],
             'saas' => ['saas_enabled', 'saas_allow_registration'],
@@ -268,6 +278,9 @@ class SettingController extends Controller
             foreach ($keys as $key) {
                 if ($request->has($key)) {
                     $value = $request->input($key);
+                    if ($key === 'training_accreditation_text') {
+                        $value = trim((string) ($value ?? ''));
+                    }
                     $type = in_array($key, $integerKeys, true) ? 'integer' : 'string';
                     Setting::set($key, $value, $group, $type);
                 }
@@ -359,6 +372,39 @@ class SettingController extends Controller
             $filename = 'director_signature_'.time().'.'.$ext;
             $file->move($brandingDir, $filename);
             Setting::set('director_signature_path', '/branding/'.$filename, 'branding', 'image');
+        }
+
+        // Training Instructor Signature
+        if ($request->boolean('remove_training_instructor_sign')) {
+            Setting::set('training_instructor_signature_path', '', 'branding', 'image');
+        } elseif ($request->hasFile('training_instructor_sign_file') && $request->file('training_instructor_sign_file')->isValid()) {
+            $file = $request->file('training_instructor_sign_file');
+            $ext = $file->getClientOriginalExtension() ?: 'png';
+            $filename = 'training_instructor_signature_'.time().'.'.$ext;
+            $file->move($brandingDir, $filename);
+            Setting::set('training_instructor_signature_path', '/branding/'.$filename, 'branding', 'image');
+        }
+
+        // Training Manager Signature
+        if ($request->boolean('remove_training_manager_sign')) {
+            Setting::set('training_manager_signature_path', '', 'branding', 'image');
+        } elseif ($request->hasFile('training_manager_sign_file') && $request->file('training_manager_sign_file')->isValid()) {
+            $file = $request->file('training_manager_sign_file');
+            $ext = $file->getClientOriginalExtension() ?: 'png';
+            $filename = 'training_manager_signature_'.time().'.'.$ext;
+            $file->move($brandingDir, $filename);
+            Setting::set('training_manager_signature_path', '/branding/'.$filename, 'branding', 'image');
+        }
+
+        // Training Certificate Stamp
+        if ($request->boolean('remove_training_stamp')) {
+            Setting::set('training_stamp_path', '', 'branding', 'image');
+        } elseif ($request->hasFile('training_stamp_file') && $request->file('training_stamp_file')->isValid()) {
+            $file = $request->file('training_stamp_file');
+            $ext = $file->getClientOriginalExtension() ?: 'png';
+            $filename = 'training_stamp_'.time().'.'.$ext;
+            $file->move($brandingDir, $filename);
+            Setting::set('training_stamp_path', '/branding/'.$filename, 'branding', 'image');
         }
 
         // Favicon File

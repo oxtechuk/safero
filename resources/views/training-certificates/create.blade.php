@@ -346,7 +346,7 @@
                                 @foreach($instructors as $inst)
                                     <option value="{{ $inst['name'] }}" 
                                             data-name="{{ $inst['name'] }}"
-                                            {{ old('instructor_name', 'Dr. Hany Nabil') === $inst['name'] ? 'selected' : '' }}>
+                                            {{ old('instructor_name', setting('training_instructor_name', 'Dr. Hany Nabil')) === $inst['name'] ? 'selected' : '' }}>
                                         {{ $inst['name'] }} &mdash; {{ $inst['title_ar'] }}
                                     </option>
                                 @endforeach
@@ -369,7 +369,7 @@
                         <input type="text" 
                                name="instructor_name" 
                                id="instructor_name_input"
-                               value="{{ old('instructor_name', 'Dr. Hany Nabil') }}"
+                               value="{{ old('instructor_name', setting('training_instructor_name', 'Dr. Hany Nabil')) }}"
                                required 
                                placeholder="{{ __('اكتب اسم المدرب المعتمد...') }}"
                                class="w-full px-3 py-2.5 rounded-xl border border-amber-300 bg-amber-50/50 outline-none text-xs sm:text-sm font-semibold">
@@ -383,7 +383,7 @@
                     </label>
                     <input type="text" 
                            name="training_manager_name" 
-                           value="{{ old('training_manager_name', 'Gehan Mahmoud') }}"
+                           value="{{ old('training_manager_name', setting('training_manager_name', 'Gehan Mahmoud')) }}"
                            required 
                            class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#0E4DA4] outline-none text-xs sm:text-sm font-semibold">
                 </div>
@@ -404,9 +404,15 @@
                     <label class="block text-xs font-bold text-slate-700 mb-1">
                         {{ __('نص الاعتماد والجهات المانحة (Accreditation Statement)') }}
                     </label>
+                    @php
+                        $hasAccreditationSetting = \App\Models\Setting::where('key', 'training_accreditation_text')->exists();
+                        $defaultAccreditation = $hasAccreditationSetting
+                            ? (string) setting('training_accreditation_text', '')
+                            : "Safero Services & Consultations is Accredited by\nMinistry of Industry • Egyptian Organization for Standardization & Quality (EOS)\nNational Quality Institute — NQIT 347/686";
+                    @endphp
                     <textarea name="accreditation_text" 
                               rows="2"
-                              class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#0E4DA4] outline-none text-xs">{{ old('accreditation_text', "Safero Services & Consultations is Accredited by\nMinistry of Industry • Egyptian Organization for Standardization & Quality (EOS)\nNational Quality Institute — NQIT 347/686") }}</textarea>
+                              class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-[#0E4DA4] outline-none text-xs">{{ old('accreditation_text', $defaultAccreditation) }}</textarea>
                 </div>
             </div>
         </div>

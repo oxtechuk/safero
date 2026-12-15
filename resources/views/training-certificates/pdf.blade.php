@@ -407,11 +407,16 @@
                 <!-- Right: Official Stamp & Training Manager -->
                 <td class="col-manager">
                     <div class="sign-visual-area">
+                        @if(!empty($managerSignDataUri))
+                            <img src="{{ $managerSignDataUri }}" style="max-height: 44px; max-width: 120px; display: inline-block; vertical-align: middle;" alt="Manager Signature">
+                        @elseif(!empty($managerSignBase64))
+                            <img src="data:{{ $managerSignMime ?? 'image/png' }};base64,{{ $managerSignBase64 }}" style="max-height: 44px; max-width: 120px; display: inline-block; vertical-align: middle;" alt="Manager Signature">
+                        @endif
                         @if(!empty($stampDataUri))
-                            <img src="{{ $stampDataUri }}" style="max-height: 66px; max-width: 90px; display: inline-block;" alt="Stamp">
+                            <img src="{{ $stampDataUri }}" style="max-height: 60px; max-width: 80px; display: inline-block; vertical-align: middle;" alt="Stamp">
                         @elseif(!empty($stampBase64))
-                            <img src="data:{{ $stampMime ?? 'image/jpeg' }};base64,{{ $stampBase64 }}" style="max-height: 66px; max-width: 90px; display: inline-block;" alt="Stamp">
-                        @else
+                            <img src="data:{{ $stampMime ?? 'image/jpeg' }};base64,{{ $stampBase64 }}" style="max-height: 60px; max-width: 80px; display: inline-block; vertical-align: middle;" alt="Stamp">
+                        @elseif(empty($managerSignDataUri) && empty($managerSignBase64))
                             <div class="stamp-box">
                                 <div style="font-style: italic; font-size: 10px;">{{ arabic_pdf($certificate->training_manager_name) }}</div>
                                 <div style="border-top: 1px solid #0E4DA4; margin: 2px 0;"></div>
@@ -428,16 +433,12 @@
             </tr>
         </table>
 
-        <!-- Centered Accreditation Footer -->
-        <div class="accreditation-footer">
-            @if($certificate->hasCustomAccreditationText())
+        <!-- Centered Accreditation Footer (Only shown when accreditation_text is not empty) -->
+        @if(filled($certificate->accreditation_text))
+            <div class="accreditation-footer">
                 {!! nl2br(e(arabic_pdf($certificate->accreditation_text))) !!}
-            @else
-                <span class="accreditation-title">Safero Services &amp; Consultations is Accredited by:</span>
-                Ministry of Industry &bull; Egyptian Organization for Standardization &amp; Quality (EOS)<br>
-                National Quality Institute &mdash; <span class="accreditation-code">NQIT 347/686</span>
-            @endif
-        </div>
+            </div>
+        @endif
 
     </div>
 

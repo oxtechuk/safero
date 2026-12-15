@@ -1157,6 +1157,109 @@
                             </div>
                         </div>
 
+                        <!-- 5b. Training Instructor Signature & Default Name -->
+                        <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-900">{{ __('توقيع مدرب التدريب الافتراضي (Training Instructor Signature)') }}</span>
+                                @if(setting('training_instructor_signature_path'))
+                                    <label class="inline-flex items-center gap-1 text-[11px] text-rose-600 font-bold cursor-pointer">
+                                        <input type="checkbox" name="remove_training_instructor_sign" value="1" class="rounded border-slate-300 text-rose-600">
+                                        <span>{{ __('حذف') }}</span>
+                                    </label>
+                                @endif
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-16 h-12 rounded bg-white border border-slate-200 p-1 flex items-center justify-center shrink-0">
+                                    @if(setting('training_instructor_signature_path'))
+                                        <img src="{{ asset(setting('training_instructor_signature_path')) }}" class="max-h-8 max-w-full object-contain">
+                                    @else
+                                        <span class="text-[10px] text-slate-400">{{ __('لا يوجد') }}</span>
+                                    @endif
+                                </div>
+                                <input type="file"
+                                       name="training_instructor_sign_file"
+                                       accept="image/*"
+                                       class="w-full text-xs text-slate-500 file:py-1 file:px-2.5 file:rounded file:border-0 file:text-[11px] file:bg-[#006837] file:text-white cursor-pointer">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">{{ __('اسم المدرب الافتراضي في شهادات التدريب') }}</label>
+                                <input type="text" name="training_instructor_name" value="{{ setting('training_instructor_name', 'Dr. Hany Nabil') }}"
+                                       class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-en outline-none focus:border-[#0E4DA4]">
+                            </div>
+                        </div>
+
+                        <!-- 5c. Training Manager Signature & Default Name -->
+                        <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-900">{{ __('توقيع مدير التدريب (Training Manager Signature)') }}</span>
+                                @if(setting('training_manager_signature_path'))
+                                    <label class="inline-flex items-center gap-1 text-[11px] text-rose-600 font-bold cursor-pointer">
+                                        <input type="checkbox" name="remove_training_manager_sign" value="1" class="rounded border-slate-300 text-rose-600">
+                                        <span>{{ __('حذف') }}</span>
+                                    </label>
+                                @endif
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-16 h-12 rounded bg-white border border-slate-200 p-1 flex items-center justify-center shrink-0">
+                                    @if(setting('training_manager_signature_path'))
+                                        <img src="{{ asset(setting('training_manager_signature_path')) }}" class="max-h-8 max-w-full object-contain">
+                                    @else
+                                        <span class="text-[10px] text-slate-400">{{ __('لا يوجد') }}</span>
+                                    @endif
+                                </div>
+                                <input type="file"
+                                       name="training_manager_sign_file"
+                                       accept="image/*"
+                                       class="w-full text-xs text-slate-500 file:py-1 file:px-2.5 file:rounded file:border-0 file:text-[11px] file:bg-[#006837] file:text-white cursor-pointer">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">{{ __('اسم مدير التدريب الافتراضي') }}</label>
+                                <input type="text" name="training_manager_name" value="{{ setting('training_manager_name', 'Gehan Mahmoud') }}"
+                                       class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-en outline-none focus:border-[#0E4DA4]">
+                            </div>
+                        </div>
+
+                        <!-- 5d. Training Certificate Stamp -->
+                        <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-900">{{ __('ختم شهادات التدريب (Training Stamp)') }}</span>
+                                @if(setting('training_stamp_path'))
+                                    <label class="inline-flex items-center gap-1 text-[11px] text-rose-600 font-bold cursor-pointer">
+                                        <input type="checkbox" name="remove_training_stamp" value="1" class="rounded border-slate-300 text-rose-600">
+                                        <span>{{ __('حذف') }}</span>
+                                    </label>
+                                @endif
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-16 h-12 rounded bg-white border border-slate-200 p-1 flex items-center justify-center shrink-0">
+                                    @if(setting('training_stamp_path'))
+                                        <img src="{{ asset(setting('training_stamp_path')) }}" class="max-h-10 max-w-full object-contain">
+                                    @else
+                                        <img src="{{ asset(setting('stamp_path', '/branding/stamp.svg')) }}" class="max-h-10 max-w-full object-contain opacity-50">
+                                    @endif
+                                </div>
+                                <input type="file"
+                                       name="training_stamp_file"
+                                       accept="image/*"
+                                       class="w-full text-xs text-slate-500 file:py-1 file:px-2.5 file:rounded file:border-0 file:text-[11px] file:bg-[#006837] file:text-white cursor-pointer">
+                            </div>
+                            <p class="text-[11px] text-slate-500">{{ __('إذا لم يُرفع ختم مخصص للتدريب، يُستخدم الختم العام تلقائياً.') }}</p>
+                        </div>
+
+                        <!-- 5e. Training Certificate Bottom Accreditation Text -->
+                        @php
+                            $hasAccreditationSetting = \App\Models\Setting::where('key', 'training_accreditation_text')->exists();
+                            $accreditationSettingVal = $hasAccreditationSetting
+                                ? (string) setting('training_accreditation_text', '')
+                                : "Safero Services & Consultations is Accredited by\nMinistry of Industry • Egyptian Organization for Standardization & Quality (EOS)\nNational Quality Institute — NQIT 347/686";
+                        @endphp
+                        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2 sm:col-span-2">
+                            <label class="text-xs font-bold text-slate-900 block">{{ __('نص الاعتماد أسفل شهادة التدريب (اتركه فارغاً لإخفائه)') }}</label>
+                            <textarea name="training_accreditation_text" rows="2"
+                                      placeholder="{{ __('اتركه فارغاً إذا لم ترغب في طباعة نص اعتماد أسفل الشهادة') }}"
+                                      class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-en outline-none focus:border-[#0E4DA4]">{{ $accreditationSettingVal }}</textarea>
+                        </div>
+
                         <!-- 6. Favicon Icon (أيقونة المتصفح) -->
                         <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
                             <div class="flex items-center justify-between">

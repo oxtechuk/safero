@@ -329,16 +329,12 @@
 
             </div>
 
-            <!-- Centered Accreditation Footer -->
-            <div class="tc-embed-accreditation">
-                @if($certificate->hasCustomAccreditationText())
+            <!-- Centered Accreditation Footer (Only shown when accreditation_text is not empty) -->
+            @if(filled($certificate->accreditation_text))
+                <div class="tc-embed-accreditation">
                     {!! nl2br(e($certificate->accreditation_text)) !!}
-                @else
-                    <strong class="text-slate-800">Safero Services &amp; Consultations is Accredited by:</strong>
-                    Ministry of Industry &bull; Egyptian Organization for Standardization &amp; Quality (EOS)<br>
-                    National Quality Institute &mdash; <strong class="text-[#006837]">NQIT 347/686</strong>
-                @endif
-            </div>
+                </div>
+            @endif
 
         </div>
 

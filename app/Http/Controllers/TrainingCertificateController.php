@@ -148,7 +148,7 @@ class TrainingCertificateController extends Controller
                         'instructor_name' => $validated['instructor_name'],
                         'instructor_id' => $validated['instructor_id'] ?? null,
                         'training_manager_name' => $validated['training_manager_name'],
-                        'accreditation_text' => $validated['accreditation_text'] ?? null,
+                        'accreditation_text' => trim((string) ($validated['accreditation_text'] ?? '')),
                         'status' => $validated['status'],
                         'created_by' => Auth::id(),
                     ]);
@@ -184,6 +184,7 @@ class TrainingCertificateController extends Controller
             $validated['trainee_name'] = $trainee?->name;
         }
 
+        $validated['accreditation_text'] = trim((string) ($validated['accreditation_text'] ?? ''));
         $validated['uuid'] = (string) Str::uuid();
         $validated['created_by'] = Auth::id();
 
@@ -231,6 +232,7 @@ class TrainingCertificateController extends Controller
             'status' => ['required', 'in:issued,draft,revoked'],
         ]);
 
+        $validated['accreditation_text'] = trim((string) ($validated['accreditation_text'] ?? ''));
         $trainingCertificate->update($validated);
 
         return redirect()->route('training-certificates.show', $trainingCertificate)
@@ -311,17 +313,43 @@ class TrainingCertificateController extends Controller
             return ['uri' => '', 'base64' => '', 'mime' => ''];
         };
 
+        $trainingCertificate->load('instructor');
         $logoInfo = $resolveDataUri('logo_path', 'branding/safero_logo.jpg');
-        $stampInfo = $resolveDataUri('stamp_path', 'branding/stamp.svg');
+        $trainingStampSetting = (string) setting('training_stamp_path', '');
+        $stampInfo = $trainingStampSetting !== ''
+            ? $resolveDataUri('training_stamp_path', 'branding/stamp.svg')
+            : $resolveDataUri('stamp_path', 'branding/stamp.svg');
 
-        // Only attach engineer signature image when a custom signature was uploaded or instructor matches default SVG
-        $configuredEngSign = (string) setting('engineer_signature_path', '');
-        $isDefaultFathySvg = $configuredEngSign === '' || str_ends_with(strtolower($configuredEngSign), 'eng_signature.svg');
-        if ($isDefaultFathySvg && stripos((string) $trainingCertificate->instructor_name, 'fathy') === false) {
-            $engSignInfo = ['uri' => '', 'base64' => '', 'mime' => ''];
-        } else {
-            $engSignInfo = $resolveDataUri('engineer_signature_path', 'branding/eng_signature.svg');
-        }
+        // Instructor Signature: prefer linked instructor user signature, then training_instructor_signature_path setting
+        $resolvePathDataUri = static function (?string $relPath): array {
+            $rel = ltrim((string) $relPath, '/\\');
+            if ($rel !== '') {
+                $candidate = public_path($rel);
+                if (file_exists($candidate)) {
+                    $ext = strtolower(pathinfo($candidate, PATHINFO_EXTENSION));
+                    $mime = match ($ext) {
+                        'svg' => 'image/svg+xml',
+                        'png' => 'image/png',
+                        'jpg', 'jpeg' => 'image/jpeg',
+                        'webp' => 'image/webp',
+                        default => 'image/png',
+                    };
+                    $b64 = base64_encode((string) file_get_contents($candidate));
+
+                    return [
+                        'uri' => 'data:'.$mime.';base64,'.$b64,
+                        'base64' => $b64,
+                        'mime' => $mime,
+                    ];
+                }
+            }
+
+            return ['uri' => '', 'base64' => '', 'mime' => ''];
+        };
+
+        $instructorRelPath = $trainingCertificate->instructor?->signature_path ?: (string) setting('training_instructor_signature_path', '');
+        $engSignInfo = $resolvePathDataUri($instructorRelPath);
+        $managerSignInfo = $resolvePathDataUri((string) setting('training_manager_signature_path', ''));
 
         $dirSignInfo = $resolveDataUri('director_signature_path', 'branding/director_signature.svg');
         $trainingBgInfo = ['uri' => '', 'base64' => '', 'mime' => ''];
@@ -348,6 +376,9 @@ class TrainingCertificateController extends Controller
             'engSignDataUri' => $engSignInfo['uri'],
             'engSignBase64' => $engSignInfo['base64'],
             'engSignMime' => $engSignInfo['mime'],
+            'managerSignDataUri' => $managerSignInfo['uri'],
+            'managerSignBase64' => $managerSignInfo['base64'],
+            'managerSignMime' => $managerSignInfo['mime'],
             'dirSignDataUri' => $dirSignInfo['uri'],
             'dirSignBase64' => $dirSignInfo['base64'],
             'dirSignMime' => $dirSignInfo['mime'],

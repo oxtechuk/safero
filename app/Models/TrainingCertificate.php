@@ -15,12 +15,12 @@ class TrainingCertificate extends Model
     public static function generateNextSerial(?string $date = null): string
     {
         $baseDate = $date ? Carbon::parse($date) : now();
-        $datePrefix = $baseDate->format('Ymd');
+        $yearPrefix = 'SAF-TRN-'.$baseDate->format('Y').'-';
 
-        $serials = static::where('certificate_serial', 'like', $datePrefix.'%')
+        $serials = static::where('certificate_serial', 'like', $yearPrefix.'%')
             ->pluck('certificate_serial')
-            ->map(function ($serial) use ($datePrefix) {
-                $suffix = substr($serial, strlen($datePrefix));
+            ->map(function ($serial) use ($yearPrefix) {
+                $suffix = substr($serial, strlen($yearPrefix));
 
                 return is_numeric($suffix) ? (int) $suffix : 0;
             })
@@ -29,11 +29,11 @@ class TrainingCertificate extends Model
         $maxSuffix = $serials->isNotEmpty() ? $serials->max() : 0;
         $nextSuffix = $maxSuffix + 1;
 
-        $candidate = sprintf('%s%02d', $datePrefix, $nextSuffix);
+        $candidate = sprintf('%s%04d', $yearPrefix, $nextSuffix);
 
         while (static::where('certificate_serial', $candidate)->exists()) {
             $nextSuffix++;
-            $candidate = sprintf('%s%02d', $datePrefix, $nextSuffix);
+            $candidate = sprintf('%s%04d', $yearPrefix, $nextSuffix);
         }
 
         return $candidate;
@@ -80,8 +80,10 @@ class TrainingCertificate extends Model
                 $cert->certificate_serial = static::generateNextSerial($cert->issue_date ? $cert->issue_date->toDateString() : null);
             }
 
-            if (empty($cert->accreditation_text)) {
-                $cert->accreditation_text = "Safero Services & Consultations is Accredited by\nMinistry of Industry • Egyptian Organization for Standardization & Quality (EOS)\nNational Quality Institute — NQIT 347/686";
+            if (! array_key_exists('accreditation_text', $cert->getAttributes())) {
+                $cert->accreditation_text = (string) setting('training_accreditation_text', '');
+            } elseif ($cert->accreditation_text === null) {
+                $cert->accreditation_text = '';
             }
         });
     }

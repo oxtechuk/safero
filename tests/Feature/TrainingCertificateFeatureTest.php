@@ -148,11 +148,28 @@ class TrainingCertificateFeatureTest extends TestCase
     public function test_serial_generator_increments_uniquely(): void
     {
         $serial1 = TrainingCertificate::generateNextSerial('2026-11-14');
-        $this->assertEquals('2026111401', $serial1);
+        $this->assertEquals('SAF-TRN-2026-0001', $serial1);
 
         TrainingCertificate::factory()->create(['certificate_serial' => $serial1]);
 
         $serial2 = TrainingCertificate::generateNextSerial('2026-11-14');
-        $this->assertEquals('2026111402', $serial2);
+        $this->assertEquals('SAF-TRN-2026-0002', $serial2);
+    }
+
+    public function test_cleared_accreditation_text_stays_empty_and_hidden(): void
+    {
+        $user = User::factory()->create(['role' => 'admin']);
+        $this->actingAs($user);
+
+        $cert = TrainingCertificate::factory()->create([
+            'accreditation_text' => '',
+            'instructor_name' => 'Dr. Hany Nabil',
+            'training_manager_name' => 'Gehan Mahmoud',
+        ]);
+
+        $this->assertSame('', $cert->accreditation_text);
+        $this->get(route('training-certificates.show', $cert))
+            ->assertOk()
+            ->assertDontSee('National Quality Institute');
     }
 }

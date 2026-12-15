@@ -127,14 +127,14 @@
 
     @php
         $certLogoPath = ltrim((string) setting('logo_path', 'branding/safero_logo.jpg'), '/\\');
-        $certStampPath = ltrim((string) setting('stamp_path', 'branding/stamp.svg'), '/\\');
+        $certStampPath = ltrim((string) (setting('training_stamp_path') ?: setting('stamp_path', 'branding/stamp.svg')), '/\\');
         $hasStampFile = $certStampPath !== '' && file_exists(public_path($certStampPath));
 
-        $rawEngSign = ltrim((string) setting('engineer_signature_path', ''), '/\\');
-        $isDefaultFathySvg = $rawEngSign === '' || str_ends_with(strtolower($rawEngSign), 'eng_signature.svg');
-        $showEngSignImg = $rawEngSign !== ''
-            && file_exists(public_path($rawEngSign))
-            && (! $isDefaultFathySvg || stripos((string) $trainingCertificate->instructor_name, 'fathy') !== false);
+        $rawEngSign = ltrim((string) ($trainingCertificate->instructor?->signature_path ?: setting('training_instructor_signature_path', '')), '/\\');
+        $showEngSignImg = $rawEngSign !== '' && file_exists(public_path($rawEngSign));
+
+        $rawManagerSign = ltrim((string) setting('training_manager_signature_path', ''), '/\\');
+        $showManagerSignImg = $rawManagerSign !== '' && file_exists(public_path($rawManagerSign));
     @endphp
 
     <style>
@@ -388,10 +388,13 @@
 
                 <!-- Right: Official Stamp & Training Manager -->
                 <div class="text-center">
-                    <div class="h-16 flex items-end justify-center pb-1">
+                    <div class="h-16 flex items-end justify-center gap-2 pb-1">
+                        @if($showManagerSignImg)
+                            <img src="{{ asset($rawManagerSign) }}" alt="Training Manager Signature" class="h-12 max-w-[130px] object-contain">
+                        @endif
                         @if($hasStampFile)
                             <img src="{{ asset($certStampPath) }}" alt="Official Stamp" class="h-16 w-16 object-contain">
-                        @else
+                        @elseif(! $showManagerSignImg)
                             <div class="border-2 border-[#0E4DA4] text-[#0E4DA4] rounded-lg px-2.5 py-1 text-center text-[10px] font-black uppercase tracking-wider bg-white shadow-2xs inline-block">
                                 <div>SAFERO</div>
                                 <div class="text-[8px]">Official Seal</div>
@@ -406,16 +409,12 @@
 
             </div>
 
-            <!-- Centered Accreditation Footer (Clear of Corner Waves) -->
-            <div class="tc-accreditation font-en">
-                @if($trainingCertificate->hasCustomAccreditationText())
+            <!-- Centered Accreditation Footer (Only shown when accreditation_text is not empty) -->
+            @if(filled($trainingCertificate->accreditation_text))
+                <div class="tc-accreditation font-en">
                     {!! nl2br(e($trainingCertificate->accreditation_text)) !!}
-                @else
-                    <strong class="text-slate-800">Safero Services &amp; Consultations is Accredited by:</strong>
-                    Ministry of Industry &bull; Egyptian Organization for Standardization &amp; Quality (EOS)<br>
-                    National Quality Institute &mdash; <strong class="text-[#006837]">NQIT 347/686</strong>
-                @endif
-            </div>
+                </div>
+            @endif
 
         </div>
 
