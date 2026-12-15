@@ -388,12 +388,14 @@
 
                 <!-- Right: Official Stamp & Training Manager -->
                 <div class="text-center">
-                    <div class="h-16 flex items-end justify-center gap-2 pb-1">
+                    <div class="h-16 flex items-end justify-center gap-2.5 pb-1">
                         @if($showManagerSignImg)
                             <img src="{{ asset($rawManagerSign) }}" alt="Training Manager Signature" class="h-12 max-w-[130px] object-contain">
+                        @else
+                            <span class="font-serif italic text-xl text-slate-800">{{ $trainingCertificate->training_manager_name }}</span>
                         @endif
                         @if($hasStampFile)
-                            <img src="{{ asset($certStampPath) }}" alt="Official Stamp" class="h-16 w-16 object-contain">
+                            <img src="{{ asset($certStampPath) }}" alt="Official Stamp" class="h-14 w-14 object-contain">
                         @elseif(! $showManagerSignImg)
                             <div class="border-2 border-[#0E4DA4] text-[#0E4DA4] rounded-lg px-2.5 py-1 text-center text-[10px] font-black uppercase tracking-wider bg-white shadow-2xs inline-block">
                                 <div>SAFERO</div>

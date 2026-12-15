@@ -411,6 +411,8 @@
                             <img src="{{ $managerSignDataUri }}" style="max-height: 44px; max-width: 120px; display: inline-block; vertical-align: middle;" alt="Manager Signature">
                         @elseif(!empty($managerSignBase64))
                             <img src="data:{{ $managerSignMime ?? 'image/png' }};base64,{{ $managerSignBase64 }}" style="max-height: 44px; max-width: 120px; display: inline-block; vertical-align: middle;" alt="Manager Signature">
+                        @else
+                            <span class="sign-script-name" style="font-size: 14px; display: inline-block; vertical-align: middle; margin-right: 6px;">{{ arabic_pdf($certificate->training_manager_name) }}</span>
                         @endif
                         @if(!empty($stampDataUri))
                             <img src="{{ $stampDataUri }}" style="max-height: 60px; max-width: 80px; display: inline-block; vertical-align: middle;" alt="Stamp">
